@@ -1,0 +1,25 @@
+// Planning notes per country: general seasonal and operational guidance, not supplier information.
+// best season | suggested length | suits | ask before quoting | watch for
+const g = (best, stay, suits, ask, watch) => ({ best, stay, suits, ask, watch });
+export const GUIDES = {
+  'united-kingdom': g('May to September for long days; December for festive city breaks.', '6 to 10 nights', 'FIT, groups, incentives and heritage-led travel.', 'Is Scotland included, and is rail acceptable? Which West End or event dates matter?', 'Edinburgh in August; London coach stopping and charging zones; driving on the left.'),
+  france: g('April to June and September to October; July to August on the coast.', '5 to 9 nights', 'FIT, food and wine, luxury and groups.', 'Paris only, or regions too? Are timed museum entries essential?', 'August closures of some small businesses; event weeks on the Riviera.'),
+  switzerland: g('June to September for mountain excursions; December to March for snow.', '5 to 8 nights', 'Rail-based FIT, families, incentives and scenic group touring.', 'How comfortable are travellers at altitude? Who handles luggage on rail days?', 'Weather on summit days; car-free resorts; higher general price level.'),
+  italy: g('April to June and September to October.', '7 to 12 nights', 'Culture, food, honeymoons, pilgrimage and groups.', 'Which admissions must be guaranteed? Can travellers manage steps and cobbles?', 'Restricted traffic zones; summer heat; Venice water transfers; dress codes at religious sites.'),
+  austria: g('May to September; late November and December for Advent markets.', '4 to 7 nights', 'Music and culture, Alpine scenery, groups and conferences.', 'Are concert or opera dates fixed?', 'Advent weekends fill early; mountain roads in winter.'),
+  germany: g('May to September; December for Christmas markets.', '5 to 8 nights', 'MICE, trade-fair travel, heritage routes and families.', 'Is the trip linked to a trade fair or festival?', 'Fair and Oktoberfest dates raise demand sharply; city low-emission zones.'),
+  netherlands: g('April to May for tulips; June to September for cities.', '3 to 4 nights', 'Short breaks, incentives and combined Benelux routes.', 'Are bulb-field visits dependent on travel week?', 'Central Amsterdam coach restrictions; high spring demand.'),
+  belgium: g('April to October; December for markets.', '2 to 4 nights', 'Short extensions, meetings and food-led programmes.', 'Is the visit linked to institutions or an event in Brussels?', 'Compact historic centres limit coach access.'),
+  spain: g('March to June and September to November; summer for beaches.', '6 to 10 nights', 'Culture, sun and city combinations, MICE and families.', 'Can the programme follow later meal times?', 'Inland summer heat; timed entry at major monuments.'),
+  portugal: g('March to June and September to October.', '5 to 7 nights', 'Value-conscious groups, incentives, wine and coast.', 'Are steep streets a concern?', 'Hills and tram crowding in Lisbon; summer demand on the coast.'),
+  iceland: g('June to August for road touring; September to March for northern lights.', '4 to 7 nights', 'Self-paced FIT, small groups, adventure and incentives.', 'Is the priority summer landscapes or aurora? How much driving is acceptable?', 'Fast-changing weather, road closures and limited winter daylight.'),
+  norway: g('June to August for fjords; winter for northern lights.', '5 to 9 nights', 'Scenic FIT, expedition-style and incentive travel.', 'Is the priority fjords or aurora? Are sightings understood to be uncertain?', 'Short winter daylight; long distances; weather.'),
+  sweden: g('June to August; December to March in the north.', '4 to 7 nights', 'Design and city breaks, nature and winter experiences.', 'City only, or Lapland too?', 'Reduced hours around midsummer; distances to the north.'),
+  denmark: g('May to September; December for festive Copenhagen.', '3 to 5 nights', 'Short breaks, families, design and meetings.', 'Is cycling part of the programme?', 'Summer demand; higher general price level.'),
+  finland: g('June to August for lakes; December to March for snow.', '4 to 7 nights', 'Winter incentives, families and nature travel.', 'Do travellers have suitable clothing for Arctic conditions?', 'Very cold winters; early sell-out of Lapland in December.'),
+};
+// Entry formalities. Checked 31 December 2026; travellers must confirm for their own nationality.
+export const ENTRY = {
+  uk: 'Many nationalities need either a visa or an Electronic Travel Authorisation (£20) before travelling to the UK. <a href="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta" rel="noopener">Check on GOV.UK</a>.',
+  schengen: 'Part of the Schengen area. Some nationalities need a Schengen visa. The Entry/Exit System has been fully operational since 10 April 2026. ETIAS is not yet in operation; the European Commission currently plans it for the second quarter of 2027. <a href="https://travel-europe.europa.eu/etias" rel="noopener">Check the official EU site</a>.',
+};

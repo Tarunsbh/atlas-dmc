@@ -16,8 +16,8 @@ export const MARK = `<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" fo
 export const logo = (href = '/') => `<a class="logo" href="${href}" aria-label="Atlas DMC home">${MARK}<span><b>Atlas</b><small>DMC</small></span></a>`;
 
 const NAV = [
-  ['Home', '/'], ['Destinations', '/destinations/', 'dest'], ['Services', '/services/', 'svc'], ['Holidays', '/packages/'], ['Visa', '/visa/'], ['Hotels', '/hotels/'],
-  ['Transportation', '/transportation/'], ['Activities', '/experiences/'], ['Group Travel', '/group-travel/'], ['About Us', '/about/'],
+  ['Destinations', '/destinations/', 'dest'], ['Services', '/services/', 'svc'], ['Holidays', '/packages/'], ['Visa', '/visa/'], ['Hotels', '/hotels/'],
+  ['Transportation', '/transportation/'], ['Activities', '/experiences/'], ['Group Travel', '/group-travel/'], ['Knowledge', '/knowledge/'], ['About Us', '/about/'],
 ];
 
 const megaDest = () => `<div class="mega" id="mega-dest"><div class="wrap mega-grid mega-dest">
@@ -47,7 +47,7 @@ const header = (path) => `<a class="skip" href="#main">Skip to content</a>
 <a href="/">Home</a>
 <details><summary>Destinations</summary><a href="/destinations/">All destinations</a>${COUNTRIES.map((c) => `<a href="/destinations/${c.slug}/">${c.name}</a>`).join('')}</details>
 <details><summary>Services</summary><a href="/services/">All services</a>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</details>
-${NAV.slice(3).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="/contact/">Contact</a>
+${NAV.slice(2).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="/contact/">Contact</a>
 </nav>
 <div class="drawer-actions">${curSelect()}<a class="btn btn-accent" href="/request-quote/">Request a Quote</a><a class="btn" href="/become-a-partner/">Become a Partner</a><a class="btn btn-line" href="/partners/login/">Partner Login</a></div>
 </div>`;
@@ -57,7 +57,7 @@ const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
 <p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a><br><a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a></p></div>
 <div><p class="label">Destinations</p>${['united-kingdom', 'france', 'switzerland', 'italy', 'germany', 'norway'].map((s) => `<a href="/destinations/${s}/">${COUNTRIES.find((c) => c.slug === s).name}</a>`).join('')}<a href="/destinations/">View all</a></div>
 <div><p class="label">Services</p>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</div>
-<div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
+<div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/faq/">FAQ</a><a href="/glossary/">Glossary</a><a href="/insights/">Insights</a><a href="/resources/">Resources</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
 </div>
 <div class="wrap footer-base">
 <p><a href="/photo-credits/">Photography credits</a> <a href="/privacy/">Prototype &amp; data notice</a></p></div></footer>`;
@@ -68,8 +68,9 @@ const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).
 const text = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
 
 // Structured data is built only from what the page visibly shows.
-function structured(path, body) {
+function structured(path, body, article) {
   const out = [];
+  if (article) out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.desc, datePublished: '2026-12-31', dateModified: '2026-12-31', mainEntityOfPage: `${SITE}${path}`, author: { '@type': 'Organization', name: COMPANY.name }, publisher: { '@type': 'Organization', name: COMPANY.name } });
   if (path === '/') {
     out.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE}/#organisation`, name: COMPANY.name, url: `${SITE}/`,
       logo: `${SITE}/assets/img/brand/mark.svg`, email: COMPANY.email, telephone: COMPANY.phone,
@@ -83,10 +84,10 @@ function structured(path, body) {
   return out.map(ld).join('');
 }
 
-export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '' }) {
+export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '', article }) {
   const full = path === '/' ? 'European DMC for Travel Agents & Tour Operators | Atlas DMC' : `${title} | Atlas DMC`;
   const hidden = portal || path === '/404.html' || path === '/privacy/';
-  const first = body.match(/src="(\/assets\/img\/(?:photo|fleet)\/[^"]+)"/)?.[1] || '/assets/img/photo/hero-960.jpg';
+  const image = body.match(/src="(\/assets\/img\/(?:photo|fleet)\/[^"]+)"/)?.[1] || '/assets/img/photo/hero-960.jpg';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -95,8 +96,8 @@ export function page({ path, title, desc, body, scripts = [], portal = false, bo
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Atlas DMC">
-<meta property="og:image" content="${SITE}${first}"><meta name="twitter:card" content="summary_large_image">
-${hidden ? '' : `<link rel="canonical" href="${SITE}${path}"><meta property="og:url" content="${SITE}${path}">${structured(path, body)}`}
+<meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
+${hidden ? '' : `<link rel="canonical" href="${SITE}${path}"><meta property="og:url" content="${SITE}${path}">${structured(path, body, article)}`}
 <meta name="theme-color" content="#F5F1E8">
 ${hidden ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">

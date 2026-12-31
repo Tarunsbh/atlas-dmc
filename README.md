@@ -45,3 +45,6 @@ Each enquiry is emailed to you, and the requester gets an acknowledgement. A gma
 3. Each push to `main` tests, builds and publishes, with canonical tags, `sitemap.xml` and structured data. Partner portal pages are `noindex`. Build with `DEMO=1` to keep a whole preview out of search engines.
 
 To check a subfolder build locally: `BASE_PATH=/name node build.mjs && BASE_PATH=/name node serve.mjs`.
+
+## Content
+FAQ, glossary, guides and resources live in `src/content/`. Company claims stay hidden until `CLAIMS_VERIFIED` in `src/assets/js/data/company.js` is true. See `docs/`. Site checks: `node build.mjs && node --test tests/site.mjs`.

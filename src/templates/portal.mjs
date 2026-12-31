@@ -41,7 +41,9 @@ ${field('registration', 'Registration details', { required: true, hint: 'Company
 <fieldset><legend>Contact</legend><div class="fields">
 ${field('contact', 'Contact person', { required: true, attrs: 'autocomplete="name"' })}
 ${field('email', 'Business email', { type: 'email', required: true, attrs: 'autocomplete="email"' })}
-${field('phone', 'Phone', { type: 'tel', required: true, attrs: 'autocomplete="tel"' })}
+${field('phone', 'Phone or WhatsApp', { type: 'tel', required: true, attrs: 'autocomplete="tel"' })}
+${field('destinations', 'Destinations of interest', { wide: true })}
+${field('volume', 'Annual travellers to Europe', { options: ['Under 50', '50 to 200', '200 to 1,000', 'Over 1,000', 'Prefer not to say'] })}
 ${field('description', 'Business description', { type: 'textarea', required: true, wide: true, hint: 'Your market and the European programmes you sell.' })}
 </div></fieldset>
 <label class="check"><input type="checkbox" name="consent" required> I represent a travel business and agree to be contacted about this application.</label>

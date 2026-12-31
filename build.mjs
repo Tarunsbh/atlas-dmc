@@ -7,6 +7,10 @@ import * as P from './src/templates/public.mjs';
 import * as A from './src/templates/portal.mjs';
 import { COUNTRIES, CITIES } from './src/assets/js/data/destinations.js';
 import { SERVICE_GROUPS, ALL_SERVICES } from './src/assets/js/data/services.js';
+import * as K from './src/templates/knowledge.mjs';
+import { FAQ } from './src/content/faq.mjs';
+import { ARTICLES } from './src/content/articles.mjs';
+import { RESOURCES, csv } from './src/content/resources.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
@@ -46,6 +50,22 @@ pub('/privacy/', 'Prototype and data notice', 'How this demonstration handles da
 pub('/photo-credits/', 'Photography credits', 'Image sources, photographers and licences for the photography on the Atlas DMC website.', P.creditsPage(credits));
 pub('/404.html', 'Page not found', 'Page not found.', P.notFound());
 
+const know = (path, title, desc, body, extra) => {
+  indexed.push(path);
+  write(path, { title, desc: clip(desc), body, scripts: ['knowledge'], ...extra });
+};
+know('/knowledge/', 'Knowledge centre', 'FAQ, glossary, guides and templates for travel agents and tour operators planning European programmes.', K.knowledgeHub());
+know('/faq/', 'B2B travel FAQ', 'Searchable answers on DMCs, quotations, bookings, payments, transport, hotels and groups.', K.faqHub());
+for (const c of FAQ) know(`/faq/${c.id}/`, `${c.name}: FAQ`, `${c.name}. ${c.intro}`, K.faqCategory(c));
+know('/glossary/', 'Travel trade glossary', 'DMC, net rate, allotment, release period and other travel trade terms explained with examples.', K.glossaryPage());
+know('/insights/', 'Insights for the travel trade', 'Practical guides on choosing a DMC, quotations, rooming lists, arrivals and cancellations.', K.insightsPage());
+for (const a of ARTICLES) know(`/insights/${a.slug}/`, a.title, a.desc, K.articlePage(a), { article: a });
+know('/resources/', 'Resources for travel professionals', 'Printable checklists and CSV templates for quotations, groups and operations.', K.resourcesPage());
+for (const r of RESOURCES.filter((x) => x.kind === 'checklist')) know(`/resources/${r.slug}/`, r.name, r.desc, K.checklistPage(r));
+mkdirSync(join(dist, 'assets/downloads'), { recursive: true });
+for (const r of RESOURCES.filter((x) => x.kind === 'template')) writeFileSync(join(dist, `assets/downloads/${r.slug}.csv`), `\ufeff${csv(r.rows)}`);
+writeFileSync(join(dist, 'assets/js/data/faq-index.js'), `export default ${JSON.stringify(K.faqIndex())};\n`);
+
 write('/partners/login/', { title: 'Partner Login', desc: 'Partner login (demonstration).', portal: true, bodyClass: 'auth-page', body: A.login(), scripts: ['forms'] });
 write('/partners/register/', { title: 'Partner Registration', desc: 'Register your agency (demonstration).', portal: true, bodyClass: 'auth-page', body: A.register(), scripts: ['forms'] });
 const PORTAL = [
@@ -68,7 +88,7 @@ if (process.env.DEMO !== '1') {
 // Test builds can override the form key without editing source.
 if (process.env.ENQUIRY_URL !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), `export const ENQUIRY_URL = ${JSON.stringify(process.env.ENQUIRY_URL)};\n`);
 const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
-const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits|packages|visa';
+const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits|packages|visa|faq|glossary|insights|knowledge|resources';
 const rooted = new RegExp(`(["'\`( ])/(?=(?:${SECTIONS})/)`, 'g');
 // DEMO=1 keeps a public preview out of search engines.
 const demo = process.env.DEMO === '1';

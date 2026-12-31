@@ -47,7 +47,7 @@ async function submitEnquiry(extra = {}) {
 
 await journey('A: Home → Destination → Services → Enquiry', async () => {
   await b.goto('/');
-  await b.click('.hero a.btn', 'Explore Destinations');
+  await b.click('.hero a.btn', 'Explore Our Destinations');
   assert.equal(await path(), '/destinations/');
   await b.click('.country-row h2 a', 'Switzerland');
   await b.click('.city-grid .tile', 'Lucerne');
@@ -207,6 +207,7 @@ await journey('I: Validation and invalid dates', async () => {
 });
 
 await journey('I2: Date picker and keyboard autocomplete', async () => {
+  await b.viewport(1280);
   await b.goto('/request-quote/');
   await b.click('#f-start');
   await has('.cal', 'Mo');

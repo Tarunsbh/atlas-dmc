@@ -20,7 +20,7 @@ export const SERVICE_GROUPS = [
   {
     slug: 'transportation', name: 'Transportation', nav: 'Transportation', img: 'coach', url: '/transportation/',
     title: 'Arrivals, departures and everything between',
-    intro: 'Private cars, vans, minibuses and coaches planned around passenger numbers, luggage and timings. Atlas DMC operates its own premium vehicles, supplemented by partners where more capacity is needed.',
+    intro: 'Private cars, vans, minibuses and coaches planned around passenger numbers, luggage and timings. Vehicle category and capacity are confirmed for each request.',
     cities: ['london', 'paris', 'zurich', 'geneva', 'milan', 'frankfurt'],
     items: [
       s('airport-transfers', 'Airport transfers', 'Meet-and-greet arrivals and departures.', 'Provide flight number, time, passenger count and luggage. Vehicle category is suggested to fit.', ['Flight details used to plan pick-up', 'Meet-and-greet instructions on request', 'Return leg in the same enquiry'], 'airport'),

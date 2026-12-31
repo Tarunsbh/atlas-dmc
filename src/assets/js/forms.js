@@ -37,7 +37,7 @@ document.addEventListener('submit', async (e) => {
       s.requests.unshift({ id: uid(), ref, status: 'Submitted', submitted: new Date().toISOString(), source: 'Website enquiry', title: v.destinations, start: v.start, end: v.end, pax: +v.travellers, data: v, lines: [], history: [['Submitted', new Date().toISOString()]] });
     });
     const subject = `Enquiry ${ref}: ${v.destinations}`;
-    const fields = { Reference: ref, Agency: v.agency, Contact: v.contact, email: v.email, Phone: v.phone, Destinations: v.destinations, Passengers: v.travellers, Arrival: v.start, Departure: v.end, Requirements: v.notes, Page: location.pathname };
+    const fields = { Reference: ref, Agency: v.agency, Contact: v.contact, email: v.email, Phone: v.phone, Country: v.country, Destinations: v.destinations, Passengers: v.travellers, Adults: v.adults, Children: v.children, Rooms: v.rooms, 'Hotel category': v.stars, 'Travel type': v.travelType, Services: v.services, Budget: v.budget, Arrival: v.start, Departure: v.end, Requirements: v.notes, Page: location.pathname };
     const result = await send(subject, fields);
     showSuccess(form, `<p class="label">Enquiry recorded</p><p class="ref">${ref}</p><p><strong>Status: Submitted.</strong> This is not a booking or a confirmation.</p><p>${esc(v.destinations)} · ${esc(v.travellers)} passengers · ${fmtDate(v.start)} to ${fmtDate(v.end)}</p>${deliveryNotice(result)}<p><a class="btn btn-line" href="/partners/booking-requests/">Track it in the demo portal</a></p>`);
     wireResend(document, subject, fields);
@@ -47,7 +47,7 @@ document.addEventListener('submit', async (e) => {
     if (button.disabled) return;
     update((s) => { s.agency = { ...v, status: 'Pending verification', applied: new Date().toISOString() }; });
     const subject = `Partner application: ${v.agency}`;
-    const fields = { Agency: v.agency, 'Business type': v.businessType, Contact: v.contact, email: v.email, Phone: v.phone, Country: v.country, City: v.city, Website: v.website, Registration: v.registration, Description: v.description };
+    const fields = { Agency: v.agency, 'Business type': v.businessType, Contact: v.contact, email: v.email, Phone: v.phone, Country: v.country, City: v.city, Website: v.website, 'Destinations of interest': v.destinations, 'Annual travellers': v.volume, Registration: v.registration, Description: v.description };
     const result = await send(subject, fields);
     showSuccess(form, `<p class="label">Application received</p><h2>Pending approval</h2><p><strong>${esc(v.agency)}</strong> is recorded as <span class="status s-pending">Pending verification</span>. Registration details are checked before trade access is granted. No account has been created yet.</p>${deliveryNotice(result)}<p><a class="btn" href="/partners/dashboard/">Explore the portal in demo mode</a></p>`);
     wireResend(document, subject, fields);

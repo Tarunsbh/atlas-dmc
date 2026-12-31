@@ -1,7 +1,9 @@
 import { COUNTRIES, CITIES, REGIONS, cityBySlug, countryBySlug } from '../assets/js/data/destinations.js';
 import { SERVICE_GROUPS, ALL_SERVICES, FLEET } from '../assets/js/data/services.js';
 import { CURRENCIES } from '../assets/js/util.js';
-import { COMPANY } from '../assets/js/data/company.js';
+import { COMPANY, CLAIMS_VERIFIED } from '../assets/js/data/company.js';
+import { GUIDES, ENTRY } from '../content/guides.mjs';
+import { ARTICLES } from '../content/articles.mjs';
 import { img, esc } from './layout.mjs';
 import { ENQUIRY_URL } from '../assets/js/config.js';
 import { PACKAGES, VISA, nightsOf, duration } from '../assets/js/data/packages.js';
@@ -26,20 +28,30 @@ export const field = (name, label, { type = 'text', required = false, options, v
   return `<div class="field${wide ? ' wide' : ''}"><label for="${id}">${label}${required ? '' : ' <em>optional</em>'}</label>${control}${hint ? `<p class="hint">${hint}</p>` : ''}<p class="error" id="${id}-err" hidden></p></div>`;
 };
 
-export const quickForm = (context = '') => `<form class="form quick-form" data-form="public-enquiry" novalidate>
+const moreFields = () => `${field('adults', 'Adults', { type: 'number', attrs: 'min="0" max="500" inputmode="numeric"' })}
+${field('children', 'Children', { type: 'number', attrs: 'min="0" max="500" inputmode="numeric"', hint: 'Add ages under requirements.' })}
+${field('rooms', 'Room requirements', { attrs: 'placeholder="e.g. 5 twin, 1 single"' })}
+${field('stars', 'Hotel category', { options: ['3-star', '4-star', '5-star', 'Mixed or not sure'] })}
+${field('travelType', 'Travel type', { options: ['FIT', 'Group', 'Luxury', 'Family', 'MICE', 'Incentive', 'Educational', 'Religious', 'Other'] })}
+${field('budget', 'Estimated budget', { attrs: 'placeholder="Amount and currency"' })}
+${field('services', 'Required services', { wide: true, attrs: 'placeholder="Hotels, transfers, coach, rail, guides, meals…"' })}`;
+
+export const quickForm = (context = '', { full = false } = {}) => `<form class="form quick-form" data-form="public-enquiry" novalidate>
 <input type="hidden" name="context" value="${esc(context)}">${trap}
 <div class="fields">
 ${field('agency', 'Agency name', { required: true, attrs: 'autocomplete="organization"' })}
 ${field('contact', 'Your name', { required: true, attrs: 'autocomplete="name"' })}
 ${field('email', 'Business email', { type: 'email', required: true, attrs: 'autocomplete="email"' })}
-${field('phone', 'Phone', { type: 'tel', attrs: 'autocomplete="tel"' })}
+${field('phone', 'Phone or WhatsApp', { type: 'tel', attrs: 'autocomplete="tel" placeholder="+44 20 0000 0000"' })}
+${field('country', 'Country', { attrs: 'autocomplete="country-name"' })}
 ${field('destinations', 'Destinations or route', { required: true, value: context, attrs: 'data-autocomplete="multi" autocomplete="off"' })}
 ${field('travellers', 'Passengers', { type: 'number', required: true, attrs: 'min="1" max="500" inputmode="numeric"' })}
 ${field('start', 'Arrival date', { type: 'date', required: true, attrs: 'data-future' })}
 ${field('end', 'Departure date', { type: 'date', required: true, attrs: 'data-future data-after="start"' })}
-${field('notes', 'Requirements', { type: 'textarea', wide: true, hint: 'Hotels, transfers, sightseeing, budget and currency.' })}
+${field('notes', 'Additional requirements', { type: 'textarea', wide: true, hint: 'Do not include passport numbers or health details.' })}
 </div>
-<button class="btn btn-accent">Submit enquiry</button>
+<details class="more-fields"${full ? ' open' : ''}><summary>Rooms, hotel category, services and budget</summary><div class="fields">${moreFields()}</div></details>
+<button class="btn btn-accent">Request a Tailor-Made Proposal</button>
 <p class="hint">${sends ? 'Your details are emailed to Atlas DMC, and an acknowledgement is sent to your address. <a href="/privacy/">How we handle them</a>.' : 'Prototype: submission is simulated and stored only in this browser. Nothing is sent.'}</p>
 </form>`;
 
@@ -83,6 +95,7 @@ export function visaPage() {
   const row = (v, apply, time) => `<article class="panel-box"><h2>${v.name}</h2><dl><dt>Adult fee</dt><dd>${v.currency} ${v.adult}</dd><dt>Child fee</dt><dd>${v.currency} ${v.child}${v.currency === 'EUR' ? ' (about ages 6–11; check the source)' : ''}</dd><dt>When to apply</dt><dd>${apply}</dd><dt>Usual decision</dt><dd>${time}</dd></dl><p><a href="${v.source}" rel="noopener">Official source</a></p></article>`;
   return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Visa']])}<h1>Visa assistance</h1><p class="lede">Document checklists, itinerary and accommodation letters and application timing for your clients. Our assistance fee is quoted on request. The visa decision rests with the authorities and cannot be guaranteed.</p></div></section>
 <section class="section tight"><div class="wrap duo">${row(VISA.schengen, '15 days to 6 months before travel', '15 days, up to 45')}${row(VISA.uk, 'Up to 3 months before travel', 'About 3 weeks')}</div></section>
+<section class="section tight"><div class="wrap duo"><div><h2>Schengen entry systems</h2><p>${ENTRY.schengen}</p></div><div><h2>UK entry</h2><p>${ENTRY.uk}</p></div></div></section>
 <section class="section tint"><div class="wrap intro-grid"><div><h2>Usual documents</h2><ul class="ticks"><li>Passport valid beyond the trip, with blank pages</li><li>Application form and photographs</li><li>Itinerary, hotel and travel reservations</li><li>Proof of funds and employment or business</li><li>Travel medical insurance (required for Schengen)</li></ul></div><div><h2>Check before you apply</h2><p>Requirements depend on nationality, residence and purpose. Some nationalities need no visa, or an electronic authorisation instead. Fees checked ${VISA.checked} and can change.</p></div></div></section>
 ${enquirySection('', 'Ask for visa assistance')}`;
 }
@@ -95,7 +108,7 @@ export function home() {
 <section class="hero"><div class="hero-media">${img('hero', 'Varenna on Lake Como, with pastel houses above the water', { eager: true, sizes: '(max-width: 900px) 100vw, 62vw' })}</div>
 <div class="hero-copy"><p class="label">B2B destination management · UK, Europe &amp; Scandinavia</p><h1>Europe, Beautifully <i>Connected.</i></h1>
 <p class="lede">Discover exceptional European destinations, carefully arranged ground services and complete travel programmes through your trusted DMC partner.</p>
-<div class="btns"><a class="btn" href="/destinations/">Explore Destinations</a><a class="btn btn-accent" href="/partners/itinerary-builder/">Build Your Programme</a></div></div></section>
+<div class="btns"><a class="btn" href="/destinations/">Explore Our Destinations</a><a class="btn btn-accent" href="/become-a-partner/">Become a Travel Partner</a></div></div></section>
 
 <section class="discover"><div class="wrap"><form class="discover-bar" action="/destinations/" role="search">
 <div class="field"><label for="home-q">Where are your clients going?</label><input id="home-q" name="q" data-autocomplete autocomplete="off" placeholder="City or country"></div>
@@ -116,8 +129,8 @@ ${packageCards(PACKAGES.slice(0, 6))}</div></section>
 <div><p class="label">Hotels &amp; accommodation</p><h2>The right address for each traveller</h2><p>Luxury, premium, boutique, business and group hotels, requested against your dates, rooming list and budget. Conditions are stated with every quotation.</p>
 <ul class="ticks"><li>Consistent category across multi-city routes</li><li>Family, triple and connecting rooms requested</li><li>Group release dates set out clearly</li></ul><a class="arrow" href="/hotels/">Accommodation services</a></div></div></section>
 
-<section class="fleet-band"><figure>${img('fleet:car-fleet', 'Atlas DMC vehicles lined up, including Mercedes-Benz and Volkswagen models', { sizes: '100vw', cls: 'fleet-photo' })}</figure>
-<div class="wrap"><div class="fleet-card"><p class="label">Private transportation</p><h2>Our own vehicles, on the road for your clients</h2><p>Airport and station transfers, chauffeur days and multi-country touring, with partner coaches for larger groups.</p>
+<section class="fleet-band"><figure>${img('fleet:car-fleet', 'Mercedes-Benz and Volkswagen touring vehicles', { sizes: '100vw', cls: 'fleet-photo' })}</figure>
+<div class="wrap"><div class="fleet-card"><p class="label">Private transportation</p><h2>${CLAIMS_VERIFIED ? 'Our own vehicles, on the road for your clients' : 'Vehicles matched to your passengers and luggage'}</h2><p>Airport and station transfers, chauffeur days and multi-country touring, with coaches for larger groups.</p>
 <ul class="fleet-list">${FLEET.map((f) => `<li><b>${f.name}</b><span>${f.type} · up to ${f.seats}</span></li>`).join('')}</ul>
 <a class="btn" href="/transportation/">View transportation</a></div></div></section>
 
@@ -135,15 +148,18 @@ ${packageCards(PACKAGES.slice(0, 6))}</div></section>
 <ol class="route">${[['london', 2], ['paris', 3], ['zurich', 1], ['lucerne', 2], ['milan', 1], ['venice', 2], ['rome', 3]].map(([s, n]) => `<li><a href="${cityBySlug(s).url}"><b>${cityBySlug(s).name}</b><span>${n} night${n > 1 ? 's' : ''}</span></a></li>`).join('')}</ol>
 <a class="btn btn-accent" href="/partners/itinerary-builder/?sample=grand">Open this route in the builder</a></div></section>
 
-<section class="section tint"><div class="wrap why"><div><p class="label">Why partner with us</p><h2>A trade-only partner who knows the ground</h2><p>We work with travel professionals, not their clients, so the relationship stays yours.</p></div>
-<dl>${[['Trade only', 'No direct-to-consumer selling that competes with your agency.'], ['Own premium vehicles', 'Mercedes-Benz and other vehicles, with partners for extra capacity.'], ['Offices in key markets', 'London, Frankfurt, New Delhi and Singapore.'], ['Operations support', 'Assistance for confirmed travel, around the clock.']].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-<ul class="figures">${COMPANY.figures.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul></div></section>
+<section class="section tint"><div class="wrap why"><div><p class="label">Why partner with us</p><h2>A trade-only partner who knows the ground</h2><p>A ground partner for travel professionals planning European programmes.</p></div>
+<dl>${[['Trade focus', 'Built for agencies and operators, so the client relationship stays yours.'], ['One brief, all services', 'Hotels, transport, guides and admissions requested together.'], ['Written terms', 'Inclusions, conditions and validity set out with each quotation.'], ['Clear confirmation', 'Nothing is booked until it is confirmed to you in writing.'], ...(CLAIMS_VERIFIED ? [['Offices in key markets', 'London, Frankfurt, New Delhi and Singapore.'], ['Operations support', 'Assistance for confirmed travel, around the clock.']] : [])].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+${CLAIMS_VERIFIED ? `<ul class="figures">${COMPANY.figures.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul>` : ''}</div></section>
 
 <section class="section"><div class="wrap">${head('How the partnership works', 'From first enquiry to confirmed travel')}
 <ol class="steps">${[['Register your agency', 'Share your business details. Accounts are verified before trade terms are released.'], ['Send the programme', 'Use the portal or the enquiry form: route, dates, travellers and services.'], ['Review the quotation', 'We cost the request. Ask for revisions until it fits.'], ['Request the booking', 'Accept the quotation and request booking. It is confirmed only when we confirm it.']].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
 
 <section class="expertise">${img('austria', 'Hallstatt village beside its lake', { sizes: '100vw' })}<div class="wrap"><div class="panel"><p class="label">Destination expertise</p><h2>Details that decide how a trip feels</h2>
 <ul>${[cityBySlug('venice'), cityBySlug('zermatt'), cityBySlug('florence')].map((c) => `<li><b>${c.name}</b> ${c.local}</li>`).join('')}</ul><a class="arrow" href="/destinations/">Read destination notes</a></div></div></section>
+
+<section class="section"><div class="wrap">${head('Knowledge for the trade', 'Plan with better information', 'Answers, definitions and working templates for agents and operators.', ['Knowledge centre', '/knowledge/'])}
+<div class="editorial-row">${ARTICLES.slice(0, 3).map((a) => `<a href="/insights/${a.slug}/"><p class="label">${a.topic}</p><h3>${a.title}</h3><p>${a.desc}</p></a>`).join('')}</div></div></section>
 
 ${cta('Your European destination partner starts here.', 'Register your agency to request net quotations and build programmes online.')}
 ${enquirySection('', 'Speak to our destination team')}`;
@@ -165,11 +181,16 @@ export function destinationsIndex() {
 const serviceStrip = (slugs) => `<ul class="service-strip">${slugs.map((s) => { const x = ALL_SERVICES.find((i) => i.slug === s); return `<li><a href="${x.url}"><b>${x.name}</b><span>${x.summary}</span></a></li>`; }).join('')}</ul>`;
 const itinCards = (list) => list.map((it) => `<article class="itin"><p class="label">${it.nights} nights · suggested</p><h3>${it.name}</h3><p class="itin-route">${it.route.map((r) => `<a href="${cityBySlug(r).url}">${cityBySlug(r).name}</a>`).join('<i aria-hidden="true"></i>')}</p><a class="arrow" href="/partners/itinerary-builder/?route=${it.route.join(',')}&nights=${it.nights}">Customise in builder</a></article>`).join('');
 
+const planning = (c) => { const g = GUIDES[c.slug]; return `<section class="section tint" id="planning"><div class="wrap">${head('Planning notes', `Selling ${c.name}`, 'General guidance for trade planning. Confirm dates, access and availability for each programme.')}
+<dl class="arrange"><div><dt>Best time to visit</dt><dd>${g.best}</dd></div><div><dt>Suggested length</dt><dd>${g.stay}</dd></div><div><dt>Suits</dt><dd>${g.suits}</dd></div><div><dt>Ask your client</dt><dd>${g.ask}</dd></div><div><dt>Watch for</dt><dd>${g.watch}</dd></div><div><dt>Entry</dt><dd>${c.slug === 'united-kingdom' ? ENTRY.uk : ENTRY.schengen}</dd></div></dl>
+<p><a class="arrow" href="/faq/transportation/">Transport questions</a> &nbsp; <a class="arrow" href="/resources/quotation-request-checklist/">Quotation checklist</a></p></div></section>`; };
+
 export function countryPage(c) {
   return `<section class="dest-hero">${img(c.slug, `${c.name} landscape`, { eager: true, sizes: '100vw' })}<div class="wrap"><div class="dest-title"><p class="label">${c.name} DMC · ${c.region}</p><h1>${c.name}</h1><p>${c.tagline}</p></div></div></section>
 <div class="wrap">${crumbs([['Home', '/'], ['Destinations', '/destinations/'], [c.name]])}</div>
-<nav class="subnav" aria-label="On this page"><div class="wrap">${[['Overview', 'overview'], ['Cities', 'cities'], ['Arrangements', 'arrangements'], ['Itineraries', 'itineraries'], ['Enquire', 'enquire']].map(([t, h]) => `<a href="#${h}">${t}</a>`).join('')}</div></nav>
+<nav class="subnav" aria-label="On this page"><div class="wrap">${[['Overview', 'overview'], ['Planning', 'planning'], ['Cities', 'cities'], ['Arrangements', 'arrangements'], ['Itineraries', 'itineraries'], ['Enquire', 'enquire']].map(([t, h]) => `<a href="#${h}">${t}</a>`).join('')}</div></nav>
 <section class="section" id="overview"><div class="wrap intro-grid"><p class="intro">${c.intro}</p><div><p class="label">Highlights</p><ul class="ticks">${c.highlights.map((h) => `<li>${h}</li>`).join('')}</ul></div></div></section>
+${planning(c)}
 <section class="section tight" id="cities"><div class="wrap">${head('Cities &amp; regions', `Where to go in ${c.name}`)}<div class="city-grid n${Math.min(c.cities.length, 5)}">${c.cities.map((x) => cityTile(x.slug)).join('')}</div>
 <h3 class="sub">Popular attractions</h3><ul class="attractions">${c.cities.flatMap((x) => x.attractions.slice(0, c.cities.length > 2 ? 4 : 6).map((a) => `<li><b>${a}</b><span>${x.name}</span></li>`)).join('')}</ul></div></section>
 <section class="section tint" id="arrangements"><div class="wrap">${head('Arrangements', 'How we handle the ground')}
@@ -208,9 +229,9 @@ ${SERVICE_GROUPS.map((g, i) => `<section class="section${i % 2 ? ' tint' : ''}">
 export function groupPage(g) {
   const isT = g.slug === 'transportation';
   return `<section class="split-hero"><div>${crumbs([['Home', '/'], ['Services', '/services/'], [g.nav]])}<p class="label">${g.name}</p><h1>${g.title}</h1><p class="lede">${g.intro}</p><div class="btns"><a class="btn btn-accent" href="#enquire">Enquire</a><a class="btn btn-line" href="/partners/${g.slug === 'hotels' ? 'hotels' : isT ? 'transfers' : g.slug === 'experiences' ? 'experiences' : 'itinerary-builder'}/">${g.slug === 'programmes' ? 'Build a programme' : 'Search in partner portal'}</a></div></div>
-<figure>${img(isT ? 'fleet:car-fleet' : g.slug === 'programmes' ? 'france' : g.img, isT ? 'Atlas DMC vehicles' : g.name, { eager: true })}</figure></section>
+<figure>${img(isT ? 'fleet:car-fleet' : g.slug === 'programmes' ? 'france' : g.img, isT ? 'Touring vehicles' : g.name, { eager: true })}</figure></section>
 <section class="section"><div class="wrap service-rows">${g.items.map((s) => `<a class="service-row" href="/services/${s.slug}/">${img(s.img, s.name, { sizes: '220px' })}<div><h3>${s.name}</h3><p>${s.summary}</p></div><ul>${s.benefits.map((b) => `<li>${b}</li>`).join('')}</ul></a>`).join('')}</div></section>
-${isT ? `<section class="section tint"><div class="wrap">${head('Fleet', 'Vehicles we operate', 'Vehicle models and configurations are subject to availability. A similar category may be provided according to destination and operational requirements.')}<div class="fleet-grid">${FLEET.map((f) => `<article>${img(`fleet:${f.slug}`, f.name)}<h3>${f.name}</h3><p class="label">${f.type} · up to ${f.seats} passengers</p><p>${f.note}</p><a class="arrow" href="/partners/transfers/?vehicle=${f.slug}">Select this vehicle</a></article>`).join('')}</div></div></section>` : ''}
+${isT ? `<section class="section tint"><div class="wrap">${head('Fleet', CLAIMS_VERIFIED ? 'Vehicles we operate' : 'Vehicle types you can request', 'Vehicle models and configurations are subject to availability. A similar category may be provided according to destination and operational requirements.')}<div class="fleet-grid">${FLEET.map((f) => `<article>${img(`fleet:${f.slug}`, f.name)}<h3>${f.name}</h3><p class="label">${f.type} · up to ${f.seats} passengers</p><p>${f.note}</p><a class="arrow" href="/partners/transfers/?vehicle=${f.slug}">Select this vehicle</a></article>`).join('')}</div></div></section>` : ''}
 ${g.slug === 'experiences' ? activitiesByCity() : ''}
 ${g.slug === 'programmes' ? `<section class="section sage"><div class="wrap">${head('Group planning', 'What to send us for a group quotation')}<ol class="steps">${[['Numbers and rooming', 'Passengers, twin, single and triple split, tour-leader rooms.'], ['Route and dates', 'Cities in order, nights, flight or rail arrival details.'], ['On the road', 'Coach days, guide languages, meals and dietary needs.'], ['Budget', 'Hotel category, target price per person and currency.']].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol><a class="btn" href="/partners/itinerary-builder/?sample=group">Start a 35-passenger example</a></div></section>` : ''}
 <section class="section tight"><div class="wrap"><p class="label">Destinations for this service</p><ul class="pill-links">${g.cities.map((s) => `<li><a href="${cityBySlug(s).url}">${cityBySlug(s).name}</a></li>`).join('')}</ul></div></section>
@@ -228,21 +249,21 @@ ${enquirySection('', `${s.name} enquiry`)}`;
 }
 
 export function partnerPage() {
-  const faq = [['Who can register?', 'Travel agencies, tour operators, wholesalers, luxury and group specialists, corporate travel and MICE organisers. We do not sell to individual travellers.'], ['How do I submit an enquiry?', 'Through the partner portal, or the enquiry form on this site. Include route, dates, passenger numbers and the services needed.'], ['How do quotations work?', 'Our team costs your request with the relevant suppliers. You receive a quotation with inclusions and conditions, and may ask for revisions.'], ['When is a booking confirmed?', 'Only when Atlas DMC confirms it in writing, after you accept a quotation and request booking. A submitted request is never a reservation.'], ['What support is offered?', 'Planning support before travel and 24/7 operational assistance for confirmed programmes.'], ['Are rates guaranteed?', 'Rates and availability can change until a booking is confirmed. Validity is stated on each quotation.']];
+  const faq = [['Who can register?', 'Travel agencies, tour operators, wholesalers, luxury and group specialists, corporate travel and MICE organisers. This site is not intended for individual travellers.'], ['How do I submit an enquiry?', 'Through the partner portal, or the enquiry form on this site. Include route, dates, passenger numbers and the services needed.'], ['How do quotations work?', 'Our team costs your request with the relevant suppliers. You receive a quotation with inclusions and conditions, and may ask for revisions.'], ['When is a booking confirmed?', 'Only when Atlas DMC confirms it in writing, after you accept a quotation and request booking. A submitted request is never a reservation.'], ['What support is offered?', 'Planning support before travel. Ask for the out-of-hours contact for each confirmed programme.'], ['Are rates guaranteed?', 'Rates and availability can change until a booking is confirmed. Validity is stated on each quotation.']];
   return `<section class="split-hero"><div>${crumbs([['Home', '/'], ['Become a Partner']])}<p class="label">For the travel trade only</p><h1>Your European Destination Partner Starts Here.</h1><p class="lede">Ground handling across the UK, Europe and Scandinavia for agencies that want one dependable point of contact.</p><div class="btns"><a class="btn btn-accent" href="/partners/register/">Apply for a partner account</a><a class="btn btn-line" href="#faq">Read the FAQ</a></div></div><figure>${img('zurich', 'Zurich old town beside the Limmat', { eager: true })}</figure></section>
 <section class="section"><div class="wrap intro-grid"><div><h2>Who can become a partner</h2><ul class="ticks cols">${['International travel agencies', 'Tour operators', 'Wholesale travel companies', 'Luxury travel agencies', 'Group travel organisers', 'FIT specialists', 'Corporate travel organisers', 'MICE companies'].map((x) => `<li>${x}</li>`).join('')}</ul></div>
 <div><h2>What we provide</h2><p>Hotels, airport and station transfers, private vehicles and coaches, rail, guides, attraction tickets, meals and complete FIT, group and multi-country programmes.</p><p><a href="/destinations/">Destination coverage</a> · <a href="/services/">Services</a></p></div></div></section>
 <section class="section tint"><div class="wrap">${head('The process', 'Enquiry, quotation, booking request')}<ol class="steps">${[['Enquire', 'Build a programme in the portal or describe it in the form.'], ['Quotation', 'We cost it and state inclusions, conditions and validity.'], ['Revise', 'Adjust hotels, routing or services until it fits.'], ['Booking request', 'Accept and request booking. We confirm, or explain what has changed.']].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
-<section class="section"><div class="wrap duo"><div><h2>Partner benefits</h2><ul class="ticks"><li>B2B net quotations for travel partners</li><li>Trade-only model that protects your client relationship</li><li>Own premium vehicles with partner capacity</li><li>Itinerary building and request tracking in one place</li><li>24/7 assistance for confirmed travel</li></ul></div>
+<section class="section"><div class="wrap duo"><div><h2>Partner benefits</h2><ul class="ticks"><li>B2B net quotations for travel partners</li><li>Trade-only model that protects your client relationship</li><li>Transport matched to group size and luggage</li><li>Itinerary building and request tracking in one place</li><li>One reference for each request</li></ul></div>
 <div><h2>Registration requirements</h2><ul class="ticks"><li>Registered travel business</li><li>Business email address and telephone</li><li>Company registration, VAT, GST or trade-licence details</li><li>Short description of your market and programmes</li></ul><p>Applications are reviewed before trade access is granted.</p><a class="btn" href="/partners/register/">Open the application form</a></div></div></section>
 <section class="section tint" id="faq"><div class="wrap narrow"><h2>Questions agents ask</h2>${faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 ${enquirySection('', 'Prefer to talk first?')}`;
 }
 
 export function aboutPage() {
-  return `<section class="split-hero"><div>${crumbs([['Home', '/'], ['About Us']])}<p class="label">About Atlas DMC</p><h1>A trade-only partner for European journeys</h1><p class="lede">Atlas DMC is a B2B destination management company providing ground handling and travel solutions across Europe, the United Kingdom and Scandinavia.</p></div><figure>${img('fleet:amit-malhotra-with-cars', 'A Atlas DMC team member with the company vehicles', { eager: true })}</figure></section>
-<section class="section"><div class="wrap intro-grid"><div><h2>What we do</h2><p class="intro">We work exclusively with travel agents, tour operators and wholesalers: tailor-made FIT packages, group tours, multi-country itineraries, hotels, transfers, private vehicles and coaches, rail, guides, attraction tickets and meals.</p><p>Our aim is to simplify European travel for partners through destination knowledge, considered pricing, dependable operations and support on the ground.</p></div>
-<ul class="figures stack">${COMPANY.figures.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul></div></section>
+  return `<section class="split-hero"><div>${crumbs([['Home', '/'], ['About Us']])}<p class="label">About Atlas DMC</p><h1>A trade-only partner for European journeys</h1><p class="lede">Atlas DMC is a B2B destination management company providing ground handling and travel solutions across Europe, the United Kingdom and Scandinavia.</p></div><figure>${CLAIMS_VERIFIED ? img('fleet:amit-malhotra-with-cars', 'An Atlas DMC team member with the company vehicles', { eager: true }) : img('lucerne', 'Chapel Bridge, Lucerne', { eager: true })}</figure></section>
+<section class="section"><div class="wrap intro-grid"><div><h2>What we do</h2><p class="intro">We work with travel agents, tour operators and wholesalers: tailor-made FIT packages, group tours, multi-country itineraries, hotels, transfers, private vehicles and coaches, rail, guides, attraction tickets and meals.</p><p>Our aim is to simplify European travel for partners through destination knowledge, considered pricing, dependable operations and support on the ground.</p></div>
+${CLAIMS_VERIFIED ? `<ul class="figures stack">${COMPANY.figures.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul>` : `<div><p class="label">Plan with us</p><ul class="ticks"><li><a href="/destinations/">Destinations covered</a></li><li><a href="/services/">Services you can request</a></li><li><a href="/faq/working-with-atlas/">How working together works</a></li></ul></div>`}</div></section>
 ${cta()}`;
 }
 
@@ -252,8 +273,8 @@ ${enquirySection('', 'Send a message')}`;
 }
 
 export function quotePage() {
-  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Request a Quote']])}<h1>Request a quotation</h1><p class="lede">For travel professionals. For a detailed multi-city programme, use the <a href="/partners/itinerary-builder/">itinerary builder</a>.</p></div></section>
-<section class="section tight"><div class="wrap narrow">${quickForm('')}</div></section>`;
+  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Request a Quote']])}<h1>Request a B2B proposal</h1><p class="lede">For travel professionals. For a detailed multi-city programme, use the <a href="/partners/itinerary-builder/">itinerary builder</a>.</p></div></section>
+<section class="section tight"><div class="wrap narrow">${quickForm('', { full: true })}</div></section>`;
 }
 
 export function privacyPage() {
