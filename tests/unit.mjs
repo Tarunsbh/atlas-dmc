@@ -91,3 +91,22 @@ test('mailer: owner gets the enquiry, requester gets a fixed acknowledgement onc
   assert.equal(post({ email: 'sam@acme.example' }).acknowledged, false);
   assert.equal(post({ email: 'a@b.co,c@d.co' }).success, false);
 });
+
+test('package quotes: every package prices, and options change the total', async () => {
+  const { PACKAGES } = await import('../src/assets/js/data/packages.js');
+  const { quote, defaultChoice, activitiesFor } = await import('../src/assets/js/quote.js');
+  for (const p of PACKAGES) {
+    const q = quote(p, defaultChoice(p));
+    assert.equal(q.unpriced, 0, p.slug);
+    assert.ok(q.total > 0 && activitiesFor(p).length >= p.stops.length, p.slug);
+  }
+  const p = PACKAGES[0];
+  const base = quote(p, defaultChoice(p));
+  assert.equal(base.rooms, 1);
+  assert.ok(quote(p, { ...defaultChoice(p), stars: 5 }).total > base.total);
+  assert.ok(quote(p, { ...defaultChoice(p), transfers: false }).total < base.total);
+  const visa = quote(p, { ...defaultChoice(p), children: 1, visa: true });
+  assert.deepEqual(visa.visas.map((v) => v.total), [225, 405]);
+  const odd = quote(p, { ...defaultChoice(p), adults: 999, children: -4, nights: ['x', 99], rooms: 500 });
+  assert.deepEqual([odd.adults, odd.children, odd.nights, odd.rooms], [49, 0, [3, 14], 49]);
+});

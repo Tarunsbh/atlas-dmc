@@ -29,6 +29,9 @@ const pub = (path, title, desc, body) => {
 };
 
 pub('/', 'Home', 'B2B European DMC for travel agents and tour operators: hotels, transfers, coaches, guides, FIT and group programmes across the UK, Europe and Scandinavia.', P.home());
+write('/packages/', { title: 'Holiday packages', desc: 'Customisable European holiday packages for travel agents, with an instant indicative estimate.', body: P.packagesPage(), scripts: ['forms', 'packages'] });
+indexed.push('/packages/');
+pub('/visa/', 'Visa assistance', 'Schengen and UK visitor visa assistance for travel agents: fees, timing and documents.', P.visaPage());
 pub('/destinations/', 'European destinations', 'Explore 15 European countries and their cities with Atlas DMC.', P.destinationsIndex());
 for (const c of COUNTRIES) pub(`/destinations/${c.slug}/`, `${c.name} DMC for travel agents`, `${c.tagline}. B2B ground handling in ${c.name}.`, P.countryPage(c));
 for (const c of CITIES) pub(c.url, `${c.name} DMC for travel agents`, `${c.intro} B2B arrangements in ${c.name}.`, P.cityPage(c));
@@ -65,7 +68,7 @@ if (process.env.DEMO !== '1') {
 // Test builds can override the form key without editing source.
 if (process.env.ENQUIRY_URL !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), `export const ENQUIRY_URL = ${JSON.stringify(process.env.ENQUIRY_URL)};\n`);
 const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
-const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits';
+const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits|packages|visa';
 const rooted = new RegExp(`(["'\`( ])/(?=(?:${SECTIONS})/)`, 'g');
 // DEMO=1 keeps a public preview out of search engines.
 const demo = process.env.DEMO === '1';

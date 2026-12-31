@@ -3,6 +3,9 @@ import { SERVICE_GROUPS, ALL_SERVICES, FLEET } from '../assets/js/data/services.
 import { COMPANY } from '../assets/js/data/company.js';
 import { img, esc } from './layout.mjs';
 import { ENQUIRY_URL } from '../assets/js/config.js';
+import { PACKAGES, VISA } from '../assets/js/data/packages.js';
+import { defaultChoice, quote } from '../assets/js/quote.js';
+import { productById } from '../assets/js/data/products.js';
 
 export const sends = Boolean(process.env.ENQUIRY_URL ?? ENQUIRY_URL);
 const trap = '<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">';
@@ -43,8 +46,48 @@ const enquirySection = (context, title = 'Enquire about this') => `<section clas
 
 const cityTile = (slug, cls = '') => { const c = cityBySlug(slug); return `<a class="tile ${cls}" href="${c.url}">${img(c.slug, `${c.name}, ${c.country}`)}<span><b>${c.name}</b><small>${c.country}</small></span></a>`; };
 
+const gbp = (n) => `£${Math.round(n).toLocaleString('en-GB')}`;
+const packageCards = () => `<div class="pkg-grid">${PACKAGES.map((p) => { const q = quote(p, defaultChoice(p)); return `<a class="pkg-card" href="/packages/?p=${p.slug}">${img(p.img, p.name, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div><h3>${p.name}</h3><p>${q.totalNights} nights · ${p.stops.map(([c]) => cityBySlug(c).name).join(', ')}</p><p><b>From ${gbp(q.perPerson)}</b> per person, sample rate</p><span class="arrow">Customise and price</span></div></a>`; }).join('')}</div>`;
+
+export function packagesPage() {
+  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Holidays']])}<h1>Holiday packages</h1><p class="lede">Pick a package, change anything, and the estimate updates as you go.</p></div></section>
+<section class="section tight" id="packager"><div class="wrap">
+<div class="pkg-tabs" role="group" aria-label="Package">${PACKAGES.map((p) => `<button type="button" data-pkg="${p.slug}">${p.name}</button>`).join('')}</div>
+<noscript><p class="notice warn">The live price calculator needs JavaScript.</p></noscript>
+<div class="pkg-layout"><div class="form">
+<h2>Travellers and hotels</h2><div class="fields">
+<div class="field"><label for="o-adults">Adults</label><input id="o-adults" type="number" min="1" max="49" value="2" data-opt="adults" inputmode="numeric"></div>
+<div class="field"><label for="o-children">Children (6–11)</label><input id="o-children" type="number" min="0" max="48" value="0" data-opt="children" inputmode="numeric"></div>
+<div class="field"><label for="o-stars">Hotel category</label><select id="o-stars" data-opt="stars"><option value="3">3-star</option><option value="4" selected>4-star</option><option value="5">5-star</option></select></div>
+<div class="field"><label for="o-rooms">Rooms <em>blank = twin share</em></label><input id="o-rooms" type="number" min="1" max="49" data-opt="rooms" inputmode="numeric"></div>
+<div class="field"><label for="o-cur">Currency</label><select id="o-cur" data-currency><option>GBP</option><option>EUR</option><option>CHF</option><option>USD</option></select></div></div>
+<h2>Nights</h2><div class="fields" data-nights></div>
+<h2>Included services</h2>
+<label class="check"><input type="checkbox" data-opt="transfers" checked> <span>Private airport or station transfers</span></label>
+<label class="check"><input type="checkbox" data-opt="intercity" checked> <span>Rail between cities</span></label>
+<label class="check"><input type="checkbox" data-opt="guide"> <span>Half-day local guide in each city</span></label>
+<label class="check"><input type="checkbox" data-opt="visa"> <span>Visa assistance (show government fees)</span></label>
+<h2>Activities</h2><div data-activities></div></div>
+<aside class="pkg-quote panel-box" id="quote" data-quote aria-live="polite"></aside></div>
+<div class="pkg-send" id="send"><h2>Request this package</h2><form class="form" data-package-form novalidate>${trap}<div class="fields">
+${field('agency', 'Agency name', { required: true })}${field('contact', 'Your name', { required: true })}${field('email', 'Business email', { type: 'email', required: true })}${field('phone', 'Phone', { type: 'tel' })}${field('start', 'Arrival date', { type: 'date', required: true, attrs: 'data-future' })}
+</div><button class="btn btn-accent">Submit request</button>
+<p class="hint">${sends ? 'Your details and selections are emailed to Atlas DMC. <a href="/privacy/">How we handle them</a>.' : 'Prototype: nothing is sent.'}</p></form></div>
+<div class="pkg-bar" data-bar></div></div></section>`;
+}
+
+export function visaPage() {
+  const row = (v, apply, time) => `<article class="panel-box"><h2>${v.name}</h2><dl><dt>Adult fee</dt><dd>${v.currency} ${v.adult}</dd><dt>Child fee</dt><dd>${v.currency} ${v.child}${v.currency === 'EUR' ? ' (about ages 6–11; check the source)' : ''}</dd><dt>When to apply</dt><dd>${apply}</dd><dt>Usual decision</dt><dd>${time}</dd></dl><p><a href="${v.source}" rel="noopener">Official source</a></p></article>`;
+  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Visa']])}<h1>Visa assistance</h1><p class="lede">Document checklists, itinerary and accommodation letters and application timing for your clients. Our assistance fee is quoted on request. The visa decision rests with the authorities and cannot be guaranteed.</p></div></section>
+<section class="section tight"><div class="wrap duo">${row(VISA.schengen, '15 days to 6 months before travel', '15 days, up to 45')}${row(VISA.uk, 'Up to 3 months before travel', 'About 3 weeks')}</div></section>
+<section class="section tint"><div class="wrap intro-grid"><div><h2>Usual documents</h2><ul class="ticks"><li>Passport valid beyond the trip, with blank pages</li><li>Application form and photographs</li><li>Itinerary, hotel and travel reservations</li><li>Proof of funds and employment or business</li><li>Travel medical insurance (required for Schengen)</li></ul></div><div><h2>Check before you apply</h2><p>Requirements depend on nationality, residence and purpose. Some nationalities need no visa, or an electronic authorisation instead. Fees checked ${VISA.checked} and can change.</p></div></div></section>
+${enquirySection('', 'Ask for visa assistance')}`;
+}
+
+const activitiesByCity = () => `<section class="section" id="activities"><div class="wrap">${head('Activities', 'Popular activities by city', 'Sample per-person rates. Final price and availability are confirmed per date.')}<div class="act-grid">${['london', 'paris', 'lucerne', 'interlaken', 'venice', 'rome', 'vienna', 'amsterdam'].map((s) => `<div class="panel-box"><h3>${cityBySlug(s).name}</h3><ul class="lines">${[0, 1, 2].map((k) => productById(`a-${s}-${k}`)).filter(Boolean).map((a) => `<li><span>${a.name}</span><b>${gbp(a.rate)}</b></li>`).join('')}</ul></div>`).join('')}</div></div></section>`;
+
 export function home() {
-  const svc = [['Hotels & accommodation', 'From boutique houses to group room blocks.', '/hotels/'], ['Private transportation', 'Sedans, V-Class, vans and coaches.', '/transportation/'], ['Tours & experiences', 'Guides, admissions and scenic days.', '/experiences/'], ['FIT & tailor-made', 'Private journeys built around your client.', '/services/fit/'], ['Groups & MICE', 'Coach programmes, delegates and incentives.', '/group-travel/'], ['Rail', 'Intercity sectors and scenic routes.', '/services/intercity-transport/']];
+  const svc = [['Hotels & accommodation', 'From boutique houses to group room blocks.', '/hotels/'], ['Private transportation', 'Sedans, V-Class, vans and coaches.', '/transportation/'], ['Tours & experiences', 'Guides, admissions and scenic days.', '/experiences/'], ['FIT & tailor-made', 'Private journeys built around your client.', '/services/fit/'], ['Groups & MICE', 'Coach programmes, delegates and incentives.', '/group-travel/'], ['Rail', 'Intercity sectors and scenic routes.', '/services/intercity-transport/'], ['Holiday packages', 'Customisable, with a live estimate.', '/packages/'], ['Visa assistance', 'Schengen and UK application support.', '/visa/']];
   return `
 <section class="hero"><div class="hero-media">${img('hero', 'Varenna on Lake Como, with pastel houses above the water', { eager: true, sizes: '(max-width: 900px) 100vw, 62vw' })}</div>
 <div class="hero-copy"><p class="label">B2B destination management · UK, Europe &amp; Scandinavia</p><h1>Europe, Beautifully <i>Connected.</i></h1>
@@ -55,6 +98,9 @@ export function home() {
 <div class="field"><label for="home-q">Where are your clients going?</label><input id="home-q" name="q" data-autocomplete autocomplete="off" placeholder="City or country"></div>
 <div class="field"><label for="home-r">Region</label><select id="home-r" name="region"><option value="">Anywhere in Europe</option>${REGIONS.map((r) => `<option>${r}</option>`).join('')}</select></div>
 <button class="btn">Discover</button></form></div></section>
+
+<section class="section" id="packages"><div class="wrap">${head('Holidays', 'Most requested packages', 'Change nights, hotels and activities and see the estimate update instantly.', ['All packages', '/packages/'])}
+${packageCards()}</div></section>
 
 <section class="section"><div class="wrap">${head('Popular destinations', 'The places agents ask for first', 'Fifteen countries and their principal cities, each with arrival gateways, sightseeing and programme ideas.', ['All destinations', '/destinations/'])}
 <div class="mosaic">${cityTile('paris', 'tall focus-left')}${cityTile('rome', 'wide')}${cityTile('london')}${cityTile('interlaken')}${cityTile('venice')}${cityTile('edinburgh')}</div></div></section>
@@ -162,6 +208,7 @@ export function groupPage(g) {
 <figure>${img(isT ? 'fleet:car-fleet' : g.slug === 'programmes' ? 'france' : g.img, isT ? 'Atlas DMC vehicles' : g.name, { eager: true })}</figure></section>
 <section class="section"><div class="wrap service-rows">${g.items.map((s) => `<a class="service-row" href="/services/${s.slug}/">${img(s.img, s.name, { sizes: '220px' })}<div><h3>${s.name}</h3><p>${s.summary}</p></div><ul>${s.benefits.map((b) => `<li>${b}</li>`).join('')}</ul></a>`).join('')}</div></section>
 ${isT ? `<section class="section tint"><div class="wrap">${head('Fleet', 'Vehicles we operate', 'Vehicle models and configurations are subject to availability. A similar category may be provided according to destination and operational requirements.')}<div class="fleet-grid">${FLEET.map((f) => `<article>${img(`fleet:${f.slug}`, f.name)}<h3>${f.name}</h3><p class="label">${f.type} · up to ${f.seats} passengers</p><p>${f.note}</p><a class="arrow" href="/partners/transfers/?vehicle=${f.slug}">Select this vehicle</a></article>`).join('')}</div></div></section>` : ''}
+${g.slug === 'experiences' ? activitiesByCity() : ''}
 ${g.slug === 'programmes' ? `<section class="section sage"><div class="wrap">${head('Group planning', 'What to send us for a group quotation')}<ol class="steps">${[['Numbers and rooming', 'Passengers, twin, single and triple split, tour-leader rooms.'], ['Route and dates', 'Cities in order, nights, flight or rail arrival details.'], ['On the road', 'Coach days, guide languages, meals and dietary needs.'], ['Budget', 'Hotel category, target price per person and currency.']].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol><a class="btn" href="/partners/itinerary-builder/?sample=group">Start a 35-passenger example</a></div></section>` : ''}
 <section class="section tight"><div class="wrap"><p class="label">Destinations for this service</p><ul class="pill-links">${g.cities.map((s) => `<li><a href="${cityBySlug(s).url}">${cityBySlug(s).name}</a></li>`).join('')}</ul></div></section>
 ${enquirySection('', `${g.nav} enquiry`)}`;

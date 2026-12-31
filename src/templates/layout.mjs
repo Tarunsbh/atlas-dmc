@@ -15,8 +15,8 @@ export const MARK = `<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" fo
 export const logo = (href = '/') => `<a class="logo" href="${href}" aria-label="Atlas DMC home">${MARK}<span><b>Atlas</b><small>DMC</small></span></a>`;
 
 const NAV = [
-  ['Home', '/'], ['Destinations', '/destinations/', 'dest'], ['Services', '/services/', 'svc'], ['Hotels', '/hotels/'],
-  ['Transportation', '/transportation/'], ['Experiences', '/experiences/'], ['Group Travel', '/group-travel/'], ['About Us', '/about/'],
+  ['Home', '/'], ['Destinations', '/destinations/', 'dest'], ['Services', '/services/', 'svc'], ['Holidays', '/packages/'], ['Visa', '/visa/'], ['Hotels', '/hotels/'],
+  ['Transportation', '/transportation/'], ['Activities', '/experiences/'], ['Group Travel', '/group-travel/'], ['About Us', '/about/'],
 ];
 
 const megaDest = () => `<div class="mega" id="mega-dest"><div class="wrap mega-grid mega-dest">
