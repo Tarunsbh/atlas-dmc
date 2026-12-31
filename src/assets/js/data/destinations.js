@@ -90,7 +90,7 @@ export const COUNTRIES = [
     cities: [
       city('munich', 'Munich', 'Munich Airport, München Hbf', 'Bavarian warmth, palaces and easy access to the Alps.', ['Marienplatz', 'Nymphenburg Palace', 'Neuschwanstein day trip', 'English Garden', 'BMW Museum', 'Viktualienmarkt'], 'Oktoberfest weeks require very early requests.'),
       city('berlin', 'Berlin', 'BER Airport, Berlin Hbf', 'A capital of museums, design and twentieth-century history.', ['Brandenburg Gate', 'Museum Island', 'East Side Gallery', 'Reichstag dome', 'Checkpoint Charlie', 'Potsdam'], 'Reichstag visits need advance registration with names.'),
-      city('frankfurt', 'Frankfurt', 'Frankfurt Airport, Frankfurt Hbf', 'A major air hub, a restored old town and the door to the Rhine. Atlas DMC has an office here.', ['Römerberg', 'Main riverfront', 'Städel Museum', 'Rhine Valley cruise', 'Heidelberg day trip', 'Palmengarten'], 'Trade-fair dates change hotel availability and rates considerably.'),
+      city('frankfurt', 'Frankfurt', 'Frankfurt Airport, Frankfurt Hbf', 'A major air hub, a restored old town and the door to the Rhine.', ['Römerberg', 'Main riverfront', 'Städel Museum', 'Rhine Valley cruise', 'Heidelberg day trip', 'Palmengarten'], 'Trade-fair dates change hotel availability and rates considerably.'),
     ],
   }),
   country({

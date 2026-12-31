@@ -39,7 +39,7 @@ ${field('notes', 'Requirements', { type: 'textarea', wide: true, hint: 'Hotels, 
 <p class="hint">${sends ? 'Your details are emailed to Atlas DMC, and an acknowledgement is sent to your address. <a href="/privacy/">How we handle them</a>.' : 'Prototype: submission is simulated and stored only in this browser. Nothing is sent.'}</p>
 </form>`;
 
-const enquirySection = (context, title = 'Enquire about this') => `<section class="section tint" id="enquire"><div class="wrap split-form"><div><p class="label">B2B enquiry</p><h2>${title}</h2><p>For travel agents and tour operators. A request is not a reservation: nothing is booked until Atlas DMC confirms it in writing.</p><p><a href="tel:${COMPANY.phones.uk.replace(/ /g, '')}">${COMPANY.phones.uk}</a></p></div>${quickForm(context)}</div></section>`;
+const enquirySection = (context, title = 'Enquire about this') => `<section class="section tint" id="enquire"><div class="wrap split-form"><div><p class="label">B2B enquiry</p><h2>${title}</h2><p>For travel agents and tour operators. A request is not a reservation: nothing is booked until Atlas DMC confirms it in writing.</p><p><a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a></p></div>${quickForm(context)}</div></section>`;
 
 const cityTile = (slug, cls = '') => { const c = cityBySlug(slug); return `<a class="tile ${cls}" href="${c.url}">${img(c.slug, `${c.name}, ${c.country}`)}<span><b>${c.name}</b><small>${c.country}</small></span></a>`; };
 
@@ -193,13 +193,12 @@ export function aboutPage() {
   return `<section class="split-hero"><div>${crumbs([['Home', '/'], ['About Us']])}<p class="label">About Atlas DMC</p><h1>A trade-only partner for European journeys</h1><p class="lede">Atlas DMC is a B2B destination management company providing ground handling and travel solutions across Europe, the United Kingdom and Scandinavia.</p></div><figure>${img('fleet:amit-malhotra-with-cars', 'A Atlas DMC team member with the company vehicles', { eager: true })}</figure></section>
 <section class="section"><div class="wrap intro-grid"><div><h2>What we do</h2><p class="intro">We work exclusively with travel agents, tour operators and wholesalers: tailor-made FIT packages, group tours, multi-country itineraries, hotels, transfers, private vehicles and coaches, rail, guides, attraction tickets and meals.</p><p>Our aim is to simplify European travel for partners through destination knowledge, considered pricing, dependable operations and support on the ground.</p></div>
 <ul class="figures stack">${COMPANY.figures.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul></div></section>
-<section class="section tint"><div class="wrap">${head('Offices', 'Where to reach us')}${offices()}</div></section>${cta()}`;
+${cta()}`;
 }
-const offices = () => `<ul class="offices">${COMPANY.offices.map((o) => `<li><h3>${o.city}</h3><p class="label">${o.country}</p><p>${o.lines.join('<br>')}</p></li>`).join('')}</ul>`;
 
 export function contactPage() {
-  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Contact']])}<h1>Contact our destination team</h1><p class="lede"><a href="mailto:${COMPANY.email}">${COMPANY.email}</a> · <a href="tel:${COMPANY.phones.uk.replace(/ /g, '')}">${COMPANY.phones.uk}</a> · <a href="${COMPANY.whatsapp}" rel="noopener">WhatsApp</a></p></div></section>
-<section class="section tight"><div class="wrap">${offices()}</div></section>${enquirySection('', 'Send a message')}`;
+  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Contact']])}<h1>Contact our destination team</h1><p class="lede"><a href="mailto:${COMPANY.email}">${COMPANY.email}</a> · <a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a> · <a href="${COMPANY.whatsapp}" rel="noopener">WhatsApp</a></p></div></section>
+${enquirySection('', 'Send a message')}`;
 }
 
 export function quotePage() {

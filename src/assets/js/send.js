@@ -21,7 +21,7 @@ export async function deliver(subject, fields) {
 export function deliveryNotice(result) {
   if (result === 'acknowledged') return '<p class="notice">Sent to the Atlas DMC team, and an acknowledgement has been emailed to you. A copy is kept in this browser.</p>';
   if (result === 'sent') return '<p class="notice">Sent to the Atlas DMC team by email. A copy is kept in this browser.</p>';
-  if (result === 'failed') return '<p class="notice warn"><strong>This could not be sent.</strong> It is saved in this browser only. <button type="button" class="textbtn" data-resend>Try sending again</button> or call +44 7404 641048.</p>';
+  if (result === 'failed') return '<p class="notice warn"><strong>This could not be sent.</strong> It is saved in this browser only. <button type="button" class="textbtn" data-resend>Try sending again</button> or call +91 95550 09712.</p>';
   return '<p class="notice">Demonstration: this is stored only in your browser. Nothing has been sent to Atlas DMC.</p>';
 }
 

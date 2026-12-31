@@ -51,12 +51,12 @@ ${NAV.slice(3).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="/con
 
 const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand">${logo()}<p>Europe, Beautifully Connected.<br>B2B destination management for travel professionals.</p>
-<p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a><br><a href="tel:${COMPANY.phones.uk.replace(/ /g, '')}">${COMPANY.phones.uk}</a></p></div>
+<p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a><br><a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a></p></div>
 <div><p class="label">Destinations</p>${['united-kingdom', 'france', 'switzerland', 'italy', 'germany', 'norway'].map((s) => `<a href="/destinations/${s}/">${COUNTRIES.find((c) => c.slug === s).name}</a>`).join('')}<a href="/destinations/">View all</a></div>
 <div><p class="label">Services</p>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</div>
 <div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
 </div>
-<div class="wrap footer-base"><p>Offices: ${COMPANY.offices.map((o) => o.city).join(' · ')}</p>
+<div class="wrap footer-base">
 <p><a href="/photo-credits/">Photography credits</a> <a href="/privacy/">Prototype &amp; data notice</a></p></div></footer>`;
 
 export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '' }) {
