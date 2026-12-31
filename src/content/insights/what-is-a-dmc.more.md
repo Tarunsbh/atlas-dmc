@@ -32,3 +32,16 @@ Agree how enquiries are sent, who may approve changes and how quickly each side 
 
 ## For agents outside Europe
 Time zones, currency transfer and visas change the rhythm. Ask which hours the supplier answers in your time, how international payments are confirmed and what documents it can supply for visa applications. Build an extra week into every client deadline to allow for transfers and appointments.
+
+## Destination-by-destination differences
+The same role looks different depending on where the programme runs. In Italy much of the value lies in named tickets, limited traffic zones and water transport. In Switzerland it is weather decisions and rail coordination. In Finnish Lapland it is capacity secured months ahead and activity safety. Ask a prospective partner which of your destinations it knows in this level of detail, and which it would subcontract.
+
+## A short self-assessment before you enquire
+- Do you know who your travellers are and what they must not miss?
+- Can you state numbers, or the date by which you will know them?
+- Is there a budget figure you can share?
+- Who in your office will answer the supplier's questions this week?
+- What will you tell the client is confirmed, and when?
+
+## Glossary for your first month
+**Net rate:** what you pay before your margin. **Option date:** when a held booking must be confirmed. **Allotment:** rooms available to a buyer until release. **On request:** not yet confirmed. **Voucher:** the document used to obtain a service.

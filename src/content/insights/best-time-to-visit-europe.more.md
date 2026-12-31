@@ -24,3 +24,33 @@ Southern Europe empties some city businesses in mid-August. Nordic countries slo
 
 ## Using shoulder season well
 Offer flexibility in exchange for value: indoor alternatives, later dinners outdoors replaced by regional cooking experiences, and free cancellation where obtainable. Do not sell shoulder season as identical to summer; sell it as calmer.
+
+## Country notes by season
+| Country | Strongest period | Quieter alternative |
+|---|---|---|
+| United Kingdom | May to September | March and November for London |
+| France | May, June, September | January to March for Paris |
+| Switzerland | June to September | January to March for snow |
+| Italy | April, May, September, October | November for cities |
+| Germany | May to September and December | February and November |
+| Austria | June to September, December | March to April |
+| Netherlands | April to September | Winter museum breaks |
+| Belgium | May to September, December | February |
+| Spain | April to June, September, October | January and February south |
+| Portugal | April to June, September | Winter in Madeira |
+| Norway | June to August | March for winter light |
+| Sweden | June to August | February for Lapland |
+| Denmark | May to August | December markets |
+| Finland | December to March, June to August | September colour |
+| Iceland | June to August | February to March aurora |
+
+This table is general guidance, not a forecast.
+
+## Turning season into a proposal
+State why the chosen month suits the client, what they may find closed, what is weather dependent and what would change if they moved by four weeks. This takes a paragraph and prevents the most common post-travel complaint: "Nobody told us."
+
+## Updating your calendar
+Each quarter, check event dates, major fair calendars, access-fee schedules and transport works for your main cities. Date every note. A calendar nobody updates is worse than none.
+
+## Climate caution
+Recent summers have brought severe heat and heavy rain in parts of Europe. Do not rely on historical averages alone; check forecasts before departure and keep alternatives.

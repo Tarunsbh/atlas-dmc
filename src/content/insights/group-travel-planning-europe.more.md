@@ -29,3 +29,27 @@ State tonight's dinner and tomorrow's departure before the group leaves the coac
 
 ## Deciding on optional excursions
 Price them clearly, set a minimum number, say what non-participants do and when bookings close. An optional that splits the coach needs its own transport plan; without one it is not really optional.
+
+## Contracting hotels for groups
+Read five clauses before accepting a group option: the deposit schedule, the attrition allowance, the naming date, the treatment of extra or early nights and what happens if the hotel cannot honour rooms. Ask for the room-type breakdown in writing. A promise of "twenty rooms" that turns out to be twelve doubles and eight twins is a different product.
+
+## Meals for groups
+Agree the menu, price, drinks and service time. Give dietary numbers, not adjectives: "14 vegetarian, 3 Jain, 1 nut allergy". Ask the restaurant to confirm how allergies are handled and have the leader check at the table. Keep a list of two nearby alternatives for days when the coach runs late.
+
+## Communicating with travellers
+Send one pre-departure pack: itinerary, hotels, meeting instructions, what is included, what to carry, entry requirements to check, emergency number and behaviour expectations. A short briefing on the first evening repeats punctuality rules and the daily message routine.
+
+## Selling the departure
+If the group is being sold to individuals, set a minimum number and a decision date before advertising. State on every leaflet what happens if the minimum is missed. Track deposits weekly against the supplier's numbers date, and do not let optimism carry you past a penalty. A hypothetical rule: with 18 paid against a minimum of 25 eight weeks before the naming date, either reprice to a smaller band with client consent or cancel while charges are low.
+
+## Group profiles and what changes
+| Group | Priorities | Planning adjustments |
+|---|---|---|
+| Seniors | Comfort, pace | Fewer hotel changes, lifts, short walks |
+| Students | Cost, supervision | Simple hotels, safeguarding, early bookings |
+| Families together | Flexibility | Connecting rooms, free time |
+| Dealers or staff | Recognition | Special dinner, smooth logistics |
+| Pilgrims | Worship times | Fixed services, modest dress, quiet days |
+
+## After-hours and emergency arrangements
+Before departure the leader should have one operational number, the order of escalation and written authority for small urgent spending, such as a taxi for a traveller who misses the coach. Test the number. State which problems wait for office hours and which do not.

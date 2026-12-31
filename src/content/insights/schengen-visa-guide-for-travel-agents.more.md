@@ -29,3 +29,24 @@ Say: "The consulate alone decides. We cannot influence or speed the decision. Th
 
 ## Data handling
 Visa files contain passports, bank statements and family details. Collect them through a controlled channel, restrict who can open them and delete copies once the legal or business reason to hold them has ended.
+
+## Building visa time into the sales calendar
+Work backwards from departure. If the group travels on 1 June, allow the final weeks as contingency, the preceding weeks for processing and passport return, and before that the appointment queue. For peak season, that usually means the client must decide in late winter. Show this calendar in the proposal; it is the strongest reason to commit early and it is honest.
+
+## What to do when a decision is late
+1. Check the status through the official channel used to apply.
+2. Tell suppliers early and ask which deadlines can move.
+3. Price a date change and a cancellation side by side.
+4. Give the client both figures in writing and record the choice.
+
+## After a refusal
+Read the stated reason. Appeal or reapplication routes and time limits are given in the decision notice. Do not rebook the same file unchanged, and do not advise the client to conceal the refusal: applications commonly ask about it.
+
+## Travel medical insurance
+Schengen applications require travel medical insurance valid across the area for the whole stay, covering at least EUR 30,000 including repatriation. Confirm the current rule with the consulate. Check that policy dates cover the flights and any buffer, and that names match passports. Meeting the visa minimum does not make a policy adequate: cancellation, baggage, pre-existing conditions and adventure activities are separate questions.
+
+## A message for clients
+"Please send your passport scan through our secure channel this week. We need it to confirm validity before we request hotels. Your appointment must be booked by the date in the schedule. Payments after that date may not be refundable if the visa is delayed or refused."
+
+## What to put in your own booking conditions
+State that entry documents are the traveller's responsibility, what help you offer and its fee, the date by which documents must be supplied, which payments are non-refundable if a visa is refused or late, and that advice given is based on information available on a stated date. Have the wording checked for the markets you sell in; a clause does not remove duties that the law places on you.

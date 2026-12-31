@@ -32,3 +32,52 @@ If the client wants a lower-impact event, choose measures you can show: rail ins
 
 ## After the event
 Reconcile the final numbers against contracted minimums within days, while the venue still has its own records. Send the client a short report: attendance, spend against budget, issues and recommendations.
+
+## Comparing two venue offers
+Put them on one sheet with identical assumptions: rooms and dates, set-up days, catering per break, audiovisual list, technician hours, internet capacity, taxes, service charges, attrition and cancellation. A lower room hire with compulsory in-house technicians may cost more overall.
+
+## Speakers and content
+Collect presentations in advance, test them on the venue's equipment and agree a timekeeper. For multilingual audiences decide between interpretation, captions or parallel sessions early, since each changes the room layout and budget.
+
+## Risk for events
+| Risk | Early control |
+|---|---|
+| Key speaker cannot travel | Remote link rehearsed |
+| Low attendance | Attrition clause and registration deadline |
+| Venue technical failure | On-site technician and spare equipment |
+| Transport strike | Hotel within walking distance or coach on standby |
+| Medical incident | First-aid cover and nearest hospital noted |
+
+## Data and consent
+Delegate lists, dietary needs and photographs are personal data. State the purpose at registration, offer a way to decline photography and delete what is no longer needed.
+
+## Planning calendar for a mid-sized event
+| Months before | Milestone |
+|---|---|
+| 12 | Objective, budget, dates shortlist |
+| 10 | Destination and venue options |
+| 9 | Contracts and first deposits |
+| 6 | Programme, speakers, registration open |
+| 3 | Numbers review, menus, transport plan |
+| 1 | Run sheet, rooming list, badges |
+| 1 week | Briefings and final confirmations |
+
+Compressed timelines work when the client can decide quickly; say what will be harder to get.
+
+## Choosing between a hotel and a congress centre
+A hotel keeps delegates together, reduces transfers and simplifies catering, but limits capacity and sometimes daylight. A congress or conference centre offers scale and technical depth, but adds transport, separate suppliers and longer set-up. Decide by the largest session, the number of breakouts and how much networking matters.
+
+## Registration design
+Collect only what is used: name as on documents, organisation, arrival and departure, room need, dietary and access requirements and consent choices. Set a closing date before the hotel's naming date. Automate confirmations, but keep a person responsible for exceptions.
+
+## Questions for the client's finance team
+Who is the contracting entity? Which purchase order or approval is needed before deposits? Which currency? How should invoices be addressed and what tax details are required? What is the process for changes above budget? Late answers here delay more events than venues do.
+
+## Working with the client's stakeholders
+Events have several owners: the sponsor who wants an outcome, procurement who wants comparison, finance who wants control and delegates who want a good few days. Name one decision-maker and agree how others are consulted. Send one weekly status note showing decisions needed, dates and budget position.
+
+## When the brief changes late
+Price the change, state what it affects and ask for written approval before acting. A move from 100 to 130 delegates may break the room block, the dining space and the coach plan at once. Show all three.
+
+## Handover to the on-site team
+The people running the event need the contract highlights, not the whole contract: confirmed numbers, timings, minimums, overtime rates, cancellation points still live and who may authorise spending.

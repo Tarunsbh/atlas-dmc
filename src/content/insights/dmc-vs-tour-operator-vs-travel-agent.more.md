@@ -29,3 +29,29 @@ Plain wording builds trust: "We have designed your trip. Local specialists in ea
 - Match client terms to supplier terms
 - Prepare an assistance arrangement
 - Provide the pre-contract information your law requires
+
+## Commercial differences that affect your margin
+An agent selling an operator's package usually earns a stated commission and carries little price risk. An agent building with a DMC sets its own margin and carries the gap between client terms and supplier terms, currency movement and the cost of changes. The second can earn more and can also lose more. Compare the two on the same hypothetical booking before deciding how to sell a destination.
+
+| Factor | Selling a package | Building with a DMC |
+|---|---|---|
+| Effort per booking | Low to moderate | Higher |
+| Flexibility | Limited to the product | High |
+| Margin control | Commission | Your markup |
+| Legal exposure | Usually smaller, not nil | Often that of an organiser |
+| Brand | The operator's | Yours |
+
+## Choosing for your business
+Start with packages where clients want familiar routes and you have no operational cover. Move to tailor-made through a DMC where clients ask for changes you cannot make inside a package, you can staff the follow-up and you have confirmed the legal and insurance position. Many agencies do both and label each sale clearly in their own system.
+
+## Questions clients ask, and straight answers
+**"Will your people meet us?"** Say who the local supplier is in general terms and what the meeting arrangement is. **"Who do I complain to?"** You, with an operational number while travelling. **"Is my money protected?"** Answer only with the protection that actually applies to this sale. **"Can you change the hotel?"** Explain what the package or supplier terms permit.
+
+## A decision test
+Before choosing how to sell, answer: Who designs it? Who prices it? Who can change it? Who holds the money? Who answers at night? Who pays if a supplier fails? If two answers are unclear, do not sell it yet. Write them into the file, because the person handling a problem may not be the person who made the sale.
+
+## Examples of role confusion
+An agency advertises its own tour under the name of a supplier it has never contracted. A DMC emails a traveller a revised price without telling the agent. A client believes an airport pick-up is included because the agent's sample itinerary showed one. Each is prevented by writing roles, inclusions and communication rules into the agreement and the confirmation.
+
+## Keeping the answer current
+Roles change as businesses grow. An agency that began by reselling packages may, a year later, be publishing its own departures. Review each season what you actually sell, update booking conditions, insurance and financial protection to match and brief staff on the difference so that their promises to clients match your position.

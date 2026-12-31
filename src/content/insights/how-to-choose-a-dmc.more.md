@@ -28,3 +28,52 @@ If volume justifies it, travel the programme or send a colleague. Check the walk
 
 ## Reviewing the decision
 Re-score suppliers every season on the same sheet. Keep at least one alternative for each core destination so that a failure does not leave you without options. Tell a supplier why you moved business; good ones use it.
+
+## Matching the supplier to the work
+| Your business | What to test hardest |
+|---|---|
+| Leisure FIT agency | Speed, hotel accuracy, traveller support |
+| Group operator | Allotments, release terms, coach operations |
+| MICE agency | Venue access, run sheets, on-site staff |
+| Luxury advisor | Named guides, room categories, discretion |
+| Wholesaler | Rate loading, stop-sale notices, invoicing |
+
+## A trial brief
+Send each shortlisted supplier the same realistic request with one deliberate difficulty, such as a museum on its closing day or a tight airport connection. Note who spots it. This tests expertise better than a brochure.
+
+## What a good agreement protects
+Your client relationship: whether the supplier may contact your clients directly, how vouchers are branded and what happens to traveller data. Your money: what is refundable, when refunds reach you and how disputes are handled. Your reputation: notice of substitutions and a right to decline material changes.
+
+## When to move business
+Repeated errors after feedback, unexplained price changes, weak emergency response or a change of ownership that alters terms are reasons to review. Move new bookings first and see live ones through unless travellers are at risk.
+
+## Understanding pricing models
+| Model | How the DMC earns | What to check |
+|---|---|---|
+| Net package | Margin inside one price | Inclusions and validity |
+| Itemised net | Margin on each item | Whether items can be removed |
+| Cost plus fee | Stated management fee | Evidence of costs |
+| Commissionable | Commission returned to you | Which items qualify |
+
+None is better in itself. The one you can reconcile and explain to your client is the right one.
+
+## Communication test
+Time the replies during evaluation, at different hours. Note whether questions are answered or deflected, whether changes are tracked by version and whether the same person follows through. The service shown before a booking is rarely worse than the service after it.
+
+## Ethics and welfare
+Ask how the supplier treats drivers and guides' working hours, what standards it applies to animal experiences and how it handles complaints from local communities about group behaviour. These affect safety and your reputation.
+
+## Your part of the relationship
+Pay on time, send complete briefs, pass on feedback promptly and do not request detailed quotations you have no intention of using. Good suppliers prioritise buyers who behave this way.
+
+## Regional coverage claims
+A supplier may say it covers all of Europe. Ask for three recent example programmes in each destination you need, the local partners' roles and who answers there at night. Coverage on a map is not the same as operating knowledge.
+
+## Size of supplier
+A small specialist may give senior attention and deep knowledge but limited cover when someone is ill. A large company may offer systems and buying power but slower exceptions. Ask who backs up your contact.
+
+## Documenting the decision
+Write half a page: who was compared, the scores, the reason chosen, conditions attached and the review date. It helps colleagues, satisfies clients who ask and prevents the choice from being re-argued after every small problem.
+
+## First-ninety-days review
+Count enquiries sent, average time to quotation, revisions per quotation, bookings confirmed, errors found before travel and errors found during travel. Six numbers give a fair conversation with any partner.

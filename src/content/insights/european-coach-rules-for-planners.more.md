@@ -21,3 +21,43 @@ Low-floor or lift-equipped coaches are scarce. Ask early, state the number of wh
 
 ## Environmental choices
 A full coach is generally an efficient way to move a group compared with many cars, but do not quote emission figures without a source. If a client needs reporting, agree the method before travel.
+
+## Three itinerary repairs
+**Too long a travel day.** An outline drives 650 kilometres with two sightseeing stops. Repair: one short stop, an overnight halfway or rail for the leg with the coach repositioned, after comparing cost.
+
+**Late dinner before early start.** The group returns at midnight and leaves at 07:00, leaving the driver short of rest. Repair: dine within walking distance, or book a separate local transfer for the evening.
+
+**Central hotel in a restricted zone.** The coach cannot reach the door. Repair: confirm the permitted drop point, add porterage, or choose a hotel with access and say why.
+
+## Contract points with coach suppliers
+Specify dates, vehicle standard, daily start and end, included kilometres, overtime and extra-distance rates, driver costs, cancellation scale, substitute-vehicle standard and who pays fines arising from instructions given by the group. Require notice if the service will be subcontracted.
+
+## On the day
+The leader confirms the next morning's time with the driver every evening. Changes to the route that add distance are agreed with the operations office, because the driver must still finish within legal limits.
+
+## Comfort and timing assumptions to test
+Boarding a full coach with luggage can take 20 minutes or more. A comfort stop for 40 people rarely takes less than 20 minutes and often 30. Hotel departure after breakfast slips when the breakfast room is small. Put these into the schedule as real lines with times, not as hopes.
+
+| Item | Planning allowance to test |
+|---|---|
+| Loading luggage | 15 to 25 minutes |
+| Comfort stop | 25 to 35 minutes |
+| Lunch at a service area | 45 to 60 minutes |
+| City drop-off and walk | 15 to 30 minutes each way |
+
+These are working assumptions, not rules; replace them with your own records.
+
+## Comparing coach quotations
+Ask each operator for the same itinerary and the same inclusions. A cheaper rate that excludes parking, permits and driver accommodation can end higher. Check the vehicle offered, not just the seat count, and whether a named substitute standard applies.
+
+## Records to keep
+The final schedule, permits, terminal bookings, driver contact, any overtime agreed and incident notes. They settle invoice disputes and improve the next quotation.
+
+## Questions the client may ask
+**"Why can't we stay out later?"** The driver's daily rest is a legal requirement and protects the group. **"Why do we walk from the coach?"** Many historic centres restrict large vehicles. **"Why is there a charge for waiting?"** The vehicle and driver are reserved for agreed hours. Answer these in the pre-departure pack and complaints fall.
+
+## Peak-day traffic
+Friday afternoons, holiday changeover Saturdays and the start of school breaks can add hours on alpine and coastal routes. Check national holiday calendars for every country crossed and move long legs off those days where possible.
+
+## Where rail beats road
+When a leg would use most of a driver's day, compare a train with the coach travelling ahead or a second vehicle at the far end. Include luggage handling and station transfers in the comparison, not only the ticket price.

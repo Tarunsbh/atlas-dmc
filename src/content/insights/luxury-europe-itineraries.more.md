@@ -18,3 +18,42 @@ Ask the hotel what it will actually do for an anniversary. Some offer a written 
 
 ## Measuring success
 Ask two questions on return: "What would you repeat?" and "What would you remove?" The second answer is the more useful and should change the preference file.
+
+## Transport as part of the product
+| Leg | Premium option | Honest caveat |
+|---|---|---|
+| City to city | First-class rail with porter help | Porters are not available at every station |
+| Lake or coast | Private boat | Cancelled in poor weather |
+| Countryside | Driver-guide | Daily hour limits and overtime |
+| Mountains | Panoramic train | Seat choice not always guaranteed |
+| Short hop | Private aviation | Cost, slots and baggage limits |
+
+## Dining
+Book signature restaurants as soon as the policy allows, record deposit and cancellation rules and dress codes and give dietary needs in advance. Balance them with simple, excellent local meals; three tasting menus in a row tire most guests.
+
+## Writing the proposal
+Lead with the experience in two sentences per base, then the facts: hotel and room category, inclusions, transfers, private services, what is on request, price basis, payment and cancellation terms. A client should be able to see within a minute what is certain.
+
+## Seasonal luxury
+The same route reads differently by month. Lakes in May offer gardens and quiet terraces; August brings heat and crowds; December suits city hotels, music and markets. Sell the month's advantage instead of promising summer in October.
+
+## Privacy and security
+For high-profile clients, agree how names appear on boards and vouchers, who receives the itinerary and how drivers are briefed. Share only what a supplier needs. Avoid social posts from any staff or supplier without written consent.
+
+## Handling the unexpected gracefully
+Keep in reserve: a second restaurant each evening, an indoor alternative for every outdoor day and a car available where trains could fail. Give the duty contact authority to spend up to an agreed amount so that the client is not asked to decide logistics at midnight.
+
+## What a premium price should cover
+Design time, contracted and checked suppliers, a reachable contact, clear documents and the ability to change plans. Say so. Clients compare luxury proposals with online prices and need to see what the difference buys.
+
+## After the trip
+Send a short thank-you, record supplier performance, resolve any charge questions first and only then ask about the next journey.
+
+## Villas, yachts and special stays
+Private villas and boats work differently from hotels: deposits are higher, cancellation is stricter, staff and provisioning may be extra and access by road may be difficult. Ask for the full inventory of costs, licence details where required, insurance and what happens if the property or vessel becomes unavailable.
+
+## Multi-generational luxury
+Grandparents, parents and children want different days. Choose one base with range, plan a shared event each day and separate activities around it, and confirm room adjacency in writing.
+
+## Measuring pace before selling
+Count fixed appointments per day. More than two usually feels hurried. Count nights per hotel; fewer than two rarely feels restful. Check the draft against these two numbers.
