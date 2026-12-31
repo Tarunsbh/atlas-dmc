@@ -117,7 +117,7 @@ const serviceStrip = (slugs) => `<ul class="service-strip">${slugs.map((s) => { 
 const itinCards = (list) => list.map((it) => `<article class="itin"><p class="label">${it.nights} nights · suggested</p><h3>${it.name}</h3><p class="itin-route">${it.route.map((r) => `<a href="${cityBySlug(r).url}">${cityBySlug(r).name}</a>`).join('<i aria-hidden="true"></i>')}</p><a class="arrow" href="/partners/itinerary-builder/?route=${it.route.join(',')}&nights=${it.nights}">Customise in builder</a></article>`).join('');
 
 export function countryPage(c) {
-  return `<section class="dest-hero">${img(c.slug, `${c.name} landscape`, { eager: true, sizes: '100vw' })}<div class="wrap"><div class="dest-title"><p class="label">${c.region}</p><h1>${c.name}</h1><p>${c.tagline}</p></div></div></section>
+  return `<section class="dest-hero">${img(c.slug, `${c.name} landscape`, { eager: true, sizes: '100vw' })}<div class="wrap"><div class="dest-title"><p class="label">${c.name} DMC · ${c.region}</p><h1>${c.name}</h1><p>${c.tagline}</p></div></div></section>
 <div class="wrap">${crumbs([['Home', '/'], ['Destinations', '/destinations/'], [c.name]])}</div>
 <nav class="subnav" aria-label="On this page"><div class="wrap">${[['Overview', 'overview'], ['Cities', 'cities'], ['Arrangements', 'arrangements'], ['Itineraries', 'itineraries'], ['Enquire', 'enquire']].map(([t, h]) => `<a href="#${h}">${t}</a>`).join('')}</div></nav>
 <section class="section" id="overview"><div class="wrap intro-grid"><p class="intro">${c.intro}</p><div><p class="label">Highlights</p><ul class="ticks">${c.highlights.map((h) => `<li>${h}</li>`).join('')}</ul></div></div></section>

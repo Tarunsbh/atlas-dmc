@@ -27,7 +27,7 @@ jobs:
       - run: node build.mjs
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          DEMO: '1'
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -42,6 +42,6 @@ Each enquiry is emailed to you, and the requester gets an acknowledgement. A gma
 ## Publish on GitHub Pages
 1. Create an empty repository on GitHub, then push this folder to its `main` branch.
 2. In the repository: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-3. Each push to `main` tests, builds and publishes. The preview is marked `noindex`.
+3. Each push to `main` tests, builds and publishes, with canonical tags, `sitemap.xml` and structured data. Partner portal pages are `noindex`. Build with `DEMO=1` to keep a whole preview out of search engines.
 
 To check a subfolder build locally: `BASE_PATH=/name node build.mjs && BASE_PATH=/name node serve.mjs`.

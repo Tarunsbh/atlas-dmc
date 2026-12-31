@@ -59,8 +59,31 @@ const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
 <div class="wrap footer-base">
 <p><a href="/photo-credits/">Photography credits</a> <a href="/privacy/">Prototype &amp; data notice</a></p></div></footer>`;
 
+// Search engines need absolute addresses. The Pages workflow sets SITE_URL; change the default with a custom domain.
+export const SITE = (process.env.SITE_URL || 'https://tarunsbh.github.io/atlas-dmc').replace(/\/+$/, '');
+const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const text = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+
+// Structured data is built only from what the page visibly shows.
+function structured(path, body) {
+  const out = [];
+  if (path === '/') {
+    out.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE}/#organisation`, name: COMPANY.name, url: `${SITE}/`,
+      logo: `${SITE}/assets/img/brand/mark.svg`, email: COMPANY.email, telephone: COMPANY.phone,
+      description: 'B2B European destination management company for travel agents and tour operators.', areaServed: COUNTRIES.map((c) => c.name) });
+    out.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: COMPANY.name, url: `${SITE}/`, publisher: { '@id': `${SITE}/#organisation` } });
+  }
+  const trail = body.match(/<nav class="crumbs"[^>]*><ol>(.*?)<\/ol>/s);
+  if (trail) out.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [...trail[1].matchAll(/<li[^>]*>(?:<a href="([^"]*)">)?(.*?)(?:<\/a>)?<\/li>/g)]
+      .map(([, href, name], i) => ({ '@type': 'ListItem', position: i + 1, name: text(name), item: `${SITE}${href || path}` })) });
+  return out.map(ld).join('');
+}
+
 export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '' }) {
-  const full = path === '/' ? 'Atlas DMC | Europe, Beautifully Connected' : `${title} | Atlas DMC`;
+  const full = path === '/' ? 'European DMC for Travel Agents & Tour Operators | Atlas DMC' : `${title} | Atlas DMC`;
+  const hidden = portal || path === '/404.html' || path === '/privacy/';
+  const first = body.match(/src="(\/assets\/img\/(?:photo|fleet)\/[^"]+)"/)?.[1] || '/assets/img/photo/hero-960.jpg';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -68,9 +91,11 @@ export function page({ path, title, desc, body, scripts = [], portal = false, bo
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
+<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Atlas DMC">
+<meta property="og:image" content="${SITE}${first}"><meta name="twitter:card" content="summary_large_image">
+${hidden ? '' : `<link rel="canonical" href="${SITE}${path}"><meta property="og:url" content="${SITE}${path}">${structured(path, body)}`}
 <meta name="theme-color" content="#F5F1E8">
-${portal ? '<meta name="robots" content="noindex">' : ''}
+${hidden ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/site.css">${portal ? '<link rel="stylesheet" href="/assets/css/portal.css">' : ''}

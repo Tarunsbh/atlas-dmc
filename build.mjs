@@ -2,7 +2,7 @@
 import { rmSync, mkdirSync, writeFileSync, cpSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { page } from './src/templates/layout.mjs';
+import { page, SITE } from './src/templates/layout.mjs';
 import * as P from './src/templates/public.mjs';
 import * as A from './src/templates/portal.mjs';
 import { COUNTRIES, CITIES } from './src/assets/js/data/destinations.js';
@@ -21,21 +21,26 @@ const write = (path, opts) => {
 };
 const creditsFile = join(root, 'src/credits.json');
 const credits = existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, 'utf8')) : [];
-const pub = (path, title, desc, body) => write(path, { title, desc, body, scripts: ['forms'] });
+const indexed = [];
+const clip = (s) => (s.length <= 160 ? s : `${s.slice(0, 157).replace(/\s+\S*$/, '')}…`);
+const pub = (path, title, desc, body) => {
+  if (path !== '/404.html' && path !== '/privacy/') indexed.push(path);
+  write(path, { title, desc: clip(desc), body, scripts: ['forms'] });
+};
 
 pub('/', 'Home', 'B2B European DMC for travel agents and tour operators: hotels, transfers, coaches, guides, FIT and group programmes across the UK, Europe and Scandinavia.', P.home());
 pub('/destinations/', 'European destinations', 'Explore 15 European countries and their cities with Atlas DMC.', P.destinationsIndex());
 for (const c of COUNTRIES) pub(`/destinations/${c.slug}/`, `${c.name} DMC for travel agents`, `${c.tagline}. B2B ground handling in ${c.name}.`, P.countryPage(c));
-for (const c of CITIES) pub(c.url, `${c.name}, ${c.country}`, `${c.intro} B2B arrangements in ${c.name}.`, P.cityPage(c));
+for (const c of CITIES) pub(c.url, `${c.name} DMC for travel agents`, `${c.intro} B2B arrangements in ${c.name}.`, P.cityPage(c));
 pub('/services/', 'Services', 'Hotels, transportation, experiences and travel programmes for the travel trade.', P.servicesIndex());
-for (const g of SERVICE_GROUPS) pub(g.url, g.nav, g.intro, P.groupPage(g));
+for (const g of SERVICE_GROUPS) pub(g.url, `${g.name} for travel agents`, `${g.intro} B2B service across Europe from Atlas DMC.`, P.groupPage(g));
 for (const s of ALL_SERVICES) pub(s.url, s.name, `${s.summary} B2B service from Atlas DMC.`, P.servicePage(s));
-pub('/become-a-partner/', 'Become a Partner', 'Apply to become a Atlas DMC trade partner.', P.partnerPage());
-pub('/about/', 'About Us', 'About Atlas DMC, a B2B European destination management company.', P.aboutPage());
-pub('/contact/', 'Contact', 'Contact the Atlas DMC destination team.', P.contactPage());
-pub('/request-quote/', 'Request a Quote', 'Request a B2B European quotation.', P.quotePage());
+pub('/become-a-partner/', 'Become a Partner', 'Apply to become an Atlas DMC trade partner: a trade-only European DMC for travel agencies and tour operators.', P.partnerPage());
+pub('/about/', 'About Us', 'About Atlas DMC, a B2B European destination management company serving travel agents and tour operators.', P.aboutPage());
+pub('/contact/', 'Contact', 'Contact the Atlas DMC destination team about European hotels, transfers, coaches, guides and group programmes.', P.contactPage());
+pub('/request-quote/', 'Request a Quote', 'Travel agents and tour operators: request a B2B quotation for European FIT, group and MICE programmes.', P.quotePage());
 pub('/privacy/', 'Prototype and data notice', 'How this demonstration handles data.', P.privacyPage());
-pub('/photo-credits/', 'Photography credits', 'Image sources and licences.', P.creditsPage(credits));
+pub('/photo-credits/', 'Photography credits', 'Image sources, photographers and licences for the photography on the Atlas DMC website.', P.creditsPage(credits));
 pub('/404.html', 'Page not found', 'Page not found.', P.notFound());
 
 write('/partners/login/', { title: 'Partner Login', desc: 'Partner login (demonstration).', portal: true, bodyClass: 'auth-page', body: A.login(), scripts: ['forms'] });
@@ -52,6 +57,10 @@ const PORTAL = [
   ['booking-requests', 'Booking requests', 'Everything you have submitted, with its current status.', 'requests'],
 ];
 for (const [key, title, intro, script] of PORTAL) write(`/partners/${key}/`, { title, desc: `${title}: partner portal demonstration.`, portal: true, bodyClass: 'portal', body: A.shell(key, title, intro), scripts: [script] });
+if (process.env.DEMO !== '1') {
+  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+}
 // Hosting under a subfolder (GitHub Pages project sites): BASE_PATH=/repo-name node build.mjs
 // Test builds can override the form key without editing source.
 if (process.env.ENQUIRY_URL !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), `export const ENQUIRY_URL = ${JSON.stringify(process.env.ENQUIRY_URL)};\n`);
