@@ -348,6 +348,13 @@
 .pkg-bar{display:none}
 .act-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .act-grid .panel-box,.duo>.panel-box{background:var(--white);border:var(--line);padding:20px}
+.duo>.panel-box{align-self:stretch;padding:clamp(20px,3vw,32px)}
+.duo>.panel-box h2{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+.duo>.panel-box dl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:20px 0}
+.duo>.panel-box :is(dt,dd){margin:0;padding:12px 0;border-top:var(--line)}
+.duo>.panel-box dt{padding-right:24px;color:var(--muted)}
+.duo>.panel-box dd{font-weight:600}
+.duo>.panel-box p{margin:0}
 @media (max-width:1320px) and (min-width:1101px){.main-nav>ul{gap:9px}.main-nav>ul>li>a{font-size:.8rem}.header-row{gap:10px}.header-actions{gap:10px}}
 @media (max-width:1180px) and (min-width:1101px){.header-actions .link{display:none}}
 @media (max-width:960px){.pkg-grid,.act-grid{grid-template-columns:1fr 1fr}.pkg-layout{grid-template-columns:1fr}.pkg-quote{position:static;max-height:none}
