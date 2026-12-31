@@ -198,7 +198,7 @@ export function aboutPage() {
 const offices = () => `<ul class="offices">${COMPANY.offices.map((o) => `<li><h3>${o.city}</h3><p class="label">${o.country}</p><p>${o.lines.join('<br>')}</p></li>`).join('')}</ul>`;
 
 export function contactPage() {
-  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Contact']])}<h1>Contact our destination team</h1><p class="lede"><a href="tel:${COMPANY.phones.uk.replace(/ /g, '')}">${COMPANY.phones.uk}</a> · <a href="${COMPANY.whatsapp}" rel="noopener">WhatsApp</a></p></div></section>
+  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Contact']])}<h1>Contact our destination team</h1><p class="lede"><a href="mailto:${COMPANY.email}">${COMPANY.email}</a> · <a href="tel:${COMPANY.phones.uk.replace(/ /g, '')}">${COMPANY.phones.uk}</a> · <a href="${COMPANY.whatsapp}" rel="noopener">WhatsApp</a></p></div></section>
 <section class="section tight"><div class="wrap">${offices()}</div></section>${enquirySection('', 'Send a message')}`;
 }
 

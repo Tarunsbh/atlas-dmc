@@ -1,6 +1,7 @@
 // Facts taken from the company's earlier website (checked 31 December 2026). Confirm before launch.
 export const COMPANY = {
   name: 'Atlas DMC',
+  email: 'tarunsbh@gmail.com',
   phones: { uk: '+44 7404 641048', india: '+91 99995 15160' },
   whatsapp: 'https://wa.me/919999515160',
   offices: [

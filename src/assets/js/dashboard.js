@@ -26,7 +26,7 @@ function render() {
   </div><div class="stack">
   <section class="panel-box"><h2>Recently explored</h2>${recent.length ? `<ul class="list">${recent.map((c) => `<li><a href="/partners/hotels/?city=${c.slug}">${c.name}</a><span class="meta">${c.country}</span></li>`).join('')}</ul>` : '<p class="meta">Destinations you open will appear here. <a href="/partners/destinations/">Browse</a></p>'}</section>
   <section class="panel-box"><h2>Partner notes</h2><p class="meta">Sample announcements</p><ul class="ticks"><li>Request Christmas market and festive programmes early.</li><li>Rail rates change by season; ask for the current sheet.</li><li>Send rooming lists with group enquiries.</li></ul></section>
-  <section class="panel-box"><h2>Support</h2><p><a href="/contact/">Send us a message</a><br><a href="tel:+447404641048">${COMPANY.phones.uk}</a><br><a href="${COMPANY.whatsapp}" rel="noopener">WhatsApp</a></p><button class="textbtn" data-reset>Clear demonstration data</button></section>
+  <section class="panel-box"><h2>Support</h2><p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a><br><a href="tel:+447404641048">${COMPANY.phones.uk}</a><br><a href="${COMPANY.whatsapp}" rel="noopener">WhatsApp</a></p><button class="textbtn" data-reset>Clear demonstration data</button></section>
   </div></div>`;
 }
 app.addEventListener('submit', (e) => { e.preventDefault(); location.href = `/partners/${$('#q-type').value}/?city=${$('#q-city').value}`; });
