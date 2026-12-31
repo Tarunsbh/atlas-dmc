@@ -1,5 +1,5 @@
 // Consolidated enquiry: edit -> review -> simulated submission.
-import { $, $$, esc, fmtDate, today, validate, toast } from './util.js';
+import { $, $$, esc, fmtDate, today, validate, toast, CURRENCIES } from './util.js';
 import { load, update, nextRef, uid, newTrip } from './store.js';
 import { cityBySlug } from './data/destinations.js';
 import { productById } from './data/products.js';
@@ -68,7 +68,7 @@ function editView(s) {
     ${REQ.map(([k, label]) => `<div class="field"><label for="e-${k}">${label} <em>optional</em></label>${sel[k].length ? `<ul class="ticks meta">${sel[k].slice(0, 12).map((x) => `<li>${esc(x)}</li>`).join('')}${sel[k].length > 12 ? `<li>and ${sel[k].length - 12} more</li>` : ''}</ul>` : ''}<textarea id="e-${k}" name="${k}" rows="2">${esc(d[k])}</textarea></div>`).join('')}
     ${f('special', 'Special requests', d.special, { type: 'textarea', wide: true })}
     ${f('budget', 'Budget (total)', d.budget, { type: 'number', attrs: 'min="0" step="1" inputmode="numeric"' })}
-    <div class="field"><label for="e-currency">Currency</label><select id="e-currency" name="currency">${['GBP', 'EUR', 'CHF', 'USD'].map((c) => opt(c, s.currency)).join('')}</select></div>
+    <div class="field"><label for="e-currency">Currency</label><select id="e-currency" name="currency">${CURRENCIES.map((c) => opt(c, s.currency)).join('')}</select></div>
     <div class="field"><label for="e-markup">Your markup % <em>optional, private to you</em></label><input id="e-markup" name="markup" type="number" min="0" max="100" value="${s.markup || ''}"></div>
   </div></section>
   <section class="panel-box"><h2>Price summary</h2>${priceTable(lines(s), s.currency, { markup: s.markup })}</section>
@@ -102,7 +102,7 @@ app.addEventListener('input', (e) => {
   const el = e.target;
   if (!el.name || el.readOnly || el.name === 'ack') return;
   update((s) => {
-    if (el.name === 'currency') s.currency = el.value;
+    if (el.name === 'currency') { s.currency = el.value; s.picked = true; }
     else if (el.name === 'markup') s.markup = Math.min(100, Math.max(0, +el.value || 0));
     else s.enquiry[el.name] = el.value;
   });

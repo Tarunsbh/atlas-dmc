@@ -1,5 +1,6 @@
 import { COUNTRIES, CITIES, REGIONS, cityBySlug, countryBySlug } from '../assets/js/data/destinations.js';
 import { SERVICE_GROUPS, ALL_SERVICES, FLEET } from '../assets/js/data/services.js';
+import { CURRENCIES } from '../assets/js/util.js';
 import { COMPANY } from '../assets/js/data/company.js';
 import { img, esc } from './layout.mjs';
 import { ENQUIRY_URL } from '../assets/js/config.js';
@@ -46,7 +47,7 @@ const enquirySection = (context, title = 'Enquire about this') => `<section clas
 
 const cityTile = (slug, cls = '') => { const c = cityBySlug(slug); return `<a class="tile ${cls}" href="${c.url}">${img(c.slug, `${c.name}, ${c.country}`)}<span><b>${c.name}</b><small>${c.country}</small></span></a>`; };
 
-const gbp = (n) => `£${Math.round(n).toLocaleString('en-GB')}`;
+const gbp = (n) => `<span data-gbp="${Math.round(n)}">£${Math.round(n).toLocaleString('en-GB')}</span>`;
 const packageCards = (list) => `<div class="pkg-grid">${list.map((p) => { const q = quote(p, defaultChoice(p)); return `<a class="pkg-card" href="/packages/?p=${p.slug}">${img(p.img, p.name, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div><h3>${p.name}</h3><p>${duration(q.totalNights)} · ${p.stops.map(([c]) => cityBySlug(c).name).join(', ')}</p><p><b>From ${gbp(q.perPerson)}</b> per person, indicative</p><span class="arrow">Customise and price</span></div></a>`; }).join('')}</div>`;
 
 export function packagesPage() {
@@ -60,7 +61,7 @@ export function packagesPage() {
 <div class="field"><label for="o-children">Children (6–11)</label><input id="o-children" type="number" min="0" max="48" value="0" data-opt="children" inputmode="numeric"></div>
 <div class="field"><label for="o-stars">Hotel category</label><select id="o-stars" data-opt="stars"><option value="3">3-star</option><option value="4" selected>4-star</option><option value="5">5-star</option></select></div>
 <div class="field"><label for="o-rooms">Rooms <em>blank = twin share</em></label><input id="o-rooms" type="number" min="1" max="49" data-opt="rooms" inputmode="numeric"></div>
-<div class="field"><label for="o-cur">Currency</label><select id="o-cur" data-currency><option>GBP</option><option>EUR</option><option>CHF</option><option>USD</option></select></div></div>
+<div class="field"><label for="o-cur">Currency</label><select id="o-cur" data-currency>${CURRENCIES.map((c) => `<option>${c}</option>`).join('')}</select></div></div>
 <h2>Nights</h2><div class="fields" data-nights></div>
 <h2>Included services</h2>
 <label class="check"><input type="checkbox" data-opt="transfers" checked> <span>Private airport or station transfers</span></label>
@@ -258,6 +259,7 @@ export function quotePage() {
 export function privacyPage() {
   return `<section class="page-head"><div class="wrap narrow">${crumbs([['Home', '/'], ['Prototype notice']])}<h1>Prototype &amp; data notice</h1>
 <p>This is a frontend demonstration. ${sends ? 'When you submit an enquiry or partner application, the details you typed are sent to Atlas DMC by email using Google Apps Script and Gmail, and an acknowledgement is sent to the address you give. Logins, itineraries and status changes are not sent.' : 'No enquiry, registration or login is transmitted to Atlas DMC or anyone else.'} A copy is kept in this browser’s local storage so the journeys can be shown, and passwords are never stored or sent.</p>
+<p>The currency shown is guessed from your device’s time zone, and you can change it. Exchange rates are requested from frankfurter.dev, which receives your IP address as any website does. Converted prices are approximate.</p>
 <p>Products, rates, properties and statuses in the partner portal are demonstration data, not offers or live availability.</p>
 <p><button class="btn btn-line" data-reset>Clear demonstration data from this browser</button></p></div></section>`;
 }

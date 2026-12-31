@@ -1,6 +1,6 @@
 // Package customiser: every change re-prices immediately in the browser.
 import { $, $$, esc, money, validate, toast, today, fmtDate, addDays } from './util.js';
-import { load, update, nextRef, uid } from './store.js';
+import { load, update, nextRef, uid, setCurrency } from './store.js';
 import { deliver, deliveryNotice, wireResend, sendingOn } from './send.js';
 import { PACKAGES, packageBySlug, duration } from './data/packages.js';
 import { cityBySlug } from './data/destinations.js';
@@ -30,7 +30,7 @@ function paintQuote() {
   <ul class="lines">${q.lines.map((l) => `<li><span>${esc(l.label)}<small>${l.qty} ${l.unit}</small></span><b>${l.total == null ? 'On request' : money(l.total, cur)}</b></li>`).join('')}</ul>
   ${q.unpriced ? `<p class="hint">${q.unpriced} item(s) on request are not in the total.</p>` : ''}
   ${q.visas.length ? `<p class="notice">Government visa fees, paid separately and only if each traveller needs the visa:<br>${q.visas.map((v) => `${esc(v.name)}: <strong>${fee(v)}</strong>`).join('<br>')}<br><a href="/visa/">Visa notes</a></p>` : ''}
-  <p class="hint">Indicative estimate, not a quotation or live availability. Travel dates do not change the price yet. International flights, city taxes and insurance are excluded.</p>
+  <p class="hint">Indicative estimate${cur === 'INR' ? ' in rounded figures' : ''}, not a quotation or live availability. Travel dates do not change the price yet. International flights, city taxes and insurance are excluded.</p>
   <a class="btn btn-accent" href="#send">Request this package</a>`;
   $('[data-days]', app).innerHTML = itinerary(pkg, q.nights).map((d, i) => `<li><b>Day ${i + 1}: ${esc(d.title)}</b><span>${esc(d.text)}</span></li>`).join('');
   $('[data-bar]', app).innerHTML = `<span><b>${money(q.total, cur)}</b> estimate</span><a href="#quote">See breakdown</a>`;
@@ -42,6 +42,7 @@ function select(slug) {
   history.replaceState(null, '', `?p=${slug}`);
   paintOptions(); paintQuote();
 }
+document.addEventListener('atlas:change', paintQuote);
 
 app.addEventListener('change', (e) => { if (e.target.matches('[data-pkg]')) select(e.target.value); });
 app.addEventListener('input', (e) => {
@@ -49,7 +50,7 @@ app.addEventListener('input', (e) => {
   if (el.dataset.opt) choice[el.dataset.opt] = el.type === 'checkbox' ? el.checked : el.value === '' ? undefined : el.value;
   else if (el.dataset.night) choice.nights[+el.dataset.night] = el.value === '' ? undefined : el.value;
   else if (el.dataset.activity) choice.activities = $$('[data-activity]:checked', app).map((x) => x.dataset.activity);
-  else if (el.matches('[data-currency]')) update((s) => { s.currency = el.value; });
+  else if (el.matches('[data-currency]')) setCurrency(el.value);
   else return;
   paintQuote();
 });
@@ -76,7 +77,7 @@ form.addEventListener('submit', async (e) => {
     s.requests.unshift({ id: uid(), ref, status: 'Submitted', submitted: now, source: 'Package customiser', title: pkg.name, start: v.start, end, pax: q.pax, data: v, lines: [], history: [['Submitted', now]] });
   });
   const subject = `Package ${ref}: ${pkg.name}`;
-  const fields = { Reference: ref, Agency: v.agency, Contact: v.contact, email: v.email, Phone: v.phone, Package: pkg.name, Duration: duration(q.totalNights), Arrival: v.start, Departure: end, Adults: q.adults, Children: q.children, Rooms: q.rooms, Hotels: `${q.stars}-star`, Services: services, 'Estimate shown': `${money(q.total, cur)} (indicative)`, 'Visa fees shown': q.visas.map((x) => `${x.name} ${fee(x)}`).join('; '), Page: location.pathname };
+  const fields = { Reference: ref, Agency: v.agency, Contact: v.contact, email: v.email, Phone: v.phone, Package: pkg.name, Duration: duration(q.totalNights), Arrival: v.start, Departure: end, Adults: q.adults, Children: q.children, Rooms: q.rooms, Hotels: `${q.stars}-star`, Services: services, 'Estimate shown': `${money(q.total, cur)} (indicative, GBP ${Math.round(q.total)})`, 'Visa fees shown': q.visas.map((x) => `${x.name} ${fee(x)}`).join('; '), Page: location.pathname };
   const result = await deliver(subject, fields);
   const box = document.createElement('div');
   box.className = 'success'; box.tabIndex = -1;

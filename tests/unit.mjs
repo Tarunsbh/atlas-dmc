@@ -118,3 +118,12 @@ test('itineraries have one more day than nights', async () => {
   assert.equal(duration(4), '4N / 5D');
   assert.equal(new Set(PACKAGES.map((p) => p.slug)).size, PACKAGES.length);
 });
+
+test('currency follows the time zone and converts from GBP', async () => {
+  const { currencyFor, money, setRates, FX } = await import('../src/assets/js/util.js');
+  assert.deepEqual(['Asia/Kolkata', 'Asia/Calcutta', 'Europe/London', 'Europe/Paris', 'Europe/Zurich', 'Asia/Dubai', 'America/New_York', ''].map(currencyFor), ['INR', 'INR', 'GBP', 'EUR', 'CHF', 'AED', 'USD', 'USD']);
+  assert.equal(money(1000, 'INR'), '₹1,19,000');
+  const before = FX.INR;
+  setRates({ INR: 'bad', USD: -1 });
+  assert.equal(FX.INR, before);
+});

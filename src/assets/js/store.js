@@ -1,3 +1,4 @@
+import { CURRENCIES, currencyFor } from './util.js';
 import { ENQUIRY_URL } from './config.js';
 // Local demonstration state. Integration boundary: swap these functions for API calls.
 // Passwords are never passed to this module.
@@ -7,7 +8,7 @@ export const STATUSES = ['Draft', 'Submitted', 'Under review', 'Additional infor
 
 export const newTrip = () => ({ title: '', startDate: '', adults: 2, children: 0, stops: [] });
 const blankEnquiry = () => ({ agency: '', contact: '', email: '', phone: '', lead: '', nationality: '', budget: '', special: '', tripStart: '', tripEnd: '', destinations: '', adults: '', children: '', hotelReq: '', roomReq: '', transportReq: '', tourReq: '', attractionReq: '', guideReq: '', railReq: '', mealReq: '' });
-const defaults = () => ({ trip: newTrip(), basket: [], enquiry: blankEnquiry(), requests: [], seq: ENQUIRY_URL ? Math.floor(Math.random() * 90000) : 0, agency: null, currency: 'GBP', markup: 0, recent: [] });
+const defaults = () => ({ trip: newTrip(), basket: [], enquiry: blankEnquiry(), requests: [], seq: ENQUIRY_URL ? Math.floor(Math.random() * 90000) : 0, agency: null, currency: currencyFor(Intl.DateTimeFormat().resolvedOptions().timeZone), picked: false, markup: 0, recent: [] });
 
 let memory = null;
 export function load() {
@@ -15,6 +16,8 @@ export function load() {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* corrupt or blocked storage: start clean */ }
   memory = { ...defaults(), ...saved, enquiry: { ...blankEnquiry(), ...saved.enquiry } };
+  // An earlier visit saved GBP by default; only a currency the visitor chose overrides the guess.
+  if (!memory.picked || !CURRENCIES.includes(memory.currency)) memory.currency = defaults().currency;
   return memory;
 }
 export function save() {
@@ -22,6 +25,7 @@ export function save() {
   document.dispatchEvent(new CustomEvent('atlas:change'));
 }
 export function update(fn) { const s = load(); fn(s); save(); return s; }
+export function setCurrency(c) { update((s) => { s.currency = c; s.picked = true; }); }
 export function reset() { memory = null; try { localStorage.removeItem(KEY); } catch { /* ignore */ } }
 globalThis.addEventListener?.('storage', (e) => { if (e.key === KEY) { memory = null; document.dispatchEvent(new CustomEvent('atlas:change')); } });
 

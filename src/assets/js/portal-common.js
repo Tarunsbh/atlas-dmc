@@ -1,6 +1,6 @@
 // Portal chrome (currency, enquiry count) and shared price table.
 import { $, esc, money } from './util.js';
-import { load, update } from './store.js';
+import { load, setCurrency } from './store.js';
 import { totals } from './trip.js';
 
 export function initChrome(render) {
@@ -11,7 +11,7 @@ export function initChrome(render) {
     $('[data-count]').textContent = s.basket.length + (s.trip.stops.length ? 1 : 0);
     $('[data-count]').setAttribute('aria-label', 'items in your enquiry');
   };
-  select.addEventListener('change', () => { update((s) => { s.currency = select.value; }); render(); });
+  select.addEventListener('change', () => { setCurrency(select.value); render(); });
   document.addEventListener('atlas:change', paint);
   paint();
   // Centre the current tab without moving the page itself.
@@ -30,5 +30,5 @@ export function priceTable(lines, cur, { markup = 0 } = {}) {
   <tfoot><tr><td colspan="3">Estimated total, priced items</td><td class="num">${money(t.core, cur)}</td></tr>
   ${t.optional ? `<tr><td colspan="3">Optional services, if taken</td><td class="num">${money(t.optional, cur)}</td></tr>` : ''}
   ${markup > 0 ? `<tr><td colspan="3">Your client price at ${esc(markup)}% markup</td><td class="num">${money(t.core * (1 + markup / 100), cur)}</td></tr>` : ''}</tfoot></table></div>
-  <p class="hint">Demonstration net rates, not a quotation.${t.unpriced ? ` ${t.unpriced} item${t.unpriced > 1 ? 's are' : ' is'} on request and not included in the total.` : ''} Currency conversion uses fixed illustrative rates.</p>`;
+  <p class="hint">Demonstration net rates, not a quotation.${t.unpriced ? ` ${t.unpriced} item${t.unpriced > 1 ? 's are' : ' is'} on request and not included in the total.` : ''} Currency conversions are approximate.</p>`;
 }

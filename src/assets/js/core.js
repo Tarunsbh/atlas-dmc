@@ -1,5 +1,7 @@
 // Behaviour shared by every page: navigation, autocomplete, date picker, image fallback.
-import { $, $$, esc, today, toast } from './util.js';
+import { $, $$, esc, today, toast, money } from './util.js';
+import { load, setCurrency } from './store.js';
+import { refreshRates } from './rates.js';
 import { COUNTRIES, CITIES } from './data/destinations.js';
 import { reset } from './store.js';
 
@@ -127,3 +129,14 @@ document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG' && !e
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-reset]')) { reset(); toast('Demonstration data cleared from this browser.'); }
 });
+
+/* prices written into the pages in GBP are shown in the visitor's currency */
+const paintPrices = () => {
+  const cur = load().currency;
+  $$('[data-gbp]').forEach((el) => { el.textContent = money(+el.dataset.gbp, cur); });
+  $$('[data-cur-global]').forEach((el) => { el.value = cur; });
+};
+document.addEventListener('change', (e) => { if (e.target.matches('[data-cur-global]')) setCurrency(e.target.value); });
+document.addEventListener('atlas:change', paintPrices);
+paintPrices();
+refreshRates();

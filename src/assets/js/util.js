@@ -10,9 +10,28 @@ export const addDays = (iso, n) => { const d = new Date(`${iso}T00:00:00Z`); d.s
 export const diffDays = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 864e5);
 export const fmtDate = (iso) => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Date to be set');
 
-// Fixed illustrative conversion from GBP. Not exchange rates.
-export const FX = { GBP: 1, EUR: 1.17, CHF: 1.1, USD: 1.27 };
-export const money = (gbp, cur) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(Math.round(gbp * FX[cur]));
+// Prices are held in GBP. These are fallback rates (ECB, 30 December 2026); rates.js refreshes them daily.
+export const FX = { GBP: 1, INR: 118.96, EUR: 1.1984, USD: 1.2699, CHF: 1.1037, AED: 4.6637, AUD: 1.9617, SGD: 1.6537 };
+export const CURRENCIES = Object.keys(FX);
+export function setRates(rates) {
+  for (const c of CURRENCIES) if (c !== 'GBP' && Number.isFinite(rates?.[c]) && rates[c] > 0) FX[c] = rates[c];
+  if (rates?.USD > 0) FX.AED = rates.USD * 3.6725; // the dirham is pegged to the US dollar
+}
+// Rupee prices are shown in round figures: nearest 100, or nearest 500 from 10,000.
+const round = (n, cur) => { const step = cur !== 'INR' ? 1 : n >= 10000 ? 500 : 100; return Math.round(n / step) * step; };
+export const money = (gbp, cur) => new Intl.NumberFormat(cur === 'INR' ? 'en-IN' : 'en-GB', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(round(gbp * FX[cur], cur));
+
+// Guessed from the device time zone: no location permission and no IP lookup.
+export function currencyFor(zone = '') {
+  if (/^Asia\/(Kolkata|Calcutta)$/.test(zone)) return 'INR';
+  if (zone === 'Europe/London') return 'GBP';
+  if (/^Europe\/(Zurich|Vaduz)$/.test(zone)) return 'CHF';
+  if (zone === 'Asia/Dubai') return 'AED';
+  if (zone === 'Asia/Singapore') return 'SGD';
+  if (zone.startsWith('Australia/')) return 'AUD';
+  if (zone.startsWith('Europe/')) return 'EUR';
+  return 'USD';
+}
 
 export const imgSrc = (key) => (key.startsWith('fleet:') ? `/assets/img/fleet/${key.slice(6)}.jpg` : `/assets/img/photo/${key}-960.jpg`);
 

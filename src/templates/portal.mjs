@@ -1,3 +1,4 @@
+import { CURRENCIES } from '../assets/js/util.js';
 import { logo, img } from './layout.mjs';
 import { field, sends } from './public.mjs';
 import { COMPANY } from '../assets/js/data/company.js';
@@ -6,7 +7,7 @@ const NAV = [['dashboard', 'Dashboard'], ['destinations', 'Destinations'], ['hot
 
 export const shell = (key, title, intro) => `<a class="skip" href="#main">Skip to content</a>
 <header class="portal-header"><div class="portal-wrap portal-top">${logo('/partners/dashboard/')}<span class="demo-tag">Demonstration portal</span>
-<div class="portal-tools"><label class="currency">Currency <select data-currency><option>GBP</option><option>EUR</option><option>CHF</option><option>USD</option></select></label>
+<div class="portal-tools"><label class="currency">Currency <select data-currency>${CURRENCIES.map((c) => `<option>${c}</option>`).join('')}</select></label>
 <a class="btn btn-sm btn-line basket-link" href="/partners/enquiry/">Enquiry <b data-count>0</b></a><a class="link" href="/">Public site</a></div></div>
 <nav class="portal-nav" aria-label="Partner portal"><div class="portal-wrap">${NAV.map(([k, t]) => `<a href="/partners/${k}/"${k === key ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></nav></header>
 <main id="main" class="portal-main"><div class="portal-wrap">

@@ -1,5 +1,6 @@
 import { COUNTRIES, REGIONS, cityBySlug } from '../assets/js/data/destinations.js';
 import { SERVICE_GROUPS } from '../assets/js/data/services.js';
+import { CURRENCIES } from '../assets/js/util.js';
 import { COMPANY } from '../assets/js/data/company.js';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -28,6 +29,8 @@ const megaSvc = () => `<div class="mega" id="mega-svc"><div class="wrap mega-gri
 ${SERVICE_GROUPS.map((g) => `<div><p class="label"><a href="${g.url}">${g.name}</a></p><ul>${g.items.map((i) => `<li><a href="/services/${i.slug}/">${i.name}</a></li>`).join('')}</ul></div>`).join('')}
 </div></div>`;
 
+const curSelect = () => `<select class="cur-select" data-cur-global aria-label="Currency">${CURRENCIES.map((c) => `<option>${c}</option>`).join('')}</select>`;
+
 const header = (path) => `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap header-row">${logo()}
@@ -35,7 +38,7 @@ const header = (path) => `<a class="skip" href="#main">Skip to content</a>
   const cur = (h === '/' ? path === '/' : path.startsWith(h)) ? ' aria-current="page"' : '';
   return `<li${m ? ' class="has-mega"' : ''}><a href="${h}"${cur}>${t}</a>${m ? `<button class="mega-toggle" aria-expanded="false" aria-controls="mega-${m}" aria-label="Open ${t} menu"></button>` : ''}${m === 'dest' ? megaDest() : m === 'svc' ? megaSvc() : ''}</li>`;
 }).join('')}</ul></nav>
-<div class="header-actions"><a class="link" href="/partners/login/">Partner Login</a><a class="link" href="/become-a-partner/">Become a Partner</a><a class="btn btn-accent btn-sm" href="/request-quote/">Request a Quote</a></div>
+<div class="header-actions">${curSelect()}<a class="link" href="/partners/login/">Partner Login</a><a class="link" href="/become-a-partner/">Become a Partner</a><a class="btn btn-accent btn-sm" href="/request-quote/">Request a Quote</a></div>
 <button class="burger" aria-expanded="false" aria-controls="drawer"><span></span><span class="sr">Menu</span></button>
 </div></header>
 <div class="drawer" id="drawer" hidden>
@@ -46,7 +49,7 @@ const header = (path) => `<a class="skip" href="#main">Skip to content</a>
 <details><summary>Services</summary><a href="/services/">All services</a>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</details>
 ${NAV.slice(3).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="/contact/">Contact</a>
 </nav>
-<div class="drawer-actions"><a class="btn btn-accent" href="/request-quote/">Request a Quote</a><a class="btn" href="/become-a-partner/">Become a Partner</a><a class="btn btn-line" href="/partners/login/">Partner Login</a></div>
+<div class="drawer-actions">${curSelect()}<a class="btn btn-accent" href="/request-quote/">Request a Quote</a><a class="btn" href="/become-a-partner/">Become a Partner</a><a class="btn btn-line" href="/partners/login/">Partner Login</a></div>
 </div>`;
 
 const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
