@@ -61,7 +61,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!validate(form)) { toast('Please correct the highlighted fields.'); return; }
   const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, String(x).trim()]));
-  if (v.botcheck) return;
+  if (v.botcheck || v.fax_number) return;
   if (v.start < today()) { toast('Choose a date from today onwards.'); return; }
   const button = $('button', form);
   if (button.disabled) return;

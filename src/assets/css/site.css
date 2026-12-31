@@ -388,3 +388,4 @@ details.faq{scroll-margin-top:100px}
 .more-fields summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--jade)}
 .editorial-row .label{margin-bottom:6px}
 @media (max-width:480px){.table-scroll table{font-size:.8rem}.table-scroll th,.table-scroll td{padding:8px 6px;overflow-wrap:anywhere}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}

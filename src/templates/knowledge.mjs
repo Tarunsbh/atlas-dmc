@@ -1,3 +1,4 @@
+import { md } from '../content/md.mjs';
 import { FAQ } from '../content/faq.mjs';
 import { TERMS } from '../content/glossary.mjs';
 import { ARTICLES, UPDATED } from '../content/articles.mjs';
@@ -47,14 +48,15 @@ export const glossaryPage = () => {
 ${cta('Request a proposal', '/request-quote/')}</div></section>`;
 };
 
-const articleList = (list) => `<ul class="k-articles">${list.map((a) => `<li data-k-item data-topic="${a.topic}"><p class="label">${a.topic} · ${minutes(a)} min read</p><h3><a href="/insights/${a.slug}/">${a.title}</a></h3><p>${a.desc}</p></li>`).join('')}</ul>`;
+const FEATURED = ['what-is-a-dmc', 'group-travel-planning-europe', 'schengen-visa-guide-for-travel-agents'];
+const articleList = (list) => `<ul class="k-articles">${list.map((a) => `<li data-k-item data-topic="${a.topic}" data-tags="${(a.tags || []).join(', ')}"><p class="label">${a.topic} · ${minutes(a)} min read</p><h3><a href="/insights/${a.slug}/">${a.title}</a></h3><p>${a.desc}</p></li>`).join('')}</ul>`;
 
 export const insightsPage = () => `${head([['Home', '/'], ['Knowledge', '/knowledge/'], ['Insights']], 'Insights for the travel trade', 'Practical guides to quoting, contracting and operating European programmes.')}
 <section class="section tight"><div class="wrap narrow">${searchBox('art-q', 'Search guides')}
 <div class="chips" role="group" aria-label="Topic"><button class="chip" aria-pressed="true" data-topic="">All</button>${[...new Set(ARTICLES.map((a) => a.topic))].map((t) => `<button class="chip" aria-pressed="false" data-topic="${t}">${t}</button>`).join('')}</div>
-<div data-k-list>${articleList(ARTICLES)}</div></div></section>`;
+<p class="label">Featured</p>${articleList(ARTICLES.filter((a) => FEATURED.includes(a.slug))).replace(/ data-k-item/g, '')}<h2 class="k-sub">All guides, latest first</h2><div data-k-list>${articleList(ARTICLES)}</div></div></section>`;
 
-export const articlePage = (a) => `${head([['Knowledge', '/knowledge/'], ['Insights', '/insights/'], [a.title]], a.title, a.desc, `<p class="meta">Atlas DMC editorial · ${a.topic} · ${minutes(a)} min read · Published and checked ${UPDATED}</p>`)}
+export const articlePage = (a) => `${head([['Knowledge', '/knowledge/'], ['Insights', '/insights/'], [a.title]], a.title, a.desc, `<p class="meta">Atlas DMC editorial · ${a.topic} · ${minutes(a)} min read · Published and checked ${UPDATED}</p>${a.audience ? `<p class="meta">For: ${a.audience}</p>` : ''}`)}
 <section class="section tight"><article class="wrap narrow k-article">
 <p class="intro">${a.intro}</p>
 <nav class="k-toc" aria-label="Contents"><p class="label">Contents</p><ol>${a.sections.map(([h]) => `<li><a href="#${slug(h)}">${h}</a></li>`).join('')}</ol></nav>
@@ -64,11 +66,27 @@ ${a.sources.length ? `<h2>Sources</h2><ul>${a.sources.map(([t, u]) => `<li><a hr
 ${cta(a.cta[0], a.cta[1])}
 <h2 class="k-sub">Related</h2>${links(a.related)}
 <h2 class="k-sub">More guides</h2>${links(ARTICLES.filter((x) => x.slug !== a.slug).sort((x, y) => (y.topic === a.topic) - (x.topic === a.topic)).slice(0, 3).map((x) => [x.title, `/insights/${x.slug}/`]))}
+${a.tags?.length ? `<p class="meta">Tags: ${a.tags.map((t) => `<a href="/insights/?tag=${encodeURIComponent(t)}">${t}</a>`).join(', ')}</p>` : ''}
 <p><button type="button" class="textbtn" data-share>Copy link to this guide</button></p>
 </article></section>`;
 
-export const resourcesPage = () => `${head([['Home', '/'], ['Knowledge', '/knowledge/'], ['Resources']], 'Resources', 'Free working documents. Checklists print to paper or PDF; templates open in any spreadsheet.')}
-<section class="section tight"><div class="wrap narrow"><ul class="k-articles">${RESOURCES.map((r) => `<li><p class="label">${r.kind === 'template' ? 'CSV template' : 'Printable checklist'}</p><h3>${r.name}</h3><p>${r.desc}</p><p>${r.kind === 'template' ? `<a class="arrow" href="/assets/downloads/${r.slug}.csv" download>Download CSV</a>` : `<a class="arrow" href="/resources/${r.slug}/">Open checklist</a>`}</p></li>`).join('')}</ul></div></section>`;
+const KIND = { guide: 'Guide', checklist: 'Printable checklist', template: 'CSV template', sample: 'Sample itinerary (illustrative)' };
+const open_ = (r) => r.kind === 'template' ? `<a class="arrow" href="/assets/downloads/${r.slug}.csv" download>Download CSV</a>` : `<a class="arrow" href="/resources/${r.slug}/">Open ${r.kind === 'sample' ? 'itinerary' : r.kind}</a>`;
 
-export const checklistPage = (r) => `${head([['Knowledge', '/knowledge/'], ['Resources', '/resources/'], [r.name]], r.name, r.desc, '<p><button type="button" class="btn btn-line" data-print>Print or save as PDF</button></p>')}
-<section class="section tight"><div class="wrap narrow">${r.groups.map(([h, items]) => `<h2 class="k-sub">${h}</h2><ul class="k-check">${items.map((i) => `<li><label class="check"><input type="checkbox"> <span>${esc(i)}</span></label></li>`).join('')}</ul>`).join('')}</div></section>`;
+export const resourcesPage = () => `${head([['Home', '/'], ['Knowledge', '/knowledge/'], ['Resources']], 'Resources', 'Free working documents. Pages print to paper or PDF; CSV files open in any spreadsheet.')}
+<section class="section tight"><div class="wrap narrow">${Object.entries({ guide: 'Guides', checklist: 'Checklists', template: 'Templates', sample: 'Sample itineraries' }).map(([k, t]) => `<h2 class="k-sub">${t}</h2><ul class="k-articles">${RESOURCES.filter((r) => r.kind === k).map((r) => `<li><p class="label">${KIND[k]}</p><h3>${r.name || r.title}</h3><p>${r.desc}</p><p>${open_(r)}</p></li>`).join('')}</ul>`).join('')}
+<h2 class="k-sub">Glossary</h2><p><a class="arrow" href="/assets/downloads/atlas-dmc-glossary.pdf" download>Download the glossary (PDF)</a></p></div></section>`;
+
+const printButton = '<p><button type="button" class="btn btn-line" data-print>Print or save as PDF</button></p>';
+export const checklistPage = (r) => {
+  const name = r.name || r.title;
+  const top = head([['Knowledge', '/knowledge/'], ['Resources', '/resources/'], [name]], name, r.desc, printButton);
+  if (r.kind === 'guide') return `${top}<section class="section tight"><div class="wrap narrow k-article">${md(r.body)}</div></section>`;
+  if (r.kind === 'sample') {
+    const [cols, ...rows] = r.rows;
+    return `${top}<section class="section tight"><div class="wrap k-article"><p>Illustrative planning sketch. No price, availability or supplier is implied. Travel times are approximate.</p><p><a class="arrow" href="/assets/downloads/${r.slug}.csv" download>Download CSV</a></p>
+${rows.map((d) => `<h2 class="k-sub">Day ${d[0]}: ${esc(d[2])}</h2><dl class="arrange">${cols.slice(1).map((c, i) => `<div><dt>${c}</dt><dd>${esc(d[i + 1])}</dd></div>`).join('')}</dl>`).join('')}
+<p><a class="btn" href="/request-quote/">Request a Tailor-Made Proposal</a></p></div></section>`;
+  }
+  return `${top}<section class="section tight"><div class="wrap narrow">${r.groups.map(([h, items]) => `<h2 class="k-sub">${h}</h2><ul class="k-check">${items.map((i) => `<li><label class="check"><input type="checkbox"> <span>${esc(i)}</span></label></li>`).join('')}</ul>`).join('')}</div></section>`;
+};

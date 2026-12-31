@@ -20,8 +20,9 @@ document.addEventListener('submit', async (e) => {
   if (!validate(form)) return;
   const kind = form.dataset.form;
   const v = values(form);
-  const spam = Boolean(v.botcheck);
+  const spam = Boolean(v.botcheck || v.fax_number);
   delete v.botcheck;
+  delete v.fax_number;
   const button = form.querySelector('button:not([type="button"])');
   const send = async (subject, fields) => {
     if (spam) return 'off';

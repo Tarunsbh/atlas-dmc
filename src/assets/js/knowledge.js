@@ -33,7 +33,7 @@ if (faq) {
   const run = () => {
     let n = 0;
     items.forEach((el) => {
-      const show = has(norm(el.textContent), input.value) && (!chosen || el.dataset[key] === chosen);
+      const show = has(norm(`${el.textContent} ${el.dataset.tags || ''}`), input.value) && (!chosen || el.dataset[key] === chosen);
       el.hidden = !show; if (show) n++;
     });
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset[key] === chosen)));
@@ -45,6 +45,8 @@ if (faq) {
   const open = () => { const el = location.hash ? document.getElementById(location.hash.slice(1)) : null; if (el?.matches('details')) el.open = true; if (el?.hidden) { chosen = ''; input.value = ''; run(); el.scrollIntoView(); } };
   addEventListener('hashchange', open);
   open();
+  const q = new URLSearchParams(location.search).get('tag');
+  if (q) { input.value = q; run(); }
 }
 
 $('[data-print]')?.addEventListener('click', () => print());

@@ -27,10 +27,11 @@ const write = (path, opts) => {
 };
 const creditsFile = join(root, 'src/credits.json');
 const credits = existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, 'utf8')) : [];
+const DRAFTS = ['/privacy/', '/terms/', '/cancellation-policy/'];
 const indexed = [];
 const clip = (s) => (s.length <= 160 ? s : `${s.slice(0, 157).replace(/\s+\S*$/, '')}…`);
 const pub = (path, title, desc, body) => {
-  if (path !== '/404.html' && path !== '/privacy/') indexed.push(path);
+  if (path !== '/404.html' && !DRAFTS.includes(path)) indexed.push(path);
   write(path, { title, desc: clip(desc), body, scripts: ['forms'] });
 };
 
@@ -48,7 +49,7 @@ pub('/become-a-partner/', 'Become a Partner', 'Apply to become an Atlas DMC trad
 pub('/about/', 'About Us', 'About Atlas DMC, a B2B European destination management company serving travel agents and tour operators.', P.aboutPage());
 pub('/contact/', 'Contact', 'Contact the Atlas DMC destination team about European hotels, transfers, coaches, guides and group programmes.', P.contactPage());
 pub('/request-quote/', 'Request a Quote', 'Travel agents and tour operators: request a B2B quotation for European FIT, group and MICE programmes.', P.quotePage());
-pub('/privacy/', 'Prototype and data notice', 'How this demonstration handles data.', P.privacyPage());
+for (const [slug, key] of [['privacy', 'privacy'], ['terms', 'terms'], ['cancellation-policy', 'cancellation'], ['how-we-work', 'how-we-work']]) pub(`/${slug}/`, P.pageMeta(key).title, P.pageMeta(key).desc, P.textPage(key));
 pub('/photo-credits/', 'Photography credits', 'Image sources, photographers and licences for the photography on the Atlas DMC website.', P.creditsPage(credits));
 pub('/404.html', 'Page not found', 'Page not found.', P.notFound());
 
@@ -63,9 +64,9 @@ know('/glossary/', 'Travel trade glossary', 'DMC, net rate, allotment, release p
 know('/insights/', 'Insights for the travel trade', 'Practical guides on choosing a DMC, quotations, rooming lists, arrivals and cancellations.', K.insightsPage());
 for (const a of ARTICLES) know(`/insights/${a.slug}/`, a.title, a.desc, K.articlePage(a), { article: a });
 know('/resources/', 'Resources for travel professionals', 'Printable checklists and CSV templates for quotations, groups and operations.', K.resourcesPage());
-for (const r of RESOURCES.filter((x) => x.kind === 'checklist')) know(`/resources/${r.slug}/`, r.name, r.desc, K.checklistPage(r));
+for (const r of RESOURCES.filter((x) => x.kind !== 'template')) know(`/resources/${r.slug}/`, r.name || r.title, r.desc, K.checklistPage(r));
 mkdirSync(join(dist, 'assets/downloads'), { recursive: true });
-for (const r of RESOURCES.filter((x) => x.kind === 'template')) writeFileSync(join(dist, `assets/downloads/${r.slug}.csv`), `\ufeff${csv(r.rows)}`);
+for (const r of RESOURCES.filter((x) => x.rows)) writeFileSync(join(dist, `assets/downloads/${r.slug}.csv`), `\ufeff${csv(r.rows)}`);
 writeFileSync(join(dist, 'assets/js/data/faq-index.js'), `export default ${JSON.stringify(K.faqIndex())};\n`);
 
 write('/partners/login/', { title: 'Partner Login', desc: 'Partner login (demonstration).', portal: true, bodyClass: 'auth-page', body: A.login(), scripts: ['forms'] });
@@ -90,7 +91,7 @@ if (process.env.DEMO !== '1') {
 // Test builds can override the form key without editing source.
 if (process.env.ENQUIRY_URL !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), `export const ENQUIRY_URL = ${JSON.stringify(process.env.ENQUIRY_URL)};\n`);
 const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
-const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits|packages|visa|faq|glossary|insights|knowledge|resources';
+const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits|packages|visa|faq|glossary|insights|knowledge|resources|how-we-work|terms|cancellation-policy';
 const rooted = new RegExp(`(["'\`( ])/(?=(?:${SECTIONS})/)`, 'g');
 // DEMO=1 keeps a public preview out of search engines.
 const demo = process.env.DEMO === '1';

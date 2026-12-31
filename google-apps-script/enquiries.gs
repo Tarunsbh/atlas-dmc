@@ -13,6 +13,7 @@ function doPost(e) {
     if (raw.length > 20000) return reply(false);
     var data = JSON.parse(raw);
     var fields = data.fields || {};
+    if (!plausible(data, fields)) return reply(false);
     var from = String(fields.email || '').trim();
     if (!EMAIL.test(from) || MailApp.getRemainingDailyQuota() < 1) return reply(false);
 
@@ -29,6 +30,32 @@ function doPost(e) {
     console.error(err);
     return reply(false);
   }
+}
+
+// Rejects oversized, link-stuffed or too-fast submissions, then applies hourly limits.
+function plausible(data, fields) {
+  var keys = Object.keys(fields);
+  if (keys.length > 30) return false;
+  if (keys.some(function (k) { return k.length > 40 || String(fields[k]).length > 3000; })) return false;
+  var text = keys.map(function (k) { return fields[k]; }).join(' ');
+  if ((text.match(/https?:\/\//g) || []).length > 3) return false;
+  if (data.elapsed !== undefined && Number(data.elapsed) < 3000) return false;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    return underLimit('all', 30) && underLimit('from:' + String(fields.email || '').trim().toLowerCase(), 5);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function underLimit(key, max) {
+  var cache = CacheService.getScriptCache();
+  var full = 'n:' + key.slice(0, 200) + ':' + Math.floor(Date.now() / 3600000);
+  var n = Number(cache.get(full) || 0);
+  if (n >= max) return false;
+  cache.put(full, String(n + 1), 3600);
+  return true;
 }
 
 // One acknowledgement per address every 10 minutes. A failure here does not fail the enquiry.

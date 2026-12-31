@@ -77,11 +77,12 @@ test('destination and service data has no dangling references', () => {
 
 test('mailer: owner gets the enquiry, requester gets a fixed acknowledgement once', () => {
   const sent = [], seen = {};
-  const run = new Function('MailApp', 'Session', 'CacheService', 'ContentService', `${readFileSync(new URL('../google-apps-script/enquiries.gs', import.meta.url), 'utf8')}; return doPost;`)(
+  const run = new Function('MailApp', 'Session', 'CacheService', 'ContentService', 'LockService', `${readFileSync(new URL('../google-apps-script/enquiries.gs', import.meta.url), 'utf8')}; return doPost;`)(
     { getRemainingDailyQuota: () => 100, sendEmail: (m) => sent.push(m) },
     { getEffectiveUser: () => ({ getEmail: () => 'owner@example.com' }) },
     { getScriptCache: () => ({ get: (k) => seen[k], put: (k, v) => { seen[k] = v; } }) },
     { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => JSON.parse(t) }) },
+    { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
   );
   const post = (fields) => run({ postData: { contents: JSON.stringify({ subject: 'Enquiry', fields }) } });
   assert.deepEqual(post({ email: 'sam@acme.example', Reference: 'ATL-2027-00001', Requirements: 'buy-now.example' }), { success: true, acknowledged: true });
@@ -90,6 +91,11 @@ test('mailer: owner gets the enquiry, requester gets a fixed acknowledgement onc
   assert.ok(!sent[1].body.includes('buy-now'));
   assert.equal(post({ email: 'sam@acme.example' }).acknowledged, false);
   assert.equal(post({ email: 'a@b.co,c@d.co' }).success, false);
+  assert.equal(post({ email: 'x@y.co', Requirements: 'http://a http://b https://c https://d' }).success, false);
+  assert.equal(post({ email: 'x@y.co', Requirements: 'z'.repeat(3001) }).success, false);
+  assert.equal(run({ postData: { contents: JSON.stringify({ subject: 'x', fields: { email: 'x@y.co' }, elapsed: 500 }) } }).success, false);
+  const results = Array.from({ length: 7 }, () => post({ email: 'flood@y.co' }).success);
+  assert.deepEqual(results, [true, true, true, true, true, false, false]);
 });
 
 test('package quotes: every package prices, and options change the total', async () => {

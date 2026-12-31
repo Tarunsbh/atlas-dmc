@@ -4,12 +4,25 @@ import { ENQUIRY_URL } from './config.js';
 
 export const sendingOn = Boolean(ENQUIRY_URL);
 
+const OPENED = Date.now();
+// Stops accidental or scripted floods from one browser. The mailer applies its own limits.
+function throttled() {
+  try {
+    const now = Date.now();
+    const recent = JSON.parse(localStorage.getItem('atlas-sent') || '[]').filter((t) => now - t < 600000);
+    if (recent.length >= 5) return true;
+    localStorage.setItem('atlas-sent', JSON.stringify([...recent, now]));
+  } catch { /* storage unavailable */ }
+  return false;
+}
+
 export async function deliver(subject, fields) {
   if (!ENQUIRY_URL) return 'off';
+  if (throttled()) return 'failed';
   const filled = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== '' && v != null));
   try {
     // text/plain avoids a CORS preflight, which Apps Script cannot answer.
-    const res = await fetch(ENQUIRY_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ subject, fields: filled }), signal: AbortSignal.timeout(20000) });
+    const res = await fetch(ENQUIRY_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ subject, fields: filled, elapsed: Date.now() - OPENED }), signal: AbortSignal.timeout(20000) });
     const out = await res.json();
     return out.success ? (out.acknowledged ? 'acknowledged' : 'sent') : 'failed';
   } catch {

@@ -47,5 +47,5 @@ ${field('volume', 'Annual travellers to Europe', { options: ['Under 50', '50 to 
 ${field('description', 'Business description', { type: 'textarea', required: true, wide: true, hint: 'Your market and the European programmes you sell.' })}
 </div></fieldset>
 <label class="check"><input type="checkbox" name="consent" required> I represent a travel business and agree to be contacted about this application.</label>
-<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"><button class="btn btn-accent">Submit application</button>${sends ? '<p class="hint">Your application is emailed to Atlas DMC, and an acknowledgement is sent to your address. <a href="/privacy/">How we handle it</a>.</p>' : ''}</form>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"><div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div><button class="btn btn-accent">Submit application</button>${sends ? '<p class="hint">Your application is emailed to Atlas DMC, and an acknowledgement is sent to your address. <a href="/privacy/">How we handle it</a>.</p>' : ''}</form>
 <p>Already registered? <a href="/partners/login/">Partner login</a></p>`);

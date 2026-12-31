@@ -1,4 +1,6 @@
 import { MORE } from './articles-more.mjs';
+import { load, sourceList } from './load.mjs';
+import { md } from './md.mjs';
 // Trade guides. General industry practice, written for agents and operators. Figures in examples are hypothetical.
 // Only add an article here once its facts have been checked; unfinished topics are listed in docs/ATLAS_DMC_CONTENT_INVENTORY.md.
 export const UPDATED = '31 December 2026';
@@ -128,9 +130,26 @@ const BASE = [
 },
 ];
 
-export const ARTICLES = BASE.map((a) => {
-  const at = a.sections.findIndex(([h]) => h === 'Questions');
-  const sections = [...a.sections];
-  sections.splice(at < 0 ? sections.length : at, 0, ...(MORE[a.slug] || []));
-  return { ...a, sections };
+// Markdown files in insights/ are either new guides or, when the slug matches a guide above, extra sections for it.
+const FILES = load('insights');
+const parts = (body) => {
+  const [first, ...rest] = `\n${body}`.split(/\n## /);
+  return [first.trim(), rest.map((x) => { const nl = x.indexOf('\n'); return [x.slice(0, nl), md(x.slice(nl))]; })];
+};
+const beforeQuestions = (sections, extra) => {
+  const at = sections.findIndex(([h]) => h === 'Questions');
+  const out = [...sections];
+  out.splice(at < 0 ? out.length : at, 0, ...extra);
+  return out;
+};
+const list = (s = '') => s.split(' ; ').filter(Boolean).map((x) => x.split(' > '));
+const slugs = new Set(BASE.map((a) => a.slug));
+const written = Object.values(FILES).filter((f) => !slugs.has(f.slug) && !f.slug.endsWith('.more')).map((f) => {
+  const [intro, sections] = parts(f.body);
+  return { slug: f.slug, title: f.title, desc: f.desc, topic: f.topic, tags: f.tags.split(', '), audience: f.audience, intent: f.intent, cta: f.cta.split(' | '), related: list(f.related), sources: sourceList(f.sources).filter(([, u]) => u), intro: md(intro).replace(/^<p>|<\/p>$/g, ''), sections };
+});
+
+export const ARTICLES = [...written, ...BASE.map((a) => ({ tags: [], ...a, sections: beforeQuestions(a.sections, MORE[a.slug] || []) }))].map((a) => {
+  const more = FILES[`${a.slug}.more`];
+  return more ? { ...a, sections: beforeQuestions(a.sections, parts(more.body)[1]) } : a;
 });

@@ -61,7 +61,7 @@ const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
 <div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/faq/">FAQ</a><a href="/glossary/">Glossary</a><a href="/insights/">Insights</a><a href="/resources/">Resources</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
 </div>
 <div class="wrap footer-base">
-<p><a href="/photo-credits/">Photography credits</a> <a href="/privacy/">Prototype &amp; data notice</a></p></div></footer>`;
+<p><a href="/photo-credits/">Photography credits</a> <a href="/how-we-work/">How booking works</a> <a href="/privacy/">Privacy (draft)</a> <a href="/terms/">Terms (draft)</a> <a href="/cancellation-policy/">Cancellation (draft)</a></p></div></footer>`;
 
 // Search engines need absolute addresses. The Pages workflow sets SITE_URL; change the default with a custom domain.
 export const SITE = (process.env.SITE_URL || 'https://tarunsbh.github.io/atlas-dmc').replace(/\/+$/, '');
@@ -87,7 +87,7 @@ function structured(path, body, article) {
 
 export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '', article }) {
   const full = path === '/' ? 'European DMC for Travel Agents & Tour Operators | Atlas DMC' : `${title} | Atlas DMC`;
-  const hidden = portal || path === '/404.html' || path === '/privacy/';
+  const hidden = portal || path === '/404.html' || ['/privacy/', '/terms/', '/cancellation-policy/'].includes(path);
   const image = body.match(/src="(\/assets\/img\/(?:photo|fleet)\/[^"]+)"/)?.[1] || '/assets/img/photo/hero-960.jpg';
   return `<!doctype html>
 <html lang="en-GB">

@@ -1,7 +1,11 @@
+import { SAMPLES, COLUMNS } from './templates.mjs';
+import { load } from './load.mjs';
 // Downloadable templates and printable checklists. Sample data only; no rates or agreements.
 const c = (slug, name, desc, groups) => ({ slug, name, desc, groups, kind: 'checklist' });
 const t = (slug, name, desc, rows) => ({ slug, name, desc, rows, kind: 'template' });
 export const RESOURCES = [
+  ...Object.values(load('resources')).map((g) => ({ ...g, kind: 'guide' })),
+  ...SAMPLES.map((x) => ({ ...x, rows: [COLUMNS, ...x.rows] })),
   c('quotation-request-checklist', 'Quotation request checklist', 'Everything a destination supplier needs to price a programme.', [['Client', ['Agency and contact', 'Traveller numbers and children’s ages', 'Special needs']], ['Programme', ['Dates and flexibility', 'Arrival and departure details', 'Route and nights per city', 'Hotel category and area', 'Rooming split and meals']], ['Services', ['Transfers, rail or coach', 'Guides and languages', 'Admissions and experiences']], ['Commercial', ['Budget and currency', 'Decision date']]]),
   c('supplier-evaluation-checklist', 'Supplier evaluation checklist', 'Checks before a first booking with a DMC or ground supplier.', [['Business', ['Legal name and registration checked', 'Required licences seen', 'Insurance certificates current', 'Trade references contacted']], ['Terms', ['Payment schedule', 'Cancellation scale', 'Liability and complaints', 'Data protection and governing law']], ['Operations', ['Out-of-hours contact tested', 'Delay procedure', 'Subcontracted services identified']]]),
   c('group-travel-checklist', 'Group travel planning checklist', 'From first enquiry to departure.', [['Enquiry', ['Minimum and likely numbers', 'Dates', 'Budget']], ['Contracting', ['Options and deadlines recorded', 'Deposit paid', 'Free-place rule agreed']], ['Before travel', ['Rooming list sent', 'Manifest and diets', 'Timed tickets confirmed', 'Services reconfirmed']], ['On tour', ['Leader briefed', 'Emergency sheet issued']]]),

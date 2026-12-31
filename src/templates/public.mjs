@@ -27,7 +27,8 @@ import { defaultChoice, quote } from '../assets/js/quote.js';
 import { productById } from '../assets/js/data/products.js';
 
 export const sends = Boolean(process.env.ENQUIRY_URL ?? ENQUIRY_URL);
-const trap = '<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">';
+// Two honeypots: people never see them, form-filling bots usually complete them.
+const trap = '<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"><div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>';
 
 const crumbs = (list) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${list.map(([t, h]) => (h ? `<li><a href="${h}">${t}</a></li>` : `<li aria-current="page">${t}</li>`)).join('')}</ol></nav>`;
 const head = (label, h, p, link) => `<div class="sec-head"><div><p class="label">${label}</p><h2>${h}</h2></div>${p || link ? `<div>${p ? `<p>${p}</p>` : ''}${link ? `<a class="arrow" href="${link[1]}">${link[0]}</a>` : ''}</div>` : ''}</div>`;
@@ -71,7 +72,7 @@ ${field('notes', 'Additional requirements', { type: 'textarea', wide: true, hint
 <p class="hint">${sends ? 'Your details are emailed to Atlas DMC, and an acknowledgement is sent to your address. <a href="/privacy/">How we handle them</a>.' : 'Prototype: submission is simulated and stored only in this browser. Nothing is sent.'}</p>
 </form>`;
 
-const enquirySection = (context, title = 'Enquire about this') => `<section class="section tint" id="enquire"><div class="wrap split-form"><div><p class="label">B2B enquiry</p><h2>${title}</h2><p>For travel agents and tour operators. A request is not a reservation: nothing is booked until Atlas DMC confirms it in writing.</p></div>${quickForm(context)}</div></section>`;
+const enquirySection = (context, title = 'Enquire about this') => `<section class="section tint" id="enquire"><div class="wrap split-form"><div><p class="label">B2B enquiry</p><h2>${title}</h2><p>For travel agents and tour operators. A request is not a reservation: nothing is booked until Atlas DMC confirms it in writing.</p><p><a class="arrow" href="/how-we-work/">How quotation, booking, payment and cancellation work</a></p></div>${quickForm(context)}</div></section>`;
 
 const cityTile = (slug, cls = '') => { const c = cityBySlug(slug); return `<a class="tile ${cls}" href="${c.url}">${img(c.slug, `${c.name}, ${c.country}`)}<span><b>${c.name}</b><small>${c.country}</small></span></a>`; };
 
@@ -295,13 +296,13 @@ export function quotePage() {
 <section class="section tight"><div class="wrap narrow">${quickForm('', { full: true })}</div></section>`;
 }
 
-export function privacyPage() {
-  return `<section class="page-head"><div class="wrap narrow">${crumbs([['Home', '/'], ['Prototype notice']])}<h1>Prototype &amp; data notice</h1>
-<p>This is a frontend demonstration. ${sends ? 'When you submit an enquiry or partner application, the details you typed are sent to Atlas DMC by email using Google Apps Script and Gmail, and an acknowledgement is sent to the address you give. Logins, itineraries and status changes are not sent.' : 'No enquiry, registration or login is transmitted to Atlas DMC or anyone else.'} A copy is kept in this browser’s local storage so the journeys can be shown, and passwords are never stored or sent.</p>
-<p>The currency shown is guessed from your device’s time zone, and you can change it. Exchange rates are requested from frankfurter.dev, which receives your IP address as any website does. Converted prices are approximate.</p>
-<p>Products, rates, properties and statuses in the partner portal are demonstration data, not offers or live availability.</p>
-<p><button class="btn btn-line" data-reset>Clear demonstration data from this browser</button></p></div></section>`;
-}
+const PAGES = load('pages');
+export const textPage = (key) => {
+  const p = PAGES[key];
+  return `<section class="page-head"><div class="wrap narrow">${crumbs([['Home', '/'], [p.title]])}<p class="label">${p.label}</p><h1>${p.title}</h1><p>${p.desc}</p></div></section>
+<section class="section tight"><div class="wrap narrow k-article">${md(p.body)}${key === 'privacy' ? '<p><button class="btn btn-line" data-reset>Clear demonstration data from this browser</button></p>' : ''}<p><a class="btn" href="/request-quote/">Request a Tailor-Made Proposal</a></p></div></section>`;
+};
+export const pageMeta = (key) => PAGES[key];
 
 export function creditsPage(credits) {
   return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Photography credits']])}<h1>Photography credits</h1><p class="lede">Destination photography from Wikimedia Commons, resized and cropped for display. ${PHOTO_RIGHTS_CONFIRMED ? 'Vehicle photographs are used with permission.' : ''}</p></div></section>
