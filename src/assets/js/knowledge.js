@@ -19,7 +19,7 @@ if (faq) {
     // Matches in the question rank above matches found only in the answer.
     const hits = index.filter((i) => has(norm(`${i.q} ${i.a}`), term)).sort((a, b) => has(norm(b.q), term) - has(norm(a.q), term));
     count(hits.length, 'answer');
-    results.innerHTML = hits.slice(0, 20).map((h, n) => `<details class="faq"${n ? '' : ' open'}><summary>${esc(h.q)}</summary><p>${esc(h.a)}</p><p class="hint">${esc(h.c)} · <a href="${h.u}">Open with related questions</a></p></details>`).join('')
+    results.innerHTML = hits.slice(0, 20).map((h, n) => `<details class="faq"${n ? '' : ' open'}><summary>${esc(h.q)}</summary><p>${esc(h.a)}</p><p class="hint">${esc(h.c)} · ${esc(h.b)} · <a href="${h.u}">Open with related questions</a></p></details>`).join('')
       || '<p class="empty">No answer found. Try fewer words, or <a href="/contact/">ask our team</a>.</p>';
   };
   input.value = new URLSearchParams(location.search).get('q') || '';

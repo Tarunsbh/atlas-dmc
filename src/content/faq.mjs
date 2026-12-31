@@ -1,7 +1,17 @@
 // B2B FAQ. One "question :: answer" per line. General trade education unless it names Atlas DMC.
 // Atlas DMC answers describe only what the website does; unconfirmed policies are said to be unconfirmed.
+import { DETAIL } from './faq-detail.mjs';
+
 export const slug = (s) => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const cat = (id, name, intro, related, body) => ({ id, name, intro, related, items: body.trim().split('\n').map((l) => { const [q, a] = l.split(' :: '); return { id: slug(q), q, a }; }) });
+// Review basis shown under each answer. Legal, tax, visa, insurance, safety and privacy answers need a specialist's sign-off.
+export const BASIS = {
+  general: 'General trade guidance',
+  expert: 'Needs specialist review: confirm the legal, tax, visa, insurance or safety position for your case',
+  company: 'About Atlas DMC: describes the website today; company terms await approval',
+};
+const SENSITIVE = /law|legal|package|visa|insurance|medical|tax|privacy|data|information stored|force majeure|driving-hour|licensed|refund|responsibilit|emergenc|contract|agreement|safety|passenger information|passport|documents should/i;
+const basisOf = (id, q) => (id === 'working-with-atlas' || id === 'platform' || /Atlas DMC/.test(q) ? 'company' : id === 'safety' || SENSITIVE.test(q) ? 'expert' : 'general');
+const cat = (id, name, intro, related, body) => ({ id, name, intro, related, items: body.trim().split('\n').map((l, i) => { const [q, a] = l.split(' :: '); return { id: slug(q), q, a, more: DETAIL[id][i], basis: basisOf(id, q) }; }) });
 
 export const FAQ = [
 cat('understanding-dmcs', 'Understanding DMCs', 'What a destination management company is, and where it sits in the travel supply chain.',
@@ -37,7 +47,7 @@ How are requirements assessed? :: Expect to be asked to clarify dates, routing, 
 How are customised itineraries prepared? :: An itinerary starts from your route and priorities, then is adjusted for travel times, opening days, seasonal access and the hotel category requested. Treat any sample itinerary on this site as a planning example until it is quoted.
 How is a booking confirmed? :: Only by written confirmation from Atlas DMC after you have accepted a quotation and asked to book. A submitted form, an acknowledgement email or an on-screen status is not a confirmation.
 Who coordinates the travel arrangements? :: Atlas DMC is the intended single point of coordination for arrangements it confirms. Ask for the named contact and the out-of-hours contact for each confirmed programme.
-How can I communicate with the operations team? :: Use the email address and telephone number on the Contact page and quote your reference. Put changes in writing even after discussing them by telephone.
+How can I communicate with the operations team? :: Use the enquiry form on the Contact page and quote your reference; approved email and telephone details are not yet published. Once a booking is confirmed, use the contacts written on your documents.
 How are itinerary changes handled? :: Send the change in writing with the reference. Changes depend on supplier availability and conditions and may alter the price. Do not tell the client a change is made until it is confirmed.
 How are special requests managed? :: Tell the team at enquiry stage about mobility needs, diets, room arrangements and celebrations. A request noted is not a request guaranteed unless it is confirmed.
 How are complaints escalated? :: No published escalation procedure exists yet. Ask for one in your agreement. Meanwhile raise problems during travel immediately by telephone, then record them by email with times, photographs where relevant and the action taken.
@@ -207,9 +217,9 @@ cat('platform', 'This website and communication', 'What the website does today.'
 How do I submit an enquiry on this website? :: Open Request a Proposal, complete the required fields and submit. You see a reference and a statement of whether the email was sent.
 How do I build a multi-city itinerary here? :: Use the itinerary builder in the partner portal. It saves in your browser only, until you submit the enquiry.
 Is the partner portal a live booking system? :: No. It is a demonstration: the login, rates, statuses and properties are not live, and nothing in it is a booking.
-How do I contact the team? :: By the email address, telephone or WhatsApp link on the Contact page, or through a form.
-How do I request an amendment? :: Email the team with your reference, the current detail and the change wanted. The website cannot amend a confirmed booking.
-How do I send an urgent request? :: Telephone, then email the details. Do not rely on a web form for something needed within hours.
+How do I contact the team? :: Through a form on this website, such as Contact or Request a Proposal. A public email address and telephone number have not yet been published.
+How do I request an amendment? :: Send the change through the contact form, or to the contact named on your booking documents, with your reference, the current detail and the change wanted. The website cannot amend a confirmed booking.
+How do I send an urgent request? :: Use the operational contact on your travel documents. No public urgent line is published, so do not rely on a web form for something needed within hours.
 How should passenger information be shared? :: Do not put passport numbers or health details in website forms. Ask the team for a suitable secure method once a booking is being arranged.
 Where is my information stored? :: Submitted forms are sent by email using Google Apps Script, and a copy is kept in your browser so you can see it. There is no customer database behind this website.
 `),

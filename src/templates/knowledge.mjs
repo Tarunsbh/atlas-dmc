@@ -1,5 +1,5 @@
 import { md } from '../content/md.mjs';
-import { FAQ } from '../content/faq.mjs';
+import { FAQ, BASIS } from '../content/faq.mjs';
 import { TERMS } from '../content/glossary.mjs';
 import { ARTICLES, UPDATED } from '../content/articles.mjs';
 import { RESOURCES } from '../content/resources.mjs';
@@ -32,12 +32,12 @@ ${cta('Contact our team', '/contact/', 'Not answered here?')}</div></section>`;
 
 export const faqCategory = (c) => `${head([['Knowledge', '/knowledge/'], ['FAQ', '/faq/'], [c.name]], c.name, c.intro)}
 <section class="section tight"><div class="wrap narrow">${searchBox('cat-q', 'Filter these questions')}
-<div data-k-list>${c.items.map((i) => `<details class="faq" id="${i.id}" data-k-item><summary>${i.q}</summary><p>${i.a}</p><p class="hint"><a href="/faq/${c.id}/#${i.id}">Link to this answer</a></p></details>`).join('')}</div>
+<div data-k-list>${c.items.map((i) => `<details class="faq" id="${i.id}" data-k-item><summary>${i.q}</summary><p>${i.a}</p><p>${i.more}</p><p class="hint">${BASIS[i.basis]}. <a href="/faq/${c.id}/#${i.id}">Link to this answer</a></p></details>`).join('')}</div>
 <h2 class="k-sub">Related</h2>${links(c.related)}
 <h2 class="k-sub">Other categories</h2>${links(FAQ.filter((x) => x.id !== c.id).map((x) => [x.name, `/faq/${x.id}/`]))}
 ${cta(c.id === 'working-with-atlas' ? 'Become a travel partner' : 'Request a proposal', c.id === 'working-with-atlas' ? '/become-a-partner/' : '/request-quote/')}</div></section>`;
 
-export const faqIndex = () => FAQ.flatMap((c) => c.items.map((i) => ({ q: i.q, a: i.a, c: c.name, u: `/faq/${c.id}/#${i.id}` })));
+export const faqIndex = () => FAQ.flatMap((c) => c.items.map((i) => ({ q: i.q, a: `${i.a} ${i.more}`, b: BASIS[i.basis], c: c.name, u: `/faq/${c.id}/#${i.id}` })));
 
 export const glossaryPage = () => {
   const letters = [...new Set(TERMS.map((t) => t.term[0].toUpperCase()))];

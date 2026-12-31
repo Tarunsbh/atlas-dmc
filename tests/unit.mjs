@@ -145,3 +145,12 @@ test('every country has a deep guide and every city has planning notes', async (
     for (const x of c.cities) assert.ok(CITY_NOTES[x.slug]?.note, `notes for ${x.slug}`);
   }
 });
+
+test('every FAQ answer has its own detail paragraph and a review basis', async () => {
+  const { FAQ, BASIS } = await import('../src/content/faq.mjs');
+  const { DETAIL } = await import('../src/content/faq-detail.mjs');
+  for (const c of FAQ) {
+    assert.equal(DETAIL[c.id].length, c.items.length, c.id);
+    for (const i of c.items) assert.ok(i.more && BASIS[i.basis], i.q);
+  }
+});
