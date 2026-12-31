@@ -1,7 +1,7 @@
 import { CURRENCIES } from '../assets/js/util.js';
 import { logo, img } from './layout.mjs';
 import { field, sends } from './public.mjs';
-import { COMPANY } from '../assets/js/data/company.js';
+import { COMPANY, contactLinks } from '../assets/js/data/company.js';
 
 const NAV = [['dashboard', 'Dashboard'], ['destinations', 'Destinations'], ['hotels', 'Hotels'], ['transfers', 'Transport'], ['experiences', 'Experiences'], ['itinerary-builder', 'Itinerary'], ['quotations', 'Quotations'], ['booking-requests', 'Requests']];
 
@@ -15,7 +15,7 @@ export const shell = (key, title, intro) => `<a class="skip" href="#main">Skip t
 <div id="app" data-page="${key}" aria-live="polite"><div class="loading" role="status">Loading…</div></div>
 <noscript><p>The partner portal needs JavaScript.</p></noscript>
 </div></main>
-<footer class="portal-foot"><div class="portal-wrap"><span>Partner support: <a href="mailto:${COMPANY.email}">${COMPANY.email}</a> · <a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a></span><span>Demonstration data only. No live rates or availability.</span></div></footer>`;
+<footer class="portal-foot"><div class="portal-wrap"><span>Partner support: ${contactLinks()}</span><span>Demonstration data only. No live rates or availability.</span></div></footer>`;
 
 const auth = (photo, alt, inner) => `<a class="skip" href="#main">Skip to content</a><div class="auth"><aside>${img(photo, alt, { eager: true })}<p>Europe, Beautifully Connected.</p></aside><main id="main"><div class="auth-inner">${logo()}${inner}</div></main></div>`;
 
@@ -26,7 +26,7 @@ ${field('email', 'Business email', { type: 'email', required: true, attrs: 'auto
 ${field('password', 'Password', { type: 'password', required: true, attrs: 'autocomplete="off" minlength="8"', hint: 'Any 8 or more characters. It is not stored or checked.' })}
 </div><div class="row-between"><label class="check"><input type="checkbox" name="remember"> Remember me</label><button type="button" class="textbtn" data-forgot>Forgot password?</button></div>
 <button class="btn">Enter demo portal</button></form>
-<p>New to Atlas DMC? <a href="/partners/register/">Register your agency</a></p><p><a href="mailto:${COMPANY.email}">Email support</a> · <a href="/">Back to website</a></p>`);
+<p>New to Atlas DMC? <a href="/partners/register/">Register your agency</a></p><p><a href="/contact/">Contact support</a> · <a href="/">Back to website</a></p>`);
 
 export const register = () => auth('france', 'Red rock coastline on the Côte d’Azur', `<h1>Register your agency</h1><p>Trade accounts are verified by our team before access to trade terms is granted.</p>
 <form class="form" data-form="register" novalidate>

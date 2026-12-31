@@ -1,12 +1,13 @@
 import { COUNTRIES, REGIONS, cityBySlug } from '../assets/js/data/destinations.js';
 import { SERVICE_GROUPS } from '../assets/js/data/services.js';
 import { CURRENCIES } from '../assets/js/util.js';
-import { COMPANY } from '../assets/js/data/company.js';
+import { COMPANY, contactLinks, PHOTO_RIGHTS_CONFIRMED } from '../assets/js/data/company.js';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function img(key, alt, { sizes = '(max-width: 800px) 100vw, 50vw', eager = false, cls = '' } = {}) {
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  if (key.startsWith('fleet:') && !PHOTO_RIGHTS_CONFIRMED) return img('coach', 'A touring coach on a European road', { sizes, eager, cls });
   if (key.startsWith('fleet:')) return `<img class="${cls}" src="/assets/img/fleet/${key.slice(6)}.jpg" alt="${esc(alt)}" width="800" height="700" ${load} decoding="async">`;
   return `<img class="${cls}" src="/assets/img/photo/${key}-960.jpg" srcset="/assets/img/photo/${key}-960.jpg 960w, /assets/img/photo/${key}-1920.jpg 1920w" sizes="${sizes}" alt="${esc(alt)}" width="960" height="640" ${load} decoding="async">`;
 }
@@ -54,7 +55,7 @@ ${NAV.slice(2).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="/con
 
 const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand">${logo()}<p>Europe, Beautifully Connected.<br>B2B destination management for travel professionals.</p>
-<p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a><br><a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a></p></div>
+<p>${contactLinks('<br>')}</p></div>
 <div><p class="label">Destinations</p>${['united-kingdom', 'france', 'switzerland', 'italy', 'germany', 'norway'].map((s) => `<a href="/destinations/${s}/">${COUNTRIES.find((c) => c.slug === s).name}</a>`).join('')}<a href="/destinations/">View all</a></div>
 <div><p class="label">Services</p>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</div>
 <div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/faq/">FAQ</a><a href="/glossary/">Glossary</a><a href="/insights/">Insights</a><a href="/resources/">Resources</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
@@ -73,7 +74,7 @@ function structured(path, body, article) {
   if (article) out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.desc, datePublished: '2026-12-31', dateModified: '2026-12-31', mainEntityOfPage: `${SITE}${path}`, author: { '@type': 'Organization', name: COMPANY.name }, publisher: { '@type': 'Organization', name: COMPANY.name } });
   if (path === '/') {
     out.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE}/#organisation`, name: COMPANY.name, url: `${SITE}/`,
-      logo: `${SITE}/assets/img/brand/mark.svg`, email: COMPANY.email, telephone: COMPANY.phone,
+      logo: `${SITE}/assets/img/brand/mark.svg`, ...(COMPANY.email && { email: COMPANY.email }), ...(COMPANY.phone && { telephone: COMPANY.phone }),
       description: 'B2B European destination management company for travel agents and tour operators.', areaServed: COUNTRIES.map((c) => c.name) });
     out.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: COMPANY.name, url: `${SITE}/`, publisher: { '@id': `${SITE}/#organisation` } });
   }

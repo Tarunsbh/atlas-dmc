@@ -3,6 +3,7 @@ import { rmSync, mkdirSync, writeFileSync, cpSync, readFileSync, existsSync, rea
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, SITE } from './src/templates/layout.mjs';
+import { PHOTO_RIGHTS_CONFIRMED } from './src/assets/js/data/company.js';
 import * as P from './src/templates/public.mjs';
 import * as A from './src/templates/portal.mjs';
 import { COUNTRIES, CITIES } from './src/assets/js/data/destinations.js';
@@ -17,6 +18,7 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(join(root, 'src/assets'), join(dist, 'assets'), { recursive: true });
+if (!PHOTO_RIGHTS_CONFIRMED) rmSync(join(dist, 'assets/img/fleet'), { recursive: true, force: true });
 
 const write = (path, opts) => {
   const file = path.endsWith('.html') ? join(dist, path) : join(dist, path, 'index.html');
