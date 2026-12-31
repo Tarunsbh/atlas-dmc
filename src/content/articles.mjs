@@ -101,7 +101,7 @@ const BASE = [
   ],
 },
 {
-  slug: 'coordinating-multi-city-transfers', topic: 'Operations', cta: ['Build your itinerary', '/partners/itinerary-builder/'],
+  slug: 'coordinating-multi-city-transfers', topic: 'Operations', cta: ['Request a transfer quotation', '/request-quote/'],
   title: 'Coordinating transfers on multi-city European programmes',
   desc: 'Rail or road for each leg, luggage, driver rules and a master schedule that survives a delay.',
   related: [['Itinerary template', '/assets/downloads/itinerary-template.csv'], ['Intercity transportation', '/services/intercity-transport/'], ['Destinations', '/destinations/']], sources: src(EU_DRIVERS),

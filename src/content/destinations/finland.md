@@ -6,6 +6,8 @@ Finland is forest, lakes and a long Arctic north. Helsinki and the south handle 
 ## Culture, history and food
 Sauna, design, Sami culture, Santa Claus tourism and quiet nature. Food is seasonal with fish, rye and berries; vegetarian provision is good in cities and needs notice at wilderness sites. Sauna etiquette differs between public and private; brief clients.
 
+Finnish culture is built around nature, sauna, design and a quiet style of hospitality. Sami culture in the north should be presented respectfully, through operators who involve Sami people. Food features salmon, rye bread, berries, mushrooms and reindeer. Explain sauna customs in advance and offer it as a choice, not an expectation.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -19,6 +21,8 @@ Sauna, design, Sami culture, Santa Claus tourism and quiet nature. Food is seaso
 | November | Dark, snow building | Early winter risk of poor snow |
 
 Allow 2 nights in Helsinki and 4 in Lapland.
+
+Lapland winters are very cold and need proper clothing, often loaned for activities. Summer brings very long days and mosquitoes in northern wetlands. Aurora sightings depend on solar activity and cloud and must never be promised.
 
 ## Arrivals and connectivity
 Helsinki is the hub, including daily services from Dubai and Doha. Winter 2026–27 capacity to Finland is forecast about 10 percent higher than the previous winter, with new direct flights to Rovaniemi from London Gatwick, Newcastle, Munich and Prague and more to Kittilä, Ivalo and Kuusamo. Night trains run Helsinki to Lapland. Ferries link Helsinki with Tallinn and Stockholm.

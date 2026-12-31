@@ -6,6 +6,8 @@ Sweden stretches from the farmland of Skåne to the Arctic. Stockholm, built acr
 ## Culture, history and food
 Design, royal and naval history, popular music, nature access and Sami culture. Expect excellent vegetarian provision in cities, the coffee break as a social habit, and restricted retail alcohol sales. The right of public access to nature carries duties and does not mean anything is allowed.
 
+Design, royal Stockholm, Viking history, the Vasa ship and an easy relationship with nature are the draws. Fika, the coffee break with pastry, is a simple cultural inclusion. Food includes herring, meatballs, seafood and foraged ingredients. Card payment is the norm and some places do not take cash.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -18,6 +20,8 @@ Design, royal and naval history, popular music, nature access and Sami culture. 
 | November to December | Dark, Lucia and markets | Nobel week fills Stockholm hotels |
 
 Allow 3 nights in Stockholm, 2 on the west coast and 3 to 4 in Lapland.
+
+Summers are mild with long light; winters are dark and cold, severely so in the north. Midsummer closes many businesses, so check opening dates around it.
 
 ## Arrivals and connectivity
 Stockholm Arlanda is the main gateway; Copenhagen airport serves southern Sweden by direct train. Night trains run north to Lapland. Ferries link Stockholm with Finland and the Baltics.

@@ -6,6 +6,8 @@ Belgium is compact, with Dutch-speaking Flanders in the north, French-speaking W
 ## Culture, history and food
 Medieval cloth towns, Flemish painting, Art Nouveau, chocolate, beer, comics and First World War remembrance. Menus feature mussels, frites and stews; plan vegetarian and halal meals. Respect the tone of war cemeteries and ceremonies.
 
+Medieval trading cities, Flemish painting, Art Nouveau in Brussels and the sites of both World Wars give Belgium more depth than a short stop suggests. Chocolate, beer, waffles, frites and seafood are easy group experiences. Language matters: Dutch in Flanders, French in Wallonia and both in Brussels, so ask for guides and signage to suit the client.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -17,6 +19,8 @@ Medieval cloth towns, Flemish painting, Art Nouveau, chocolate, beer, comics and
 | December | Christmas markets | Bruges very crowded at weekends |
 
 Allow 2 to 3 nights; 4 with the Ardennes or battlefields.
+
+The climate is mild and changeable with rain possible in any month. Plan indoor alternatives for walking tours, and expect short daylight from late autumn into winter.
 
 ## Arrivals and connectivity
 Brussels Airport is the main gateway, with Charleroi for low-cost flights. High-speed trains connect Brussels-Midi with Paris, London, Amsterdam and Cologne, often faster than flying.

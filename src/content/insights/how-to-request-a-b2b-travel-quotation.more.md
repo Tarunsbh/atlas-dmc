@@ -79,3 +79,11 @@ Remove client names where they are not needed for pricing, and never paste ident
 
 ## Using the form on this site
 The request form captures route, numbers, dates, rooming, category, services and budget. A reference is shown when you submit. It records an enquiry only: nothing is held or booked until confirmed in writing.
+
+## Budget: say it, even roughly
+Many agents hold back the budget and then receive a proposal pitched too high or too low. A range is enough, and it should say what it covers: land only or with flights, per person or total, and which currency. Say which items the client would give up first, for example hotel category before location, or private transfers before guided visits. A supplier can then design to the figure instead of guessing and can tell you early if the request cannot be met. If there is genuinely no budget, ask for two clearly different options and use the client's reaction to them to set one. A figure shared this way is not a commitment to spend it, and you can say so in the brief.
+
+## Validity and availability
+Ask how long the price holds and whether any space is actually being held. A quotation is usually not a reservation. If the client needs several weeks to decide, say so, and ask which items are most likely to change in that time and what a short option on them would require.
+
+If a date, group size or room mix changes after you receive the price, ask for a revised version with a new reference. Do not adjust the old figures yourself, because vehicle sizes, room supplements and free places may not scale in a straight line.

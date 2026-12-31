@@ -6,6 +6,8 @@ Norway is long and mountainous with a deeply indented coast. It divides into Osl
 ## Culture, history and food
 Fjords, Viking and maritime heritage, Sami culture in the north, outdoor life and modern architecture. Food is expensive; seafood is excellent and alcohol sales are restricted by time and outlet. Present Sami experiences through operators run or endorsed by Sami hosts.
 
+Viking heritage, coastal trade, polar exploration and outdoor life shape the visit. Sami culture in the north deserves knowledgeable, respectful partners. Seafood is central, and alcohol and dining are expensive, which clients should know before arrival. Much of the appeal is landscape, so allow time to stop and look.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -18,6 +20,8 @@ Fjords, Viking and maritime heritage, Sami culture in the north, outdoor life an
 | November to December | Polar night in the north | Christmas closures |
 
 Allow 5 to 6 nights for Oslo, the fjords and Bergen; 3 to 4 more for Tromsø or Lofoten.
+
+The coast is milder than the latitude suggests, but mountain roads can be snowbound into late spring and some close for winter. Rain is frequent on the west coast; pack waterproofs in every season.
 
 ## Arrivals and connectivity
 Oslo is the main hub; Bergen and Tromsø have international service. The Bergen Line railway, the Flåm Railway, coastal voyages and domestic flights form the backbone.

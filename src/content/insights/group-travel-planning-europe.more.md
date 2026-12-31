@@ -53,3 +53,6 @@ If the group is being sold to individuals, set a minimum number and a decision d
 
 ## After-hours and emergency arrangements
 Before departure the leader should have one operational number, the order of escalation and written authority for small urgent spending, such as a taxi for a traveller who misses the coach. Test the number. State which problems wait for office hours and which do not.
+
+## Handing over between sales and operations
+Most group errors happen when the person who sold the tour is not the person who runs it. Hand over with a short meeting and a written sheet: what was promised verbally, which inclusions were discussed but dropped, who the decision maker is, any sensitive traveller needs shared with consent, and which deadlines are still open. Operations should then read the client-facing itinerary line by line against supplier confirmations. Anything that appears in one and not the other is resolved before the balance is due, not on the day of departure.

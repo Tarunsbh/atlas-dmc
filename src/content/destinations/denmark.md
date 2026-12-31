@@ -6,6 +6,8 @@ Denmark is the Jutland peninsula and hundreds of islands, joined by bridges and 
 ## Culture, history and food
 Design, royal history, Vikings, Hans Christian Andersen, cycling and a celebrated restaurant scene. Top restaurants release tables well ahead and cannot take large groups. Open sandwiches and pork feature heavily, so request alternatives.
 
+Viking history, royal Copenhagen, design and architecture, and Hans Christian Andersen in Odense are the main themes. Food ranges from open rye sandwiches and pastries to widely known new Nordic restaurants, which need early reservations. Cycling is part of daily life and visitors should be told not to stand or walk in cycle lanes.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -18,6 +20,8 @@ Design, royal history, Vikings, Hans Christian Andersen, cycling and a celebrate
 | February | Winter lights | Limited outdoor programmes |
 
 Allow 3 nights for Copenhagen with a castle day; 6 to 7 to include Odense and Jutland.
+
+Expect cool summers, wind off the water and rain at any time of year. Long summer evenings suit canal tours and outdoor dining; winter is dark early and suits lights, markets and indoor design visits.
 
 ## Arrivals and connectivity
 Copenhagen airport is the Nordic region's major hub with a rail station in the terminal. Billund serves Jutland and Legoland. Copenhagen is a main cruise turnaround port.

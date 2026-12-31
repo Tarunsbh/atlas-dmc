@@ -6,6 +6,8 @@ Italy is a long peninsula where the classic route runs north to south or the rev
 ## Culture, history and food
 Classical, Renaissance and Catholic heritage drive most demand, followed by food, wine and design. Meals are later than in northern Europe, and many kitchens close between lunch and dinner. Regional cooking matters: promising the same dish in every city is a mistake. Churches and the Vatican require covered shoulders and knees, and staff do refuse entry.
 
+Allow for slower meals and afternoon closures in smaller towns. Food and wine experiences work best when tied to the region on the day, for example pasta in Bologna or seafood on the coast. Festivals and patron saint days can close streets and shops locally.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -19,6 +21,8 @@ Classical, Renaissance and Catholic heritage drive most demand, followed by food
 | December | Christmas in Rome and the Alps | Ski resorts open |
 
 Allow 7 nights for Venice, Florence and Rome, 10 to 11 to add Naples and the coast, and 4 more for Sicily.
+
+Summer heat in Rome, Florence and the south can be severe, so plan early visits and shaded breaks. Venice can flood in the cooler months, and coastal services thin out from late autumn.
 
 ## Arrivals and connectivity
 Rome Fiumicino and Milan Malpensa are the main long-haul gateways; Venice, Naples, Bologna, Catania and Palermo take international flights. Frecciarossa and Italo high-speed trains link Milan, Venice, Bologna, Florence, Rome and Naples. Open-jaw into Venice or Milan and out of Rome or Naples avoids doubling back.

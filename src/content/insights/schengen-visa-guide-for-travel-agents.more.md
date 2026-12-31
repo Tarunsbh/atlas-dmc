@@ -50,3 +50,6 @@ Schengen applications require travel medical insurance valid across the area for
 
 ## What to put in your own booking conditions
 State that entry documents are the traveller's responsibility, what help you offer and its fee, the date by which documents must be supplied, which payments are non-refundable if a visa is refused or late, and that advice given is based on information available on a stated date. Have the wording checked for the markets you sell in; a clause does not remove duties that the law places on you.
+
+## Keeping your own guidance current
+Visa practice changes by consulate and by application centre. Keep one internal page per source market with the official link, the date it was last checked and the name of the person who checked it. Review it monthly in the selling season and before issuing advice on any group. Do not copy requirements from an old client file.

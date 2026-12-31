@@ -63,3 +63,6 @@ Do not fill in applications on a client's behalf without authority and accurate 
 
 ## Where responsibility sits
 The traveller must hold valid documents. The seller should give accurate, dated information and point to official sources. Carriers may refuse boarding when documents are missing. Say this kindly and early, and record that you said it.
+
+## Mixed-nationality groups
+One group can carry several different entry positions. Build a simple grid with traveller reference, passport nationality, residence status, what is needed for each country on the route, and who has confirmed it. Residents of a European country may be treated differently from visitors with the same passport, so ask rather than assume. Where one traveller needs a visa and the rest do not, the visa timeline sets the date by which the group must be named. Hold the grid securely, share only what a supplier needs, and delete it when the trip file is closed.

@@ -6,6 +6,8 @@ France is large enough that a single programme rarely covers it. Treat it as sep
 ## Culture, history and food
 Art and architecture, gastronomy, wine, fashion and twentieth-century history drive demand. Lunch is a fixed institution outside big cities: many restaurants serve only from about noon to two, so a late arrival can mean no meal. Vegetarian, halal and Jain requirements should be declared early for group menus; do not assume a set menu can be changed at the table.
 
+Gothic cathedrals, royal chateaux, modern art and remembrance sites in Normandy sit beside food and wine as reasons to travel. Regions differ sharply: butter and cider in Normandy, olive oil and markets in Provence, wine estates in Bordeaux and Burgundy. A greeting before any request is expected and improves service noticeably.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -20,6 +22,8 @@ Art and architecture, gastronomy, wine, fashion and twentieth-century history dr
 | November to December | Christmas markets in Alsace | Strasbourg and Colmar fill at weekends |
 
 Allow 4 nights for Paris with Versailles, 7 to 8 nights to add the Loire or Provence, and 10 or more for Paris, the south and the Alps.
+
+The north is mild and often damp, the Mediterranean south is hot and dry in summer, and mountain areas have their own pattern. Heat can make afternoon walking tours hard, so schedule outdoor visits early.
 
 ## Arrivals and connectivity
 Paris Charles de Gaulle and Orly are the main gateways; Nice and Lyon have useful international service. High-speed TGV trains run from Paris to Lyon, Avignon, Marseille, Bordeaux and Strasbourg and on to neighbouring countries, and Eurostar reaches London. Cross-city transfers between Paris stations or airports need realistic time at rush hour.

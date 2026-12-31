@@ -81,3 +81,11 @@ Price the change, state what it affects and ask for written approval before acti
 
 ## Handover to the on-site team
 The people running the event need the contract highlights, not the whole contract: confirmed numbers, timings, minimums, overtime rates, cancellation points still live and who may authorise spending.
+
+## A decision timeline with the client
+Give the client dates, not just a quotation. State when venue options lapse, when attendee numbers must be indicated and when they become final, when each deposit falls due, and the last date to change the programme without cost. Name one person on the client side who can approve spending. For each decision, say what happens if the date passes: the option is released, the rate is re-quoted or the menu defaults to the standard choice. Clients rarely mind firm dates when they see them early and understand what protects them.
+
+Review the timeline at each milestone and send a two-line confirmation of what was decided. That record settles later questions about who approved an extra coffee break, an upgraded room or a change of venue.
+
+## Budget control during delivery
+Keep a running record of extras agreed on site, such as added covers, technician overtime or a longer room hire. Have the named client approver sign or message each one the same day. Reconcile the list against supplier invoices within days of the event, while people still remember what happened, and explain every variance from the approved budget.

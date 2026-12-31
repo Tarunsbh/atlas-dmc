@@ -6,6 +6,8 @@ Switzerland is compact, mountainous and multilingual (German, French, Italian an
 ## Culture, history and food
 Mountain scenery is the product, supported by lake towns, watchmaking, chocolate and cheese. Restaurant prices are among Europe's highest, so meal inclusions change the client's real budget significantly. Indian and vegetarian catering for groups is well established around Interlaken and Lucerne but should still be reserved in advance. Tap and fountain water is normally drinkable.
 
+Mountain railways, lake cities, watchmaking and four national languages define the visit. Cheese dishes, chocolate and regional wines are natural group inclusions, and fondue is more welcome in cool weather. Punctuality is expected, including by rail staff and guides. Prices are high and the currency is the Swiss franc, so set expectations early.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -19,6 +21,8 @@ Mountain scenery is the product, supported by lake towns, watchmaking, chocolate
 | December | Christmas markets, early ski | Festive supplements |
 
 Allow 3 to 4 nights for Lucerne and Interlaken, 6 to 7 to add Zermatt or a scenic train, and always keep one spare day for a mountain excursion in case of cloud.
+
+Valley weather says little about the summit. Check mountain cameras on the morning, keep a flexible day for the high excursion and explain that cloud can hide the view even when the lift runs.
 
 ## Arrivals and connectivity
 Zurich and Geneva airports have mainline rail stations in the terminal. Basel serves the north-west. Direct trains run to Germany, France, Italy and Austria. Arrival into Zurich and departure from Geneva avoids retracing the route.

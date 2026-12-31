@@ -75,3 +75,11 @@ Ask a colleague who did not design it to read the route and name the hardest day
 
 ## When the client insists
 Some clients will still want five countries. State the travel hours plainly, reduce what you can, choose rail or air to protect sightseeing and record that the pace was their choice.
+
+## Testing the plan against a bad day
+Before sending the route, assume one thing fails on each movement day: a late flight, a missed train, a closed road or a strike. Ask what the group does next, who pays and which booking is lost. Where the answer is that a timed entry, a dinner and a hotel arrival all fail together, move one of them. Avoid putting the most expensive or least refundable experience on an arrival day or straight after a border crossing by road. Note the later train or alternative road in the operations file. The client does not need the detail, but the person on duty does. Repeat the test whenever a date or order changes, because a harmless swap can put a fixed visit on a closing day.
+
+## When to drop a country
+Remove a country when it gets less than one full day, when reaching it consumes another day, or when it appears only so the brochure can list it. Show the client both versions side by side with transfer hours counted. Fewer borders usually means better hotels, calmer mornings and more time for what they came to see. Offer the removed country as a future trip or an optional extension.
+
+Finally, record why each choice was made. When the client returns months later asking for one more city, the reasons for the current order are easy to forget, and a short note stops the same debate being reopened from nothing.

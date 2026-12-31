@@ -61,3 +61,9 @@ Friday afternoons, holiday changeover Saturdays and the start of school breaks c
 
 ## Where rail beats road
 When a leg would use most of a driver's day, compare a train with the coach travelling ahead or a second vehicle at the far end. Include luggage handling and station transfers in the comparison, not only the ticket price.
+
+## A worked day check (illustrative)
+Suppose a group leaves the hotel at 08:00, drives two and a half hours to a city, visits until 15:00, then drives three hours to the next hotel. Driving is five and a half hours before city traffic, parking approaches and the walk back to the pick-up point. Add the vehicle positioning from the depot and the driver's working day is longer than the client sees on the itinerary. Ask the operator to confirm the whole duty, including the start time, the required breaks, where the coach waits and the daily rest that follows. If dinner is planned away from the hotel after that drive, ask whether the same driver can do it at all. A local transfer or a restaurant within walking distance is often the answer.
+
+## When plans change on the road
+Tell the operator before promising the group anything new. An added photo stop or a later dinner can push the driver past a limit, and the driver is entitled to refuse. Agree in advance who can request changes, how extra costs are quoted and how quickly the office answers.

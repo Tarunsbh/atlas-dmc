@@ -57,3 +57,11 @@ Grandparents, parents and children want different days. Choose one base with ran
 
 ## Measuring pace before selling
 Count fixed appointments per day. More than two usually feels hurried. Count nights per hotel; fewer than two rarely feels restful. Check the draft against these two numbers.
+
+## Checking the promise against delivery
+Write down what the client has been led to expect: room category and view, private or shared, guide language and speciality, vehicle class, table position, early or after-hours access. Then mark each item as confirmed, requested or not available. Requests such as a high floor or connecting rooms are often not guaranteed, and the client should be told so in those words. Reconfirm the confirmed items shortly before arrival, and ask the guide and driver to report back after the first day so that a small mismatch can be corrected while the trip is still running. A premium client will usually accept a limitation explained in advance far more readily than a surprise at the desk.
+
+## Gratuities and incidentals
+State clearly which tips, porterage, minibar charges, entry tickets and waiting time are included, and which the client settles directly. Give a sensible local guideline where tipping is customary, without presenting it as compulsory. Unclear incidentals cause awkward moments at the end of an otherwise smooth day, and guides or drivers should never have to raise money with the traveller themselves. Put the arrangement in the final documents and repeat it at the welcome briefing.
+
+Record what the client enjoyed and disliked after the trip, with consent, so that the next proposal starts from evidence. A preference noted accurately, such as a quiet room or a later start, is often worth more than an added inclusion.

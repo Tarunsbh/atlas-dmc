@@ -6,6 +6,8 @@ Portugal's mainland runs from the green north (Porto and the Douro) through cent
 ## Culture, history and food
 Maritime history, tiles, fado, port wine, pilgrimage at Fátima and coastal scenery. Seafood and salt cod dominate; vegetarian choice has improved in cities but needs notice in rural places. Visitors to Fátima expect quiet and modest dress.
 
+The age of exploration, tiled architecture, fado music and port wine are the core themes. Lisbon and Porto have steep, cobbled streets, which matters for older travellers. Food features grilled fish, salt cod, custard tarts and regional wines, and meals are unhurried. Present fado in a venue where quiet listening is the custom.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -18,6 +20,8 @@ Maritime history, tiles, fado, port wine, pilgrimage at Fátima and coastal scen
 | December | Mild; Madeira New Year very busy | Minimum stays on Madeira |
 
 Allow 3 nights in Lisbon, 2 in Porto, 1 or 2 in the Douro and 4 or more in the Algarve.
+
+Atlantic breezes temper the coast while the inland Alentejo and Douro can be very hot in summer. Winter is mild and wetter, a reasonable season for city breaks.
 
 ## Arrivals and connectivity
 Lisbon, Porto, Faro, Funchal and Ponta Delgada are the air gateways. Trains link Lisbon, Porto and Faro. Lisbon airport is heavily used and border queues for non-Schengen passengers can be long, so leave generous time on departure.

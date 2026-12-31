@@ -55,3 +55,6 @@ An agency advertises its own tour under the name of a supplier it has never cont
 
 ## Keeping the answer current
 Roles change as businesses grow. An agency that began by reselling packages may, a year later, be publishing its own departures. Review each season what you actually sell, update booking conditions, insurance and financial protection to match and brief staff on the difference so that their promises to clients match your position.
+
+## Who the traveller calls when something goes wrong
+Settle this before departure. The traveller should have one first contact, usually the seller or the tour leader, and that person needs the local supplier's operational number for the dates of travel. Agree what the DMC may decide alone, such as swapping a vehicle or rebooking a timed entry at no extra cost, and what needs the seller's approval, such as a paid upgrade or a change of hotel. Write it down with a spending limit. It avoids two failures: a supplier waiting for permission while a coach stands at the kerb, and a supplier committing money that nobody agreed to pay.

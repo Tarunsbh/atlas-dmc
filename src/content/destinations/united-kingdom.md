@@ -6,6 +6,8 @@ The United Kingdom is four nations (England, Scotland, Wales and Northern Irelan
 ## Culture, history and food
 Clients come for royal and parliamentary history, literature (Shakespeare, Austen, Potter locations), football, universities and country houses. Food expectations have moved on: plan at least one pub lunch, one afternoon tea and one contemporary British dinner, and do not rely on set tourist menus. Indian, halal and vegetarian meals are widely available in London, Birmingham, Manchester and Glasgow and much thinner in rural Scotland and Wales.
 
+Royal heritage, castles, literature, theatre, universities and distinct English, Scottish, Welsh and Northern Irish identities are the draw. Use the correct nation name. Food spans pub classics, afternoon tea, strong South Asian cooking and whisky in Scotland. Theatre seats and afternoon tea for groups need advance booking.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -19,6 +21,8 @@ Clients come for royal and parliamentary history, literature (Shakespeare, Auste
 | December | Christmas markets and lights | Very limited opening and almost no public transport on 25 December |
 
 Allow 4 to 5 nights for London with a day trip, 8 to 9 nights for London to Edinburgh with stops, and 12 nights or more to add the Highlands or Wales.
+
+Weather is changeable rather than extreme, with rain likely at some point on any trip, especially in the west and north. Summer brings long evenings in Scotland; winter daylight there is short.
 
 ## Arrivals and connectivity
 London Heathrow is the main long-haul gateway; Gatwick, Stansted and Luton matter for regional and low-cost flights. Manchester and Edinburgh both take long-haul arrivals and can make an open-jaw programme that removes a day of backtracking. Eurostar links London with Paris, Brussels and Amsterdam from St Pancras, and coaches cross by ferry from Dover or by shuttle from Folkestone.

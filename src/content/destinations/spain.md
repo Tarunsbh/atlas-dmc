@@ -6,6 +6,8 @@ Spain is large and regionally distinct. The usual programmes are Madrid with Tol
 ## Culture, history and food
 Moorish and Christian architecture, modernism, flamenco, football and a strong food culture. The daily clock runs late: lunch about two, dinner from nine. Set an earlier group dinner only with a restaurant that agrees to it. Ham and pork appear widely, so state dietary rules clearly.
 
+Moorish Andalusia, Gothic and modernist architecture, great art museums and strong regional identities make each area distinct. Catalonia, the Basque Country and Galicia have their own languages. Dinner is late, often after nine, so early group dinners need arranging. Flamenco quality varies; choose a venue with a serious programme.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -19,6 +21,8 @@ Moorish and Christian architecture, modernism, flamenco, football and a strong f
 | November to December | Cooler, Christmas lights | Canaries in high season |
 
 Allow 3 nights per major city and 7 to 8 for an Andalusian or Madrid and Barcelona programme.
+
+Inland and southern summers can be extremely hot, making spring and autumn far better for walking programmes. The north is greener and wetter, and a summer alternative.
 
 ## Arrivals and connectivity
 Madrid and Barcelona are the main long-haul gateways; Málaga, Valencia, Seville and the islands take many European flights. High-speed rail links Madrid with Barcelona, Seville, Málaga, Valencia and Córdoba. Ferries run to the Balearics and Morocco.

@@ -6,6 +6,8 @@ Iceland is a volcanic North Atlantic island. Almost all visitors arrive at Kefla
 ## Culture, history and food
 Sagas, geothermal bathing, small-town creative culture and raw landscapes. Food is costly, with lamb and fish prominent; vegetarian and halal needs should be flagged early for rural stops. Bathing pools require washing without swimwear before entry.
 
+Saga literature, a small-nation identity and life with volcanoes and ice give the country its character. Geothermal bathing is a social custom with a required shower without swimwear before entering pools. Lamb, fish and dairy such as skyr are staples, and food costs are high, so state clearly which meals are included.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -18,6 +20,8 @@ Sagas, geothermal bathing, small-town creative culture and raw landscapes. Food 
 | November to December | Darkness, festive | Holiday closures |
 
 Allow 3 to 4 nights for Reykjavík and the south, 7 to 9 for the ring road in summer and more in winter.
+
+Conditions can change within an hour, with strong wind often mattering more than temperature. Winter brings short daylight and road closures; summer brings very long days and full accommodation. Check official weather and road advice each day.
 
 ## Arrivals and connectivity
 Keflavík is about 50 minutes from Reykjavík. Connections run from Europe and North America, making a stopover programme attractive. Domestic flights serve Akureyri and the east.

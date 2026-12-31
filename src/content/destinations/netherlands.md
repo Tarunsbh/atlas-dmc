@@ -6,6 +6,8 @@ The Netherlands is small, flat and densely connected. Amsterdam, The Hague, Delf
 ## Culture, history and food
 Golden Age art, canals, flower fields, windmills, design and water engineering. Indonesian and Surinamese food gives good options beyond Dutch staples. Cycling is a transport system, not a novelty; visitors walking in bike lanes cause real accidents.
 
+Water management, trade, Golden Age painting and tolerant city life are the threads. Windmills, canals, cheese markets and flower fields are the classic images, alongside serious museums that sell timed tickets. Food includes herring, cheese, stroopwafels and Indonesian rice table, a good group dinner. Remind visitors about cycle lanes.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -18,6 +20,8 @@ Golden Age art, canals, flower fields, windmills, design and water engineering. 
 | November to December | Light festival, markets | Short days |
 
 Keukenhof opens only for the spring season, roughly mid March to mid May; confirm each year's dates on its official site. Allow 2 to 3 nights.
+
+The climate is mild, windy and often showery. Tulip fields depend on the weather and peak only for a few weeks in spring, so never guarantee bloom on a date.
 
 ## Arrivals and connectivity
 Amsterdam Schiphol has a rail station in the terminal. High-speed trains link to Antwerp, Brussels, Paris and London. Cruise and river vessels call at Amsterdam and Rotterdam.

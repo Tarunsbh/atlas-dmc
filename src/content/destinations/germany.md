@@ -6,6 +6,8 @@ Germany is a federation with several strong city centres rather than one dominan
 ## Culture, history and food
 Twentieth-century history, classical music, castles, automotive museums, wine villages and beer culture. Memorial sites call for quiet, respectful behaviour and age-appropriate planning. Traditional menus are pork-heavy; request vegetarian, halal or Indian meals in advance.
 
+History runs from Roman sites and medieval towns to Bavarian castles, music, design and twentieth-century memorials. Memorial sites need thoughtful timing and a qualified guide, not a rushed stop. Food is strongly regional, with bread, sausages, roast dishes, seasonal asparagus and beer or wine culture depending on the area. Carry some cash, as not every small business accepts cards.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -19,6 +21,8 @@ Twentieth-century history, classical music, castles, automotive museums, wine vi
 | December | Christmas markets | Weekend coach volumes are high |
 
 Allow 3 nights for Berlin, 4 for Munich with Neuschwanstein and Salzburg, and 9 to 10 for a Berlin, Rhine and Bavaria programme.
+
+Summers are warm with sudden storms and winters cold, especially in the south. Heat and low river levels can affect cruise programmes, so ask operators about substitution terms.
 
 ## Arrivals and connectivity
 Frankfurt is the main hub with long-distance rail at the airport; Munich and Berlin Brandenburg follow. ICE trains link major cities and run to Austria, Switzerland, France, the Netherlands and Belgium.

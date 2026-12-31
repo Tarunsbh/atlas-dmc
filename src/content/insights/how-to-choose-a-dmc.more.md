@@ -77,3 +77,12 @@ Write half a page: who was compared, the scores, the reason chosen, conditions a
 
 ## First-ninety-days review
 Count enquiries sent, average time to quotation, revisions per quotation, bookings confirmed, errors found before travel and errors found during travel. Six numbers give a fair conversation with any partner.
+
+## Running a fair comparison
+Send the same trial brief to two or three suppliers in the same week, so that availability and season do not distort the result. Record the evidence beside each score in your scorecard, not just the number, so a colleague can follow the decision later. Treat missing insurance or an unclear legal identity as a stop, however well the supplier scores elsewhere. Revisit the scores after the first booking, when you have facts instead of impressions.
+
+## Data and confidentiality
+Ask how traveller passports, dietary and medical notes are stored, who can see them and when they are deleted. Ask too whether the supplier will contact your client directly, and put your non-solicitation expectations in writing before sharing names. A vague answer on either point is worth pursuing before the first booking.
+
+## Writing down the decision to start
+Before the first confirmed booking, put the working arrangement in one short note that both sides accept: who sends briefs, who may approve changes, how quickly replies are expected, how prices and validity are stated, which currency and payment steps apply, and how a complaint is raised. Name a contact on each side and a second person for holidays and illness. Set a review date after the first few departures. The note does not replace a contract, but it prevents the most common early disagreements, which are usually about assumptions nobody said aloud.

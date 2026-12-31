@@ -6,6 +6,8 @@ Austria pairs imperial cities in the east with alpine country in the west. Vienn
 ## Culture, history and food
 Habsburg palaces, classical music, coffee houses and mountain villages. Concerts range from major houses to tourist-oriented performances; tell the client which one is being sold. Schnitzel-and-pastry menus need notice for vegetarian or halal variants.
 
+Imperial Vienna and music shape demand: opera, concert halls, palaces and coffee houses. Salzburg adds Mozart and baroque architecture, and Tyrol adds alpine village life. Food runs from Wiener schnitzel and strudel to hearty mountain dishes and Heuriger wine taverns on the edge of Vienna. Book genuine concert or opera seats early and be clear whether a performance is a full production or a programme designed for visitors.
+
 ## When to go
 | Month | What to expect | Planning note |
 |---|---|---|
@@ -18,6 +20,8 @@ Habsburg palaces, classical music, coffee houses and mountain villages. Concerts
 | December | Advent markets | Salzburg coach access is tightest |
 
 Allow 3 nights for Vienna, 2 for Salzburg and 2 for the Tyrol.
+
+Weather changes with altitude: a mild day in Vienna can be cold on a mountain excursion, so tell travellers to carry layers. Summer brings warm cities and afternoon storms in the Alps; winter brings snow, Advent markets and early darkness.
 
 ## Arrivals and connectivity
 Vienna is the main international gateway. Many Tyrol and Salzburg programmes arrive via Munich or Zurich. Railjet trains link Vienna, Salzburg and Innsbruck and continue to neighbouring capitals.
