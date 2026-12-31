@@ -50,7 +50,7 @@ function card(p) {
 
 function paintResults() {
   const list = results();
-  $('.result-count', app).textContent = `${list.length} sample ${list.length === 1 ? 'result' : 'results'}${list.length > 30 ? ', showing 30. Choose a destination to narrow.' : ''}`;
+  $('.result-count', app).textContent = `${list.length} ${list.length === 1 ? 'result' : 'results'}${list.length > 30 ? ', showing 30. Choose a destination to narrow.' : ''}`;
   $('.results', app).innerHTML = list.length ? list.slice(0, 30).map(card).join('') : `<div class="empty"><h3>Nothing matches these filters</h3><p>Try fewer filters, or add the requirement to your enquiry as free text.</p><button class="btn btn-line btn-sm" data-clear>Clear filters</button></div>`;
 }
 

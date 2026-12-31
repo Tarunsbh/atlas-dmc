@@ -30,7 +30,7 @@ function paintQuote() {
   <ul class="lines">${q.lines.map((l) => `<li><span>${esc(l.label)}<small>${l.qty} ${l.unit}</small></span><b>${l.total == null ? 'On request' : money(l.total, cur)}</b></li>`).join('')}</ul>
   ${q.unpriced ? `<p class="hint">${q.unpriced} item(s) on request are not in the total.</p>` : ''}
   ${q.visas.length ? `<p class="notice">Government visa fees, paid separately and only if each traveller needs the visa:<br>${q.visas.map((v) => `${esc(v.name)}: <strong>${fee(v)}</strong>`).join('<br>')}<br><a href="/visa/">Visa notes</a></p>` : ''}
-  <p class="hint">Indicative estimate from sample rates, not a quotation or live availability. Travel dates do not change the price yet. International flights, city taxes and insurance are excluded.</p>
+  <p class="hint">Indicative estimate, not a quotation or live availability. Travel dates do not change the price yet. International flights, city taxes and insurance are excluded.</p>
   <a class="btn btn-accent" href="#send">Request this package</a>`;
   $('[data-days]', app).innerHTML = itinerary(pkg, q.nights).map((d, i) => `<li><b>Day ${i + 1}: ${esc(d.title)}</b><span>${esc(d.text)}</span></li>`).join('');
   $('[data-bar]', app).innerHTML = `<span><b>${money(q.total, cur)}</b> estimate</span><a href="#quote">See breakdown</a>`;

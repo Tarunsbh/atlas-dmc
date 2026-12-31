@@ -32,7 +32,7 @@ function card(r, open) {
   const quoted = r.status === 'Quotation ready' || r.status === 'Accepted';
   return `<details class="panel-box req" id="${r.ref}" ${open ? 'open' : ''}><summary><span><strong>${r.ref}</strong> · ${esc(r.title)}<br><span class="meta">${fmtDate(r.start)} to ${fmtDate(r.end)} · ${r.pax} passengers · ${esc(r.source)}</span></span><span class="status ${tone(r.status)}">${r.status}</span></summary>
   ${r.status === 'Confirmed by DMC' ? '<div class="notice">Simulated confirmation for demonstration. No reservation exists.</div>' : '<p class="meta">Not a confirmed reservation.</p>'}
-  ${quoted ? '<div class="notice"><strong>Sample quotation.</strong> Built from demonstration net rates; items on request are not priced.</div>' : ''}
+  ${quoted ? '<div class="notice"><strong>Example quotation.</strong> Built from demonstration net rates; items on request are not priced.</div>' : ''}
   <dl class="review">${[['Agency', d.agency], ['Lead traveller', d.lead], ['Destinations', d.destinations], ['Special requests', d.special || d.notes], ['Budget', d.budget ? `${d.currency} ${d.budget}` : '']].filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
   <h3>Services</h3>${r.lines.length ? priceTable(r.lines, s.currency, { markup: s.markup }) : `<p>${esc(d.notes || 'Described in free text.')}</p>`}
   <h3>History</h3><ul class="list">${r.history.map(([st, at, n]) => `<li><span>${esc(st)}${n ? `<br><span class="meta">${esc(n)}</span>` : ''}</span><span class="meta">${new Date(at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span></li>`).join('')}</ul>

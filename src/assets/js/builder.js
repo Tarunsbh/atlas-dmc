@@ -63,7 +63,7 @@ const dayBlock = (s, d) => `<div class="day"><div class="day-head"><h3>Day ${d.n
   ${d.index < s.nights ? `<button class="textbtn" data-act="dup" data-stop="${s.id}" data-day="${d.index}" data-fk="dup-${s.id}-${d.index}">Duplicate day</button>` : ''}</div>
   <ul class="day-services">${d.services.map((x) => serviceRow(s, x)).join('')}</ul>
   <form class="day-add" data-stop="${s.id}" data-day="${d.index}"><select name="type" aria-label="Service type, day ${d.number}" data-fk="type-${s.id}-${d.index}">${SERVICE_TYPES.map(([k, t]) => opt(k, t, 'transfer')).join('')}</select>
-  <input name="label" list="dl-${s.city}" placeholder="Choose a sample or type a request" aria-label="Service detail, day ${d.number}" data-fk="label-${s.id}-${d.index}" autocomplete="off"><button class="btn btn-sm btn-line">Add</button></form></div>`;
+  <input name="label" list="dl-${s.city}" placeholder="Choose an option or type a request" aria-label="Service detail, day ${d.number}" data-fk="label-${s.id}-${d.index}" autocomplete="off"><button class="btn btn-sm btn-line">Add</button></form></div>`;
 
 const stopBlock = (s, i, all, dayList) => {
   const c = cityBySlug(s.city);

@@ -51,7 +51,7 @@ write('/partners/register/', { title: 'Partner Registration', desc: 'Register yo
 const PORTAL = [
   ['dashboard', 'Dashboard', '', 'dashboard'],
   ['destinations', 'Destinations', 'Find a city and add it to your itinerary.', 'catalogue'],
-  ['hotels', 'Hotel search', 'Sample properties and demonstration net rates.', 'catalogue'],
+  ['hotels', 'Hotel search', 'Hotel categories and demonstration net rates.', 'catalogue'],
   ['transfers', 'Transport search', 'Transfers, vehicles and rail.', 'catalogue'],
   ['experiences', 'Experiences search', 'Tours, attractions, guides and packages.', 'catalogue'],
   ['itinerary-builder', 'Itinerary builder', 'Plan a multi-country programme, day by day. Saved automatically in this browser.', 'builder'],

@@ -14,7 +14,7 @@ export const shell = (key, title, intro) => `<a class="skip" href="#main">Skip t
 <div id="app" data-page="${key}" aria-live="polite"><div class="loading" role="status">Loading…</div></div>
 <noscript><p>The partner portal needs JavaScript.</p></noscript>
 </div></main>
-<footer class="portal-foot"><div class="portal-wrap"><span>Partner support: <a href="mailto:${COMPANY.email}">${COMPANY.email}</a> · <a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a></span><span>Sample data only. No live rates or availability.</span></div></footer>`;
+<footer class="portal-foot"><div class="portal-wrap"><span>Partner support: <a href="mailto:${COMPANY.email}">${COMPANY.email}</a> · <a href="tel:${COMPANY.phone.replace(/ /g, '')}">${COMPANY.phone}</a></span><span>Demonstration data only. No live rates or availability.</span></div></footer>`;
 
 const auth = (photo, alt, inner) => `<a class="skip" href="#main">Skip to content</a><div class="auth"><aside>${img(photo, alt, { eager: true })}<p>Europe, Beautifully Connected.</p></aside><main id="main"><div class="auth-inner">${logo()}${inner}</div></main></div>`;
 

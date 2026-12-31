@@ -88,7 +88,7 @@ await journey('B2: Demo login never stores the password', async () => {
 await journey('C: Hotel search → details → booking request', async () => {
   await b.goto('/partners/hotels/');
   await b.fill('#c-city', 'lucerne'); await b.fill('#c-date', iso(90)); await b.fill('#c-out', iso(93)); await b.fill('#c-rooms', 2); await b.fill('#c-stars', '5');
-  await has('.result-count', '1 sample result');
+  await has('.result-count', '1 result');
   await b.click('.result button', 'View and request');
   await has('dialog', 'Important conditions');
   await b.click('dialog .gallery button:nth-child(2)');

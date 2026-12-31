@@ -25,7 +25,7 @@ const HOTEL_TIERS = [
 ];
 CITIES.forEach((c, i) => {
   HOTEL_TIERS.forEach(([key, label, stars, style, rate, inc], j) => {
-    add({ id: `h-${c.slug}-${key}`, type: 'hotel', city: c.slug, name: `Sample ${c.name.replace('The ', '')} ${label}`, stars, style, rate: rate + ((i * 7) % 9) * 5, unit: 'per room per night', inclusions: inc,
+    add({ id: `h-${c.slug}-${key}`, type: 'hotel', city: c.slug, name: `${c.name.replace('The ', '')} ${label} category`, stars, style, rate: rate + ((i * 7) % 9) * 5, unit: 'per room per night', inclusions: inc,
       desc: `A representative ${stars}-star ${style.toLowerCase()} option used to demonstrate hotel requests in ${c.name}.`, img: j % 2 ? 'hoteli' : c.slug, conditions: COND.hotel });
   });
   const gw = c.gateway.split(',')[0];
