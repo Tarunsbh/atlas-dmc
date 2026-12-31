@@ -3,6 +3,22 @@ import { SERVICE_GROUPS, ALL_SERVICES, FLEET } from '../assets/js/data/services.
 import { CURRENCIES } from '../assets/js/util.js';
 import { COMPANY, CLAIMS_VERIFIED, contactLinks, PHOTO_RIGHTS_CONFIRMED } from '../assets/js/data/company.js';
 import { GUIDES, ENTRY } from '../content/guides.mjs';
+import { CITY_NOTES } from '../content/cities.mjs';
+import { load, sourceList } from '../content/load.mjs';
+import { md, headings } from '../content/md.mjs';
+
+const DEEP = load('destinations');
+const cityNotes = (x) => { const n = CITY_NOTES[x.slug]; return n ? `<section class="section"><div class="wrap">${head('Planning', `Planning ${x.name}`, 'General guidance. Confirm access, opening and availability for your dates.')}<dl class="arrange"><div><dt>Suggested stay</dt><dd>${n.stay}</dd></div><div><dt>Where to base clients</dt><dd>${n.base}</dd></div><div><dt>Book ahead</dt><dd>${n.book}</dd></div><div><dt>Operator note</dt><dd>${n.note}</dd></div></dl><p><a class="arrow" href="/destinations/${x.countrySlug}/#guide">Read the country operating guide</a></p></div></section>` : ''; };
+const deepGuide = (c) => {
+  const d = DEEP[c.slug];
+  if (!d) return '';
+  const html = md(d.body);
+  return `<section class="section" id="guide"><div class="wrap narrow k-article">${head('Destination guide', `${c.name}: operating guide for the trade`, 'General planning guidance unless a source is listed. Check dates, prices, rules and availability for each departure.')}
+<nav class="k-toc" aria-label="Guide contents"><p class="label">In this guide</p><ol>${headings(html).map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>${html}
+<h2>Sources</h2><ul>${sourceList(d.sources).map(([t, u]) => `<li><a href="${u}" rel="noopener">${t}</a></li>`).join('')}</ul>
+<p class="meta">Sources checked 31 December 2026. Itineraries are illustrative and are not offers; travel times are approximate.</p>
+<p><a class="btn" href="/request-quote/">Request a Tailor-Made Proposal</a></p></div></section>`;
+};
 import { ARTICLES } from '../content/articles.mjs';
 import { img, esc } from './layout.mjs';
 import { ENQUIRY_URL } from '../assets/js/config.js';
@@ -188,9 +204,10 @@ const planning = (c) => { const g = GUIDES[c.slug]; return `<section class="sect
 export function countryPage(c) {
   return `<section class="dest-hero">${img(c.slug, `${c.name} landscape`, { eager: true, sizes: '100vw' })}<div class="wrap"><div class="dest-title"><p class="label">${c.name} DMC · ${c.region}</p><h1>${c.name}</h1><p>${c.tagline}</p></div></div></section>
 <div class="wrap">${crumbs([['Home', '/'], ['Destinations', '/destinations/'], [c.name]])}</div>
-<nav class="subnav" aria-label="On this page"><div class="wrap">${[['Overview', 'overview'], ['Planning', 'planning'], ['Cities', 'cities'], ['Arrangements', 'arrangements'], ['Itineraries', 'itineraries'], ['Enquire', 'enquire']].map(([t, h]) => `<a href="#${h}">${t}</a>`).join('')}</div></nav>
+<nav class="subnav" aria-label="On this page"><div class="wrap">${[['Overview', 'overview'], ['Planning', 'planning'], ['Guide', 'guide'], ['Cities', 'cities'], ['Arrangements', 'arrangements'], ['Itineraries', 'itineraries'], ['Enquire', 'enquire']].map(([t, h]) => `<a href="#${h}">${t}</a>`).join('')}</div></nav>
 <section class="section" id="overview"><div class="wrap intro-grid"><p class="intro">${c.intro}</p><div><p class="label">Highlights</p><ul class="ticks">${c.highlights.map((h) => `<li>${h}</li>`).join('')}</ul></div></div></section>
 ${planning(c)}
+${deepGuide(c)}
 <section class="section tight" id="cities"><div class="wrap">${head('Cities &amp; regions', `Where to go in ${c.name}`)}<div class="city-grid n${Math.min(c.cities.length, 5)}">${c.cities.map((x) => cityTile(x.slug)).join('')}</div>
 <h3 class="sub">Popular attractions</h3><ul class="attractions">${c.cities.flatMap((x) => x.attractions.slice(0, c.cities.length > 2 ? 4 : 6).map((a) => `<li><b>${a}</b><span>${x.name}</span></li>`)).join('')}</ul></div></section>
 <section class="section tint" id="arrangements"><div class="wrap">${head('Arrangements', 'How we handle the ground')}
@@ -211,6 +228,7 @@ export function cityPage(x) {
 <dl class="facts"><div><dt>Arrival gateways</dt><dd>${x.gateway}</dd></div><div><dt>Planning note</dt><dd>${x.local}</dd></div></dl>
 <div class="btns"><a class="btn btn-accent" href="#enquire">Enquire</a><a class="btn btn-line" href="/partners/itinerary-builder/?add=${x.slug}">Add to itinerary</a></div></div>
 <figure>${img(x.slug, `${x.name}, ${c.name}`, { eager: true })}</figure></section>
+${cityNotes(x)}
 <section class="section"><div class="wrap">${head('Highlights', `What to see in ${x.name}`)}<ol class="numbered">${x.attractions.map((a) => `<li>${a}</li>`).join('')}</ol></div></section>
 <section class="section tint"><div class="wrap">${head('Available services', 'Arranged as one programme')}
 <dl class="arrange"><div><dt><a href="/hotels/">Hotel arrangements</a></dt><dd>${c.hotel}</dd></div><div><dt><a href="/transportation/">Transportation</a></dt><dd>Arrivals through ${x.gateway}. ${x.local}</dd></div><div><dt><a href="/services/private-sightseeing/">Private sightseeing</a></dt><dd>Guided visits to ${x.attractions.slice(0, 3).join(', ')} and more, in the language your clients need.</dd></div><div><dt><a href="/group-travel/">Group arrangements</a></dt><dd>${c.group}</dd></div></dl>

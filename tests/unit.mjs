@@ -127,3 +127,15 @@ test('currency follows the time zone and converts from GBP', async () => {
   setRates({ INR: 'bad', USD: -1 });
   assert.equal(FX.INR, before);
 });
+
+test('every country has a deep guide and every city has planning notes', async () => {
+  const { COUNTRIES } = await import('../src/assets/js/data/destinations.js');
+  const { load } = await import('../src/content/load.mjs');
+  const { CITY_NOTES } = await import('../src/content/cities.mjs');
+  const deep = load('destinations');
+  for (const c of COUNTRIES) {
+    assert.ok(deep[c.slug], `guide for ${c.slug}`);
+    for (const h of ['When to go', 'Illustrative itinerary', 'B2B planning considerations', 'Entry, currency and payment']) assert.ok(deep[c.slug].body.includes(`## ${h}`), `${c.slug}: ${h}`);
+    for (const x of c.cities) assert.ok(CITY_NOTES[x.slug]?.note, `notes for ${x.slug}`);
+  }
+});
