@@ -64,7 +64,7 @@
 
 /* builder */
 .builder{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
-.trip-setup{display:grid;grid-template-columns:2fr 1fr .7fr .7fr;gap:14px}
+.trip-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px}
 .trip-setup .field label,.stop-grid .field label{white-space:nowrap}
 .addbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
 .addbar .field{flex:1 1 220px}
@@ -77,7 +77,7 @@
 .icon-btn{min-width:42px;min-height:42px;border:var(--line);background:var(--white);border-radius:var(--radius);cursor:pointer;color:var(--ever);font:600 1rem var(--sans)}
 .icon-btn:hover:not([disabled]){border-color:var(--jade);background:var(--sage)}
 .icon-btn[disabled]{opacity:.35;cursor:default}
-.stop-grid{display:grid;grid-template-columns:1fr 1fr .6fr 1fr;gap:12px;padding:0 20px 16px}
+.stop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;padding:0 20px 16px}
 .stop details{border-top:var(--line)}
 .stop summary{cursor:pointer;padding:13px 20px;font-weight:700;font-size:.93rem;color:var(--jade)}
 .stop .details-body{padding:0 20px 18px}
@@ -139,7 +139,6 @@ tfoot td{font-weight:800;border-bottom:0}
   .result{grid-template-columns:1fr}
   .result>img{width:100%;max-height:190px}
   .price{border-left:0;border-top:var(--line);padding:12px 0 0;align-items:stretch;text-align:left}
-  .trip-setup,.stop-grid{grid-template-columns:1fr 1fr}
   .trip-setup .field:first-child{grid-column:1/-1}
   .rooms{grid-template-columns:1fr 1fr}
   .review dl{grid-template-columns:1fr}
@@ -147,7 +146,7 @@ tfoot td{font-weight:800;border-bottom:0}
   .demo-tag{display:none}
   .stats{grid-template-columns:1fr}
   .stats a{border-left:0;border-top:var(--line)}
-  .sticky-actions{display:flex;position:sticky;bottom:0;z-index:20;gap:8px;padding:10px 0;background:var(--ivory);border-top:var(--line)}
+  .sticky-actions{display:flex;gap:8px;padding:10px 0;background:var(--ivory);border-top:var(--line)}
   .sticky-actions .btn{flex:1}
   .portal-top{padding-top:12px}
   .portal-tools{width:100%;margin:0 0 10px;justify-content:space-between}

@@ -48,7 +48,7 @@ const enquirySection = (context, title = 'Enquire about this') => `<section clas
 const cityTile = (slug, cls = '') => { const c = cityBySlug(slug); return `<a class="tile ${cls}" href="${c.url}">${img(c.slug, `${c.name}, ${c.country}`)}<span><b>${c.name}</b><small>${c.country}</small></span></a>`; };
 
 const gbp = (n) => `<span data-gbp="${Math.round(n)}">£${Math.round(n).toLocaleString('en-GB')}</span>`;
-const packageCards = (list) => `<div class="pkg-grid">${list.map((p) => { const q = quote(p, defaultChoice(p)); return `<a class="pkg-card" href="/packages/?p=${p.slug}">${img(p.img, p.name, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div><h3>${p.name}</h3><p>${duration(q.totalNights)} · ${p.stops.map(([c]) => cityBySlug(c).name).join(', ')}</p><p><b>From ${gbp(q.perPerson)}</b> per person, indicative</p><span class="arrow">Customise and price</span></div></a>`; }).join('')}</div>`;
+const packageCards = (list) => `<div class="pkg-grid">${list.map((p) => { const q = quote(p, defaultChoice(p)); return `<a class="pkg-card" href="/packages/?p=${p.slug}">${img(p.img, p.name, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div><h3>${p.name}</h3><p class="pkg-meta"><b>${duration(q.totalNights)}</b> · <b>${p.stops.map(([c]) => cityBySlug(c).name).join(', ')}</b></p><p><b>From ${gbp(q.perPerson)}</b> per person, indicative</p><span class="arrow">Customise and price</span></div></a>`; }).join('')}</div>`;
 
 export function packagesPage() {
   return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Holidays']])}<h1>Holiday packages</h1><p class="lede">Pick a package, change anything, and the estimate updates as you go.</p></div></section>

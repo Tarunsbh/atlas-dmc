@@ -25,7 +25,8 @@ function paintQuote() {
   $('[data-currency]', app).value = cur;
   $$('[data-price]', app).forEach((el) => { el.textContent = `${money(+el.dataset.price, cur)} per ${el.dataset.per}`; });
   $('[data-quote]', app).innerHTML = `<p class="label">Live estimate</p><h2>${esc(pkg.name)}</h2>
-  <p class="meta">${duration(q.totalNights)} · ${q.adults} adult(s), ${q.children} child(ren) · ${q.rooms} room(s)</p>
+  <p class="pkg-meta"><b>${duration(q.totalNights)}</b> · <b>${pkg.stops.map(([c]) => esc(cityBySlug(c).name)).join(', ')}</b></p>
+  <p class="meta"><b>${q.adults}</b> adult(s), <b>${q.children}</b> child(ren) · <b>${q.rooms}</b> room(s) · <b>${q.stars}-star</b></p>
   <p class="big">${money(q.total, cur)}</p><p class="meta">${money(q.perPerson, cur)} per person</p>
   <ul class="lines">${q.lines.map((l) => `<li><span>${esc(l.label)}<small>${l.qty} ${l.unit}</small></span><b>${l.total == null ? 'On request' : money(l.total, cur)}</b></li>`).join('')}</ul>
   ${q.unpriced ? `<p class="hint">${q.unpriced} item(s) on request are not in the total.</p>` : ''}
