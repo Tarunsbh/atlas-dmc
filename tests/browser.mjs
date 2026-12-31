@@ -31,7 +31,7 @@ export async function launch(base) {
   const send = (method, params = {}) => new Promise((resolve, reject) => { waiting.set(++id, { resolve, reject }); ws.send(JSON.stringify({ id, method, params })); });
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
   // Tests must never deliver real email: intercept the form service and record the payload.
-  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const real = window.fetch; window.fetch = (url, opts) => { if (!String(url).includes('api.web3forms.com')) return real(url, opts); sessionStorage.setItem('sent', opts.body); return Promise.resolve(new Response(JSON.stringify({ success: !sessionStorage.getItem('failSend') }))); }; })()` });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const real = window.fetch; window.fetch = (url, opts) => { if (!String(url).includes('script.google.com')) return real(url, opts); sessionStorage.setItem('sent', opts.body); return Promise.resolve(new Response(JSON.stringify({ success: !sessionStorage.getItem('failSend'), acknowledged: true }))); }; })()` });
 
   const evaluate = async (expression) => {
     const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });

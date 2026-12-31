@@ -1,3 +1,4 @@
+import { ENQUIRY_URL } from './config.js';
 // Local demonstration state. Integration boundary: swap these functions for API calls.
 // Passwords are never passed to this module.
 const KEY = 'atlas-demo-v1';
@@ -6,7 +7,7 @@ export const STATUSES = ['Draft', 'Submitted', 'Under review', 'Additional infor
 
 export const newTrip = () => ({ title: '', startDate: '', adults: 2, children: 0, stops: [] });
 const blankEnquiry = () => ({ agency: '', contact: '', email: '', phone: '', lead: '', nationality: '', budget: '', special: '', tripStart: '', tripEnd: '', destinations: '', adults: '', children: '', hotelReq: '', roomReq: '', transportReq: '', tourReq: '', attractionReq: '', guideReq: '', railReq: '', mealReq: '' });
-const defaults = () => ({ trip: newTrip(), basket: [], enquiry: blankEnquiry(), requests: [], seq: 0, agency: null, currency: 'GBP', markup: 0, recent: [] });
+const defaults = () => ({ trip: newTrip(), basket: [], enquiry: blankEnquiry(), requests: [], seq: ENQUIRY_URL ? Math.floor(Math.random() * 90000) : 0, agency: null, currency: 'GBP', markup: 0, recent: [] });
 
 let memory = null;
 export function load() {

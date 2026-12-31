@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // node --test tests/unit.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -72,4 +73,21 @@ test('destination and service data has no dangling references', () => {
   }
   SERVICE_GROUPS.forEach((g) => g.cities.forEach((x) => assert.ok(cityBySlug(x), x)));
   assert.equal(new Set(CITIES.map((c) => c.slug)).size, CITIES.length);
+});
+
+test('mailer: owner gets the enquiry, requester gets a fixed acknowledgement once', () => {
+  const sent = [], seen = {};
+  const run = new Function('MailApp', 'Session', 'CacheService', 'ContentService', `${readFileSync(new URL('../google-apps-script/enquiries.gs', import.meta.url), 'utf8')}; return doPost;`)(
+    { getRemainingDailyQuota: () => 100, sendEmail: (m) => sent.push(m) },
+    { getEffectiveUser: () => ({ getEmail: () => 'owner@example.com' }) },
+    { getScriptCache: () => ({ get: (k) => seen[k], put: (k, v) => { seen[k] = v; } }) },
+    { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => JSON.parse(t) }) },
+  );
+  const post = (fields) => run({ postData: { contents: JSON.stringify({ subject: 'Enquiry', fields }) } });
+  assert.deepEqual(post({ email: 'sam@acme.example', Reference: 'ATL-2027-00001', Requirements: 'buy-now.example' }), { success: true, acknowledged: true });
+  assert.deepEqual(sent.map((m) => m.to), ['owner@example.com', 'sam@acme.example']);
+  assert.equal(sent[0].replyTo, 'sam@acme.example');
+  assert.ok(!sent[1].body.includes('buy-now'));
+  assert.equal(post({ email: 'sam@acme.example' }).acknowledged, false);
+  assert.equal(post({ email: 'a@b.co,c@d.co' }).success, false);
 });

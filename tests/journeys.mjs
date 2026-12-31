@@ -9,6 +9,8 @@ const PREFIX = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const BASE = (process.env.BASE || 'http://localhost:4173') + PREFIX;
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const b = await launch(BASE);
+// With sending on, references start at a random number.
+const REF = process.env.ENQUIRY_URL ? 'ATL-2027-' : 'ATL-2027-00001';
 const results = [];
 const has = async (selector, needle) => { const t = await b.text(selector); assert.ok(t.toLowerCase().includes(needle.toLowerCase()), `"${needle}" not found in ${selector}: ${t.slice(0, 200)}`); };
 const path = async () => (await b.evaluate('location.pathname')).slice(PREFIX.length);
@@ -37,7 +39,7 @@ async function submitEnquiry(extra = {}) {
   await has('#app', 'Review before submitting');
   await b.click('[data-submit] input[name="ack"]');
   await b.click('button', 'Submit enquiry');
-  await has('#app', 'ATL-2027-00001');
+  await has('#app', REF);
   await has('#app', 'not a confirmed reservation');
   assert.equal(await stored('.requests[0].status'), 'Submitted');
 }
@@ -55,7 +57,7 @@ await journey('A: Home → Destination → Services → Enquiry', async () => {
   await b.fill('#f-destinations', 'Lucerne'); await b.fill('#f-travellers', 4);
   await b.fill('#f-start', iso(60)); await b.fill('#f-end', iso(64));
   await b.click('.quick-form button.btn');
-  await has('.success', 'ATL-2027-00001');
+  await has('.success', REF);
   await has('.success', 'not a booking');
 });
 
@@ -178,7 +180,7 @@ await journey('H: Mobile navigation → search → form → confirmation (390px)
   await b.fill('#f-agency', 'Acme'); await b.fill('#f-contact', 'Sam'); await b.fill('#f-email', 'sam@acme.example');
   await b.fill('#f-destinations', 'Lucerne'); await b.fill('#f-travellers', 2); await b.fill('#f-start', iso(20)); await b.fill('#f-end', iso(23));
   await b.click('.quick-form button.btn');
-  await has('.success', 'ATL-2027-00001');
+  await has('.success', REF);
 });
 
 await journey('I: Validation and invalid dates', async () => {
@@ -295,7 +297,7 @@ await journey('L: text contrast (WCAG AA, solid backgrounds) and font size', asy
 });
 
 await journey('M: enquiry delivery (intercepted), failure and retry', async () => {
-  if (!process.env.ENQUIRY_KEY) return;
+  if (!process.env.ENQUIRY_URL) return;
   await b.goto('/request-quote/');
   await b.evaluate("sessionStorage.setItem('failSend', '1')");
   const v = { agency: 'Acme', contact: 'Sam', email: 'sam@acme.example', destinations: 'Rome', travellers: 2, start: iso(20), end: iso(23) };
@@ -304,11 +306,10 @@ await journey('M: enquiry delivery (intercepted), failure and retry', async () =
   await has('.success', 'could not be sent');
   await b.evaluate("sessionStorage.removeItem('failSend')");
   await b.click('[data-resend]');
-  await has('.success', 'Sent to the Atlas DMC team');
+  await has('.success', 'acknowledgement has been emailed');
   const body = JSON.parse(await b.evaluate("sessionStorage.getItem('sent')"));
-  assert.equal(body.Reference, 'ATL-2027-00001');
-  assert.equal(body.email, 'sam@acme.example');
-  assert.equal(body.access_key, process.env.ENQUIRY_KEY);
+  assert.match(body.fields.Reference, /^ATL-2027-\d{5}$/);
+  assert.equal(body.fields.email, 'sam@acme.example');
 });
 
 await b.close();

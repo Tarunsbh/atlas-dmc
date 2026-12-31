@@ -26,7 +26,11 @@ node tests/journeys.mjs   # with the server running; needs Google Chrome and Nod
 Products, rates and statuses are demonstration data.
 
 ## Enquiries by email
-Get an access key at https://web3forms.com using the receiving inbox, put it in `src/assets/js/config.js`, and push. Public enquiries, itinerary enquiries and partner applications are then emailed; passwords never are. With no key, nothing leaves the browser.
+1. Signed in to the Gmail that should receive enquiries, create a project at https://script.google.com and paste in `google-apps-script/enquiries.gs`.
+2. Deploy → New deployment → Web app; execute as **Me**, access **Anyone**. Authorise it.
+3. Put the web app URL in `src/assets/js/config.js` and push.
+
+Each enquiry is emailed to you, and the requester gets an acknowledgement. A gmail.com account can send to 100 recipients a day (about 50 enquiries). With no URL, nothing leaves the browser.
 
 ## Before launch
 - Confirm the company figures and claims shown on the site.

@@ -54,7 +54,7 @@ const PORTAL = [
 for (const [key, title, intro, script] of PORTAL) write(`/partners/${key}/`, { title, desc: `${title}: partner portal demonstration.`, portal: true, bodyClass: 'portal', body: A.shell(key, title, intro), scripts: [script] });
 // Hosting under a subfolder (GitHub Pages project sites): BASE_PATH=/repo-name node build.mjs
 // Test builds can override the form key without editing source.
-if (process.env.ENQUIRY_KEY !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), `export const ENQUIRY_KEY = ${JSON.stringify(process.env.ENQUIRY_KEY)};\n`);
+if (process.env.ENQUIRY_URL !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), `export const ENQUIRY_URL = ${JSON.stringify(process.env.ENQUIRY_URL)};\n`);
 const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits';
 const rooted = new RegExp(`(["'\`( ])/(?=(?:${SECTIONS})/)`, 'g');

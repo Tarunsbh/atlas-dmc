@@ -2,9 +2,9 @@ import { COUNTRIES, CITIES, REGIONS, cityBySlug, countryBySlug } from '../assets
 import { SERVICE_GROUPS, ALL_SERVICES, FLEET } from '../assets/js/data/services.js';
 import { COMPANY } from '../assets/js/data/company.js';
 import { img, esc } from './layout.mjs';
-import { ENQUIRY_KEY } from '../assets/js/config.js';
+import { ENQUIRY_URL } from '../assets/js/config.js';
 
-export const sends = Boolean(process.env.ENQUIRY_KEY ?? ENQUIRY_KEY);
+export const sends = Boolean(process.env.ENQUIRY_URL ?? ENQUIRY_URL);
 const trap = '<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">';
 
 const crumbs = (list) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${list.map(([t, h]) => (h ? `<li><a href="${h}">${t}</a></li>` : `<li aria-current="page">${t}</li>`)).join('')}</ol></nav>`;
@@ -36,7 +36,7 @@ ${field('end', 'Departure date', { type: 'date', required: true, attrs: 'data-fu
 ${field('notes', 'Requirements', { type: 'textarea', wide: true, hint: 'Hotels, transfers, sightseeing, budget and currency.' })}
 </div>
 <button class="btn btn-accent">Submit enquiry</button>
-<p class="hint">${sends ? 'Your details are emailed to Atlas DMC through the Web3Forms service. <a href="/privacy/">How we handle them</a>.' : 'Prototype: submission is simulated and stored only in this browser. Nothing is sent.'}</p>
+<p class="hint">${sends ? 'Your details are emailed to Atlas DMC, and an acknowledgement is sent to your address. <a href="/privacy/">How we handle them</a>.' : 'Prototype: submission is simulated and stored only in this browser. Nothing is sent.'}</p>
 </form>`;
 
 const enquirySection = (context, title = 'Enquire about this') => `<section class="section tint" id="enquire"><div class="wrap split-form"><div><p class="label">B2B enquiry</p><h2>${title}</h2><p>For travel agents and tour operators. A request is not a reservation: nothing is booked until Atlas DMC confirms it in writing.</p><p><a href="tel:${COMPANY.phones.uk.replace(/ /g, '')}">${COMPANY.phones.uk}</a></p></div>${quickForm(context)}</div></section>`;
@@ -209,7 +209,7 @@ export function quotePage() {
 
 export function privacyPage() {
   return `<section class="page-head"><div class="wrap narrow">${crumbs([['Home', '/'], ['Prototype notice']])}<h1>Prototype &amp; data notice</h1>
-<p>This is a frontend demonstration. ${sends ? 'When you submit an enquiry or partner application, the details you typed are sent to Atlas DMC by email through Web3Forms (web3forms.com), a third-party form service that keeps submissions under its own retention policy. Logins, itineraries and status changes are not sent.' : 'No enquiry, registration or login is transmitted to Atlas DMC or anyone else.'} A copy is kept in this browser’s local storage so the journeys can be shown, and passwords are never stored or sent.</p>
+<p>This is a frontend demonstration. ${sends ? 'When you submit an enquiry or partner application, the details you typed are sent to Atlas DMC by email using Google Apps Script and Gmail, and an acknowledgement is sent to the address you give. Logins, itineraries and status changes are not sent.' : 'No enquiry, registration or login is transmitted to Atlas DMC or anyone else.'} A copy is kept in this browser’s local storage so the journeys can be shown, and passwords are never stored or sent.</p>
 <p>Products, rates, properties and statuses in the partner portal are demonstration data, not offers or live availability.</p>
 <p><button class="btn btn-line" data-reset>Clear demonstration data from this browser</button></p></div></section>`;
 }

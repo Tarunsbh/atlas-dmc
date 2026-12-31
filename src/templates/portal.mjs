@@ -44,5 +44,5 @@ ${field('phone', 'Phone', { type: 'tel', required: true, attrs: 'autocomplete="t
 ${field('description', 'Business description', { type: 'textarea', required: true, wide: true, hint: 'Your market and the European programmes you sell.' })}
 </div></fieldset>
 <label class="check"><input type="checkbox" name="consent" required> I represent a travel business and agree to be contacted about this application.</label>
-<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"><button class="btn btn-accent">Submit application</button>${sends ? '<p class="hint">Your application is emailed to Atlas DMC through the Web3Forms service. <a href="/privacy/">How we handle it</a>.</p>' : ''}</form>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"><button class="btn btn-accent">Submit application</button>${sends ? '<p class="hint">Your application is emailed to Atlas DMC, and an acknowledgement is sent to your address. <a href="/privacy/">How we handle it</a>.</p>' : ''}</form>
 <p>Already registered? <a href="/partners/login/">Partner login</a></p>`);
