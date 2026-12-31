@@ -1,3 +1,4 @@
+import { PHOTO_RIGHTS_CONFIRMED } from './data/company.js';
 // Small shared helpers: escaping, dates, money, validation, toast.
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -33,7 +34,7 @@ export function currencyFor(zone = '') {
   return 'USD';
 }
 
-export const imgSrc = (key) => (key.startsWith('fleet:') ? `/assets/img/fleet/${key.slice(6)}.jpg` : `/assets/img/photo/${key}-960.jpg`);
+export const imgSrc = (key) => (key.startsWith('fleet:') && !PHOTO_RIGHTS_CONFIRMED ? '/assets/img/photo/coach-960.jpg' : key.startsWith('fleet:') ? `/assets/img/fleet/${key.slice(6)}.jpg` : `/assets/img/photo/${key}-960.jpg`);
 
 export function toast(html) {
   $('.toast')?.remove();

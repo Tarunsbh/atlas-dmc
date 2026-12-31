@@ -41,7 +41,7 @@ test('no broken template output, duplicate ids or unverified claims', () => {
   for (const [f, s] of Object.entries(html)) {
     const visible = s.replace(/<script[\s\S]*?<\/script>/g, '');
     if (/>\s*undefined|undefined\s*<|\[object Object\]|NaN</.test(visible)) bad.push(`${f}: template output`);
-    if (/170\+|30K\+|25\+ |New Delhi and Singapore|own premium vehicles|24\/7/i.test(visible)) bad.push(`${f}: unverified claim`);
+    if (/tarunsbh@|95550|919555009712|globaltdmc|170\+|30K\+|25\+ |New Delhi and Singapore|own premium vehicles|24\/7/i.test(visible)) bad.push(`${f}: unverified claim`);
     const ids = [...visible.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
     const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
     if (dup.length) bad.push(`${f}: duplicate id ${[...new Set(dup)].slice(0, 4)}`);
