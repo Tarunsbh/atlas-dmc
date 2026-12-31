@@ -3,7 +3,7 @@ import { SERVICE_GROUPS, ALL_SERVICES, FLEET } from '../assets/js/data/services.
 import { COMPANY } from '../assets/js/data/company.js';
 import { img, esc } from './layout.mjs';
 import { ENQUIRY_URL } from '../assets/js/config.js';
-import { PACKAGES, VISA } from '../assets/js/data/packages.js';
+import { PACKAGES, VISA, nightsOf, duration } from '../assets/js/data/packages.js';
 import { defaultChoice, quote } from '../assets/js/quote.js';
 import { productById } from '../assets/js/data/products.js';
 
@@ -47,12 +47,12 @@ const enquirySection = (context, title = 'Enquire about this') => `<section clas
 const cityTile = (slug, cls = '') => { const c = cityBySlug(slug); return `<a class="tile ${cls}" href="${c.url}">${img(c.slug, `${c.name}, ${c.country}`)}<span><b>${c.name}</b><small>${c.country}</small></span></a>`; };
 
 const gbp = (n) => `£${Math.round(n).toLocaleString('en-GB')}`;
-const packageCards = () => `<div class="pkg-grid">${PACKAGES.map((p) => { const q = quote(p, defaultChoice(p)); return `<a class="pkg-card" href="/packages/?p=${p.slug}">${img(p.img, p.name, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div><h3>${p.name}</h3><p>${q.totalNights} nights · ${p.stops.map(([c]) => cityBySlug(c).name).join(', ')}</p><p><b>From ${gbp(q.perPerson)}</b> per person, sample rate</p><span class="arrow">Customise and price</span></div></a>`; }).join('')}</div>`;
+const packageCards = (list) => `<div class="pkg-grid">${list.map((p) => { const q = quote(p, defaultChoice(p)); return `<a class="pkg-card" href="/packages/?p=${p.slug}">${img(p.img, p.name, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div><h3>${p.name}</h3><p>${duration(q.totalNights)} · ${p.stops.map(([c]) => cityBySlug(c).name).join(', ')}</p><p><b>From ${gbp(q.perPerson)}</b> per person, sample rate</p><span class="arrow">Customise and price</span></div></a>`; }).join('')}</div>`;
 
 export function packagesPage() {
   return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Holidays']])}<h1>Holiday packages</h1><p class="lede">Pick a package, change anything, and the estimate updates as you go.</p></div></section>
 <section class="section tight" id="packager"><div class="wrap">
-<div class="pkg-tabs" role="group" aria-label="Package">${PACKAGES.map((p) => `<button type="button" data-pkg="${p.slug}">${p.name}</button>`).join('')}</div>
+<div class="field pkg-choose"><label for="o-pkg">Choose a package (${PACKAGES.length})</label><select id="o-pkg" data-pkg>${[...new Set(PACKAGES.map(nightsOf))].sort((x, y) => x - y).map((n) => `<optgroup label="${duration(n)}">${PACKAGES.filter((p) => nightsOf(p) === n).map((p) => `<option value="${p.slug}">${p.name}</option>`).join('')}</optgroup>`).join('')}</select></div>
 <noscript><p class="notice warn">The live price calculator needs JavaScript.</p></noscript>
 <div class="pkg-layout"><div class="form">
 <h2>Travellers and hotels</h2><div class="fields">
@@ -67,13 +67,15 @@ export function packagesPage() {
 <label class="check"><input type="checkbox" data-opt="intercity" checked> <span>Rail between cities</span></label>
 <label class="check"><input type="checkbox" data-opt="guide"> <span>Half-day local guide in each city</span></label>
 <label class="check"><input type="checkbox" data-opt="visa"> <span>Visa assistance (show government fees)</span></label>
-<h2>Activities</h2><div data-activities></div></div>
+<h2>Activities</h2><div data-activities></div>
+<h2>Day-by-day plan</h2><ol class="pkg-days" data-days></ol></div>
 <aside class="pkg-quote panel-box" id="quote" data-quote aria-live="polite"></aside></div>
 <div class="pkg-send" id="send"><h2>Request this package</h2><form class="form" data-package-form novalidate>${trap}<div class="fields">
 ${field('agency', 'Agency name', { required: true })}${field('contact', 'Your name', { required: true })}${field('email', 'Business email', { type: 'email', required: true })}${field('phone', 'Phone', { type: 'tel' })}${field('start', 'Arrival date', { type: 'date', required: true, attrs: 'data-future' })}
 </div><button class="btn btn-accent">Submit request</button>
 <p class="hint">${sends ? 'Your details and selections are emailed to Atlas DMC. <a href="/privacy/">How we handle them</a>.' : 'Prototype: nothing is sent.'}</p></form></div>
-<div class="pkg-bar" data-bar></div></div></section>`;
+<div class="pkg-bar" data-bar></div></div></section>
+<section class="section tint"><div class="wrap">${[...new Set(PACKAGES.map(nightsOf))].sort((x, y) => x - y).map((n) => `<h2>${duration(n)} packages</h2>${packageCards(PACKAGES.filter((p) => nightsOf(p) === n))}`).join('')}</div></section>`;
 }
 
 export function visaPage() {
@@ -100,7 +102,7 @@ export function home() {
 <button class="btn">Discover</button></form></div></section>
 
 <section class="section" id="packages"><div class="wrap">${head('Holidays', 'Most requested packages', 'Change nights, hotels and activities and see the estimate update instantly.', ['All packages', '/packages/'])}
-${packageCards()}</div></section>
+${packageCards(PACKAGES.slice(0, 6))}</div></section>
 
 <section class="section"><div class="wrap">${head('Popular destinations', 'The places agents ask for first', 'Fifteen countries and their principal cities, each with arrival gateways, sightseeing and programme ideas.', ['All destinations', '/destinations/'])}
 <div class="mosaic">${cityTile('paris', 'tall focus-left')}${cityTile('rome', 'wide')}${cityTile('london')}${cityTile('interlaken')}${cityTile('venice')}${cityTile('edinburgh')}</div></div></section>

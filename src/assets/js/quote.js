@@ -59,3 +59,21 @@ export function quote(pkg, choice) {
   const total = lines.reduce((n, l) => n + (l.total || 0), 0);
   return { adults, children, pax, rooms, stars, nights, totalNights: nights.reduce((a, b) => a + b, 0), lines, visas, total, perPerson: total / pax, unpriced: lines.filter((l) => l.total == null).length };
 }
+
+// Day-by-day outline: one day more than the number of nights. Sightseeing is suggested, not included unless ticked.
+export function itinerary(pkg, nights) {
+  const out = [];
+  pkg.stops.forEach(([slug], i) => {
+    const city = cityBySlug(slug);
+    const see = [...city.attractions];
+    for (let d = 0; d < nights[i]; d++) {
+      const two = see.splice(0, 2).join(' and ');
+      const ideas = two ? `Suggested: ${two}.` : 'Free day at leisure.';
+      if (d > 0) out.push({ title: city.name, text: ideas });
+      else if (i === 0) out.push({ title: `Arrive in ${city.name}`, text: 'Arrival, check-in and time to settle.' });
+      else out.push({ title: `${cityBySlug(pkg.stops[i - 1][0]).name} to ${city.name}`, text: `Travel and check-in. ${two ? `If time allows: ${two}.` : ''}`.trim() });
+    }
+  });
+  out.push({ title: `Depart ${cityBySlug(pkg.stops.at(-1)[0]).name}`, text: 'Check out and departure.' });
+  return out;
+}

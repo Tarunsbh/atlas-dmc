@@ -108,5 +108,13 @@ test('package quotes: every package prices, and options change the total', async
   const visa = quote(p, { ...defaultChoice(p), children: 1, visa: true });
   assert.deepEqual(visa.visas.map((v) => v.total), [225, 405]);
   const odd = quote(p, { ...defaultChoice(p), adults: 999, children: -4, nights: ['x', 99], rooms: 500 });
-  assert.deepEqual([odd.adults, odd.children, odd.nights, odd.rooms], [49, 0, [3, 14], 49]);
+  assert.deepEqual([odd.adults, odd.children, odd.nights, odd.rooms], [49, 0, [2, 14], 49]);
+});
+
+test('itineraries have one more day than nights', async () => {
+  const { PACKAGES, nightsOf, duration } = await import('../src/assets/js/data/packages.js');
+  const { itinerary } = await import('../src/assets/js/quote.js');
+  for (const p of PACKAGES) assert.equal(itinerary(p, p.stops.map(([, n]) => n)).length, nightsOf(p) + 1, p.slug);
+  assert.equal(duration(4), '4N / 5D');
+  assert.equal(new Set(PACKAGES.map((p) => p.slug)).size, PACKAGES.length);
 });
