@@ -6,6 +6,8 @@ const inline = (s) => escape(s)
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${t}</a>`);
 const cells = (l) => l.replace(/^\||\|$/g, '').split('|').map((c) => inline(c.trim()));
 
+let tables = 0;
+
 export function md(src) {
   return src.trim().split(/\n{2,}/).map((block) => {
     const lines = block.split('\n');
@@ -17,7 +19,7 @@ export function md(src) {
     }
     if (lines[0].startsWith('|')) {
       const [h, ...rows] = lines.filter((l) => !/^\|[\s:-|]+\|$/.test(l));
-      return `<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${cells(h).map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${cells(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      return `<div class="table-scroll" tabindex="0" role="region" aria-label="Table ${++tables}: ${cells(h).filter(Boolean).join(', ')}"><table><thead><tr>${cells(h).map((c) => (c ? `<th scope="col">${c}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${cells(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
     for (const [re, tag] of [[/^- /, 'ul'], [/^\d+\. /, 'ol']]) {
       if (re.test(lines[0])) return `<${tag}>${lines.map((l) => `<li>${inline(l.replace(re, ''))}</li>`).join('')}</${tag}>`;

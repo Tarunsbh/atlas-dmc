@@ -12,7 +12,7 @@ export const shell = (key, title, intro) => `<a class="skip" href="#main">Skip t
 <nav class="portal-nav" aria-label="Partner portal"><div class="portal-wrap">${NAV.map(([k, t]) => `<a href="/partners/${k}/"${k === key ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></nav></header>
 <main id="main" class="portal-main"><div class="portal-wrap">
 <div class="portal-title"><h1>${title}</h1>${intro ? `<p>${intro}</p>` : ''}</div>
-<div id="app" data-page="${key}" aria-live="polite"><div class="loading" role="status">Loading…</div></div>
+<h2 class="sr-only">${title} results</h2><div id="app" data-page="${key}" aria-live="polite"><div class="loading" role="status">Loading…</div></div>
 <noscript><p>The partner portal needs JavaScript.</p></noscript>
 </div></main>
 <footer class="portal-foot"><div class="portal-wrap"><span>Partner support: ${contactLinks()}</span><span>Demonstration data only. No live rates or availability.</span></div></footer>`;

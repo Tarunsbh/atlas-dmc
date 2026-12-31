@@ -5,7 +5,7 @@ import { md } from './md.mjs';
 // Only add an article here once its facts have been checked; unfinished topics are listed in docs/ATLAS_DMC_CONTENT_INVENTORY.md.
 export const UPDATED = '31 December 2026';
 const faq = (pairs) => pairs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('');
-const table = (head, rows) => `<div class="table-scroll"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = (head, rows) => `<div class="table-scroll"><table><thead><tr>${head.map((h) => (h ? `<th scope="col">${h}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const src = (...l) => l;
 const EU_DRIVERS = ['Your Europe: rules for road transport workers', 'https://europa.eu/youreurope/citizens/work/work-abroad/rules-working-road-transport/index_en.htm'];
 const EES = ['European Commission: Entry/Exit System fully operational', 'https://home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en'];

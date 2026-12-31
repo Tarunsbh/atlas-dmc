@@ -54,7 +54,7 @@ const articleList = (list) => `<ul class="k-articles">${list.map((a) => `<li dat
 export const insightsPage = () => `${head([['Home', '/'], ['Knowledge', '/knowledge/'], ['Insights']], 'Insights for the travel trade', 'Practical guides to quoting, contracting and operating European programmes.')}
 <section class="section tight"><div class="wrap narrow">${searchBox('art-q', 'Search guides')}
 <div class="chips" role="group" aria-label="Topic"><button class="chip" aria-pressed="true" data-topic="">All</button>${[...new Set(ARTICLES.map((a) => a.topic))].map((t) => `<button class="chip" aria-pressed="false" data-topic="${t}">${t}</button>`).join('')}</div>
-<p class="label">Featured</p>${articleList(ARTICLES.filter((a) => FEATURED.includes(a.slug))).replace(/ data-k-item/g, '')}<h2 class="k-sub">All guides, latest first</h2><div data-k-list>${articleList(ARTICLES)}</div></div></section>`;
+<h2 class="k-sub">Featured</h2>${articleList(ARTICLES.filter((a) => FEATURED.includes(a.slug))).replace(/ data-k-item/g, '')}<h2 class="k-sub">All guides, latest first</h2><div data-k-list>${articleList(ARTICLES)}</div></div></section>`;
 
 export const articlePage = (a) => `${head([['Knowledge', '/knowledge/'], ['Insights', '/insights/'], [a.title]], a.title, a.desc, `<p class="meta">Atlas DMC editorial · ${a.topic} · ${minutes(a)} min read · Published and checked ${UPDATED}</p>${a.audience ? `<p class="meta">For: ${a.audience}</p>` : ''}`)}
 <section class="section tight"><article class="wrap narrow k-article">
