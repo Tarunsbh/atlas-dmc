@@ -4,13 +4,14 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch } from './browser.mjs';
+import { ENQUIRY_URL } from '../src/assets/js/config.js';
 
 const PREFIX = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const BASE = (process.env.BASE || 'http://localhost:4173') + PREFIX;
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const b = await launch(BASE);
 // With sending on, references start at a random number.
-const REF = process.env.ENQUIRY_URL ? 'ATL-2027-' : 'ATL-2027-00001';
+const REF = (process.env.ENQUIRY_URL ?? ENQUIRY_URL) ? 'ATL-2027-' : 'ATL-2027-00001';
 const results = [];
 const has = async (selector, needle) => { const t = await b.text(selector); assert.ok(t.toLowerCase().includes(needle.toLowerCase()), `"${needle}" not found in ${selector}: ${t.slice(0, 200)}`); };
 const path = async () => (await b.evaluate('location.pathname')).slice(PREFIX.length);
@@ -297,7 +298,7 @@ await journey('L: text contrast (WCAG AA, solid backgrounds) and font size', asy
 });
 
 await journey('M: enquiry delivery (intercepted), failure and retry', async () => {
-  if (!process.env.ENQUIRY_URL) return;
+  if (!(process.env.ENQUIRY_URL ?? ENQUIRY_URL)) return;
   await b.goto('/request-quote/');
   await b.evaluate("sessionStorage.setItem('failSend', '1')");
   const v = { agency: 'Acme', contact: 'Sam', email: 'sam@acme.example', destinations: 'Rome', travellers: 2, start: iso(20), end: iso(23) };
