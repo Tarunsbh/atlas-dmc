@@ -1,0 +1,84 @@
+import { COUNTRIES, REGIONS, cityBySlug } from '../assets/js/data/destinations.js';
+import { SERVICE_GROUPS } from '../assets/js/data/services.js';
+import { COMPANY } from '../assets/js/data/company.js';
+
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export function img(key, alt, { sizes = '(max-width: 800px) 100vw, 50vw', eager = false, cls = '' } = {}) {
+  const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  if (key.startsWith('fleet:')) return `<img class="${cls}" src="/assets/img/fleet/${key.slice(6)}.jpg" alt="${esc(alt)}" width="800" height="700" ${load} decoding="async">`;
+  return `<img class="${cls}" src="/assets/img/photo/${key}-960.jpg" srcset="/assets/img/photo/${key}-960.jpg 960w, /assets/img/photo/${key}-1920.jpg 1920w" sizes="${sizes}" alt="${esc(alt)}" width="960" height="640" ${load} decoding="async">`;
+}
+
+// Concept mark: an "A" drawn as a route between waypoints.
+export const MARK = `<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 41 24 8l16 33" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 30h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="24" cy="8" r="3.600" fill="#C77D62"/></svg>`;
+export const logo = (href = '/') => `<a class="logo" href="${href}" aria-label="Atlas DMC home">${MARK}<span><b>Atlas</b><small>DMC</small></span></a>`;
+
+const NAV = [
+  ['Home', '/'], ['Destinations', '/destinations/', 'dest'], ['Services', '/services/', 'svc'], ['Hotels', '/hotels/'],
+  ['Transportation', '/transportation/'], ['Experiences', '/experiences/'], ['Group Travel', '/group-travel/'], ['About Us', '/about/'],
+];
+
+const megaDest = () => `<div class="mega" id="mega-dest"><div class="wrap mega-grid mega-dest">
+${REGIONS.map((r) => `<div><p class="label">${r}</p><ul>${COUNTRIES.filter((c) => c.region === r).map((c) => `<li><a href="/destinations/${c.slug}/">${c.name}</a></li>`).join('')}</ul></div>`).join('')}
+<a class="mega-feature" href="/destinations/switzerland/lucerne/">${img('lucerne', 'Chapel Bridge, Lucerne', { sizes: '260px' })}<span>Featured city <b>${cityBySlug('lucerne').name}</b></span></a>
+<p class="mega-foot"><a class="arrow" href="/destinations/">All destinations and city search</a></p></div></div>`;
+
+const megaSvc = () => `<div class="mega" id="mega-svc"><div class="wrap mega-grid mega-svc">
+${SERVICE_GROUPS.map((g) => `<div><p class="label"><a href="${g.url}">${g.name}</a></p><ul>${g.items.map((i) => `<li><a href="/services/${i.slug}/">${i.name}</a></li>`).join('')}</ul></div>`).join('')}
+</div></div>`;
+
+const header = (path) => `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">${logo()}
+<nav aria-label="Main" class="main-nav"><ul>${NAV.map(([t, h, m]) => {
+  const cur = (h === '/' ? path === '/' : path.startsWith(h)) ? ' aria-current="page"' : '';
+  return `<li${m ? ' class="has-mega"' : ''}><a href="${h}"${cur}>${t}</a>${m ? `<button class="mega-toggle" aria-expanded="false" aria-controls="mega-${m}" aria-label="Open ${t} menu"></button>` : ''}${m === 'dest' ? megaDest() : m === 'svc' ? megaSvc() : ''}</li>`;
+}).join('')}</ul></nav>
+<div class="header-actions"><a class="link" href="/partners/login/">Partner Login</a><a class="link" href="/become-a-partner/">Become a Partner</a><a class="btn btn-accent btn-sm" href="/request-quote/">Request a Quote</a></div>
+<button class="burger" aria-expanded="false" aria-controls="drawer"><span></span><span class="sr">Menu</span></button>
+</div></header>
+<div class="drawer" id="drawer" hidden>
+<form class="drawer-search" action="/destinations/" role="search"><label class="sr" for="drawer-q">Search destinations</label><input id="drawer-q" name="q" data-autocomplete placeholder="Search a city or country" autocomplete="off"><button class="btn btn-sm">Search</button></form>
+<nav aria-label="Mobile">
+<a href="/">Home</a>
+<details><summary>Destinations</summary><a href="/destinations/">All destinations</a>${COUNTRIES.map((c) => `<a href="/destinations/${c.slug}/">${c.name}</a>`).join('')}</details>
+<details><summary>Services</summary><a href="/services/">All services</a>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</details>
+${NAV.slice(3).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="/contact/">Contact</a>
+</nav>
+<div class="drawer-actions"><a class="btn btn-accent" href="/request-quote/">Request a Quote</a><a class="btn" href="/become-a-partner/">Become a Partner</a><a class="btn btn-line" href="/partners/login/">Partner Login</a></div>
+</div>`;
+
+const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand">${logo()}<p>Europe, Beautifully Connected.<br>B2B destination management for travel professionals.</p>
+<p><a href="/contact/">Send us a message</a><br><a href="tel:${COMPANY.phones.uk.replace(/ /g, '')}">${COMPANY.phones.uk}</a></p></div>
+<div><p class="label">Destinations</p>${['united-kingdom', 'france', 'switzerland', 'italy', 'germany', 'norway'].map((s) => `<a href="/destinations/${s}/">${COUNTRIES.find((c) => c.slug === s).name}</a>`).join('')}<a href="/destinations/">View all</a></div>
+<div><p class="label">Services</p>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</div>
+<div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
+</div>
+<div class="wrap footer-base"><p>Offices: ${COMPANY.offices.map((o) => o.city).join(' · ')}</p>
+<p><a href="/photo-credits/">Photography credits</a> <a href="/privacy/">Prototype &amp; data notice</a></p></div></footer>`;
+
+export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '' }) {
+  const full = path === '/' ? 'Atlas DMC | Europe, Beautifully Connected' : `${title} | Atlas DMC`;
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F1E8">
+${portal ? '<meta name="robots" content="noindex">' : ''}
+<link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/site.css">${portal ? '<link rel="stylesheet" href="/assets/css/portal.css">' : ''}
+</head>
+<body class="${bodyClass}">
+${portal ? body : `${header(path)}<main id="main">${body}</main>${footer()}`}
+<script type="module" src="/assets/js/core.js"></script>
+${scripts.map((s) => `<script type="module" src="/assets/js/${s}.js"></script>`).join('\n')}
+</body>
+</html>`;
+}

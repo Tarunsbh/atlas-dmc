@@ -1,0 +1,75 @@
+// node --test tests/unit.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from '../src/assets/js/trip.js';
+import { newTrip, nextRef } from '../src/assets/js/store.js';
+import { COUNTRIES, CITIES, cityBySlug, countryBySlug } from '../src/assets/js/data/destinations.js';
+import { SERVICE_GROUPS } from '../src/assets/js/data/services.js';
+
+const trip = () => Object.assign(newTrip(), { startDate: '2027-05-01', stops: [T.newStop('london', 2), T.newStop('paris', 3)] });
+
+test('dates and days follow nights, with one departure day', () => {
+  const t = trip();
+  assert.deepEqual(T.schedule(t).map((s) => [s.arrive, s.depart]), [['2027-05-01', '2027-05-03'], ['2027-05-03', '2027-05-06']]);
+  const d = T.days(t);
+  assert.equal(d.length, 6);
+  assert.equal(d.at(-1).overnight, 'Departure');
+  assert.equal(d[2].travel.from, 'london');
+});
+test('reordering keeps services inside their stop', () => {
+  const t = trip();
+  t.stops[1].services = [T.newService(3, 'transfer', 'Departure')];
+  T.moveStop(t, 1, 0);
+  assert.equal(t.stops[0].city, 'paris');
+  assert.equal(t.stops[0].services[0].day, 2);
+});
+test('duplicating a day copies services and shifts later ones', () => {
+  const t = trip();
+  t.stops[1].services = [T.newService(0, 'guide', 'A'), T.newService(1, 'tour', 'B')];
+  T.duplicateDay(t, t.stops[1].id, 0);
+  assert.equal(t.stops[1].nights, 4);
+  assert.deepEqual(t.stops[1].services.map((s) => `${s.label}${s.day}`).sort(), ['A0', 'A1', 'B2']);
+});
+test('arrival and departure edits reject impossible dates', () => {
+  const t = trip();
+  assert.equal(T.setDeparture(t, 0, '2027-05-01'), false);
+  assert.equal(T.setArrival(t, 1, '2027-05-01'), false);
+  assert.equal(T.setArrival(t, 1, '2027-05-05'), true);
+  assert.equal(t.stops[0].nights, 4);
+});
+test('pricing: room-nights, per-person and on-request lines', () => {
+  const t = trip();
+  t.adults = 4;
+  Object.assign(t.stops[0], { hotelId: 'h-london-group', rooms: { single: 0, double: 0, twin: 2, triple: 0 } });
+  t.stops[0].services = [T.newService(0, 'attraction', 'Tower', 'a-london-0'), T.newService(0, 'meal', 'Dinner')];
+  const l = T.tripLines(t);
+  assert.equal(l[0].qty, 4);
+  assert.equal(l[0].total, 4 * l[0].unitPrice);
+  assert.equal(l.find((x) => x.category === 'Attractions').qty, 4);
+  assert.equal(l.find((x) => x.category === 'Meals').total, null);
+  const tot = T.totals([...l, ...T.basketLines([{ productId: 'g-paris', qty: 1, optional: true }])]);
+  assert.equal(tot.optional, 210);
+  assert.ok(tot.unpriced >= 2);
+});
+test('open items flag under-sized rooms and vehicles for a group of 35', () => {
+  const t = trip();
+  t.adults = 35;
+  t.stops[0].services = [T.newService(0, 'transfer', 'Van', 't-london-mercedes-benz-v-class')];
+  const items = T.openItems(t).join('|');
+  assert.match(items, /sleep 2 of 35/);
+  assert.match(items, /seats 7/);
+});
+test('references are sequential', () => {
+  const s = { seq: 0 };
+  assert.equal(nextRef(s), 'ATL-2027-00001');
+  assert.equal(nextRef(s), 'ATL-2027-00002');
+});
+test('destination and service data has no dangling references', () => {
+  for (const c of COUNTRIES) {
+    assert.ok(c.cities.length, c.slug);
+    c.nearby.forEach((n) => assert.ok(countryBySlug(n), `${c.slug} nearby ${n}`));
+    c.itineraries.forEach((i) => i.route.forEach((r) => assert.ok(cityBySlug(r), `${c.slug} route ${r}`)));
+  }
+  SERVICE_GROUPS.forEach((g) => g.cities.forEach((x) => assert.ok(cityBySlug(x), x)));
+  assert.equal(new Set(CITIES.map((c) => c.slug)).size, CITIES.length);
+});
