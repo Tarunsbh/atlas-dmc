@@ -397,3 +397,7 @@ details.faq{scroll-margin-top:100px}
 @media (max-width:480px){.table-scroll table{font-size:.8rem}.table-scroll th,.table-scroll td{padding:8px 6px;overflow-wrap:anywhere}}
 .consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--white);border:var(--line);padding:14px 18px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
 .consent p{margin:0}
+/* iOS gives date inputs a fixed native width that overflows narrow grid columns */
+input[type="date"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:48px;text-align:left}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
+.stop-grid>*,.trip-setup>*{min-width:0}

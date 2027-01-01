@@ -31,15 +31,15 @@ const indexed = [];
 const clip = (s) => (s.length <= 160 ? s : `${s.slice(0, 157).replace(/\s+\S*$/, '')}…`);
 // Short one-line descriptions get the audience added, so search snippets say who the page is for.
 const fuller = (s) => (s.length < 70 ? `${s} For travel agents and tour operators planning Europe.` : s);
-const pub = (path, title, desc, body) => {
+const pub = (path, title, desc, body, keywords) => {
   if (path !== '/404.html' && path !== '/privacy/') indexed.push(path);
-  write(path, { title, desc: clip(fuller(desc)), body, scripts: ['forms'] });
+  write(path, { title, desc: clip(fuller(desc)), body, scripts: ['forms'], keywords });
 };
 
 pub('/', 'Home', 'B2B European DMC for travel agents and tour operators: hotels, transfers, coaches, guides, FIT and group programmes across the UK, Europe and Scandinavia.', P.home());
 write('/packages/', { title: 'Holiday packages', desc: 'Customisable European holiday packages for travel agents, with an instant indicative estimate.', body: P.packagesPage(), scripts: ['forms', 'packages'] });
 indexed.push('/packages/');
-pub('/europe-dmc-for-indian-travel-agents/', 'Europe DMC for Indian travel agents', 'B2B Europe and UK ground arrangements for Indian travel agents: hotels, coaches, transfers, guides, meals and Schengen visa planning. Request a proposal.', P.indiaPage());
+pub('/europe-dmc-for-indian-travel-agents/', 'Europe DMC for Indian travel agents', 'B2B Europe and UK ground arrangements for Indian travel agents: hotels, coaches, transfers, guides, meals and Schengen visa planning. Request a proposal.', P.indiaPage(), 'Europe DMC for Indian travel agents, Europe B2B packages from India, Europe group tour DMC India, Schengen group travel India, Switzerland DMC for Indian agents');
 pub('/visa/', 'Schengen and UK visa help for agents', 'Schengen and UK visitor visa assistance for travel agents: fees, timing and documents.', P.visaPage());
 pub('/destinations/', 'European destinations', 'Explore 15 European countries and their cities with Atlas DMC.', P.destinationsIndex());
 for (const c of COUNTRIES) pub(`/destinations/${c.slug}/`, `${c.name} DMC for travel agents`, `${c.tagline}. B2B ground handling in ${c.name}.`, P.countryPage(c));
@@ -85,9 +85,12 @@ const PORTAL = [
   ['booking-requests', 'Booking requests', 'Everything you have submitted, with its current status.', 'requests'],
 ];
 for (const [key, title, intro, script] of PORTAL) write(`/partners/${key}/`, { title, desc: `${title}: partner portal demonstration.`, portal: true, bodyClass: 'portal', body: A.shell(key, title, intro), scripts: [script] });
-writeFileSync(join(dist, 'llms.txt'), `# Atlas DMC\n\nB2B destination management for travel agents and tour operators: UK, Europe and Scandinavia. Website prices are indicative; nothing is booked until confirmed in writing.\n\n- [For Indian travel agents](${SITE}/europe-dmc-for-indian-travel-agents/)\n- [Request a quotation](${SITE}/request-quote/)\n- [Group travel](${SITE}/group-travel/)\n- [Visa assistance](${SITE}/visa/)\n- [Destinations](${SITE}/destinations/)\n`);
+writeFileSync(join(dist, 'llms.txt'), `# Atlas DMC\n\nB2B destination management for travel agents and tour operators: UK, Europe and Scandinavia. Website prices are indicative; nothing is booked until confirmed in writing.\n\n- [For Indian travel agents](${SITE}/europe-dmc-for-indian-travel-agents/)\n- [Request a quotation](${SITE}/request-quote/)\n- [Group travel](${SITE}/group-travel/)\n- [Visa assistance](${SITE}/visa/)\n- [Destinations](${SITE}/destinations/)\n${COUNTRIES.map((c) => `- [${c.name} DMC](${SITE}/destinations/${c.slug}/): ${c.tagline}\n`).join('')}\n## Guides\n${ARTICLES.map((a) => `- [${a.title}](${SITE}/insights/${a.slug}/): ${a.desc}\n`).join('')}`);
+// IndexNow proves ownership with a public key file; the workflow then tells Bing which pages changed.
+const INDEXNOW_KEY = '7f3c9a1e5b8d4c2f9e6a0b1d3c5e7f90';
+writeFileSync(join(dist, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 if (process.env.DEMO !== '1') {
-  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((p) => `<url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 }
 // Hosting under a subfolder (GitHub Pages project sites): BASE_PATH=/repo-name node build.mjs

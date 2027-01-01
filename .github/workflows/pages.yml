@@ -33,3 +33,12 @@ jobs:
           path: dist
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow (Bing and others)
+        continue-on-error: true
+        run: |
+          KEY=7f3c9a1e5b8d4c2f9e6a0b1d3c5e7f90
+          BASE="${{ steps.pages.outputs.base_url }}"
+          URLS=$(grep -o '<loc>[^<]*' dist/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -sc .)
+          HOST=$(echo "$BASE" | awk -F/ '{print $3}')
+          curl -sS -w '\nIndexNow HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
+            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"$BASE/$KEY.txt\",\"urlList\":$URLS}"

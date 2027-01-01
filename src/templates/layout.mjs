@@ -69,11 +69,21 @@ export const SITE = (process.env.SITE_URL || 'https://tarunsbh.github.io/atlas-d
 const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 const text = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
 
+const keywordsFor = (title, path) => {
+  if (path === '/') return 'Europe DMC, destination management company Europe, B2B travel supplier, DMC for travel agents, Europe ground handling, group tour DMC';
+  const place = path.match(/^\/destinations\/(?:[^/]+\/)?([^/]+)\/$/)?.[1];
+  if (place) { const n = title.replace(/ DMC.*$/, ''); return `${n} DMC, ${n} ground handling, ${n} tour operator for agents, ${n} B2B packages, ${n} group travel`; }
+  return `${title}, Europe DMC, B2B travel, travel agents`;
+};
+
 // Structured data is built only from what the page visibly shows.
 function structured(path, body, article) {
   const out = [];
   if (article) out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.desc, datePublished: '2026-12-31', dateModified: '2026-12-31', mainEntityOfPage: `${SITE}${path}`, author: { '@type': 'Organization', name: COMPANY.name }, publisher: { '@type': 'Organization', name: COMPANY.name } });
-  if (path === '/') {
+  const service = path.match(/^\/(destinations|services)\/.+|^\/(hotels|transportation|experiences|group-travel|visa|europe-dmc-for-indian-travel-agents)\/$/);
+  const h1 = body.match(/<h1[^>]*>(.*?)<\/h1>/s);
+  if (service && h1) out.push({ '@context': 'https://schema.org', '@type': 'Service', name: text(h1[1]), url: `${SITE}${path}`, serviceType: 'Destination management for the travel trade', provider: { '@id': `${SITE}/#organisation` }, audience: { '@type': 'BusinessAudience', audienceType: 'Travel agents and tour operators' } });
+  {
     out.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE}/#organisation`, name: COMPANY.name, url: `${SITE}/`,
       logo: `${SITE}/assets/img/brand/mark.svg`, ...(COMPANY.email && { email: COMPANY.email }), ...(COMPANY.phone && { telephone: COMPANY.phone }),
       description: 'B2B European destination management company for travel agents and tour operators.', areaServed: COUNTRIES.map((c) => c.name) });
@@ -86,7 +96,7 @@ function structured(path, body, article) {
   return out.map(ld).join('');
 }
 
-export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '', article }) {
+export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '', article, keywords }) {
   const full = path === '/' ? 'Europe DMC for Travel Agents & Tour Operators | Atlas DMC' : (title.length > 53 ? title : `${title} | Atlas DMC`);
   const hidden = portal || path === '/404.html' || path === '/privacy/';
   const image = body.match(/src="(\/assets\/img\/(?:photo|fleet)\/[^"]+)"/)?.[1] || '/assets/img/photo/hero-960.jpg';
@@ -97,12 +107,15 @@ export function page({ path, title, desc, body, scripts = [], portal = false, bo
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="keywords" content="${esc(keywords || keywordsFor(title, path))}">
+<meta name="author" content="Atlas DMC">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Atlas DMC">
-<meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${SITE}${image}"><meta property="og:image:alt" content="${esc(title)}"><meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(full)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}${image}">
 ${hidden ? '' : `<link rel="canonical" href="${SITE}${path}"><meta property="og:url" content="${SITE}${path}">${structured(path, body, article)}`}
 ${path === '/' && SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(SITE_VERIFICATION)}">` : ''}
 <meta name="theme-color" content="#F5F1E8">
-${hidden ? '<meta name="robots" content="noindex">' : ''}
+<meta name="robots" content="${hidden ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
 <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/site.css">${portal ? '<link rel="stylesheet" href="/assets/css/portal.css">' : ''}

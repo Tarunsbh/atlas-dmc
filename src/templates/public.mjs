@@ -108,6 +108,9 @@ export function indiaPage() {
 ${enquirySection('', 'Request a proposal for your group')}`;
 }
 
+const answers = (title, list) => `<section class="section"><div class="wrap narrow"><h2>${title}</h2>${qa(list)}</div></section>`;
+const listed = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+
 export function visaPage() {
   const row = (v, apply, time) => `<article class="panel-box"><h2>${v.name}</h2><dl><dt>Adult fee</dt><dd>${v.currency} ${v.adult}</dd><dt>Child fee</dt><dd>${v.currency} ${v.child}${v.currency === 'EUR' ? ' (about ages 6–11; check the source)' : ''}</dd><dt>When to apply</dt><dd>${apply}</dd><dt>Usual decision</dt><dd>${time}</dd></dl><p><a href="${v.source}" rel="noopener">Official source</a></p></article>`;
   return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Visa']])}<h1>Visa assistance</h1><p class="lede">Document checklists, itinerary and accommodation letters and application timing for your clients. Our assistance fee is quoted on request. The visa decision rests with the authorities and cannot be guaranteed.</p></div></section>
@@ -185,7 +188,13 @@ ${CLAIMS_VERIFIED ? `<ul class="figures">${COMPANY.figures.map(([n, l]) => `<li>
 <div class="editorial-row">${ARTICLES.slice(0, 3).map((a) => `<a href="/insights/${a.slug}/"><p class="label">${a.topic}</p><h3>${a.title}</h3><p>${a.desc}</p></a>`).join('')}</div></div></section>
 
 ${cta('Your European destination partner starts here.', 'Register your agency to request net quotations and build programmes online.')}
-${enquirySection('', 'Speak to our destination team')}`;
+${enquirySection('', 'Speak to our destination team')}
+${answers('Europe DMC for travel agents: quick answers', [
+    ['What is a DMC?', 'A destination management company arranges services on the ground, such as hotels, transfers, coaches, guides and sightseeing, for travel agents and tour operators who sell the trip to their own clients.'],
+    ['Which countries does Atlas DMC take requests for?', `${listed(COUNTRIES.map((c) => c.name))}.`],
+    ['How does an agent get a quotation?', 'Send the route, dates, passenger numbers and hotel category through the <a href="/request-quote/">quote form</a>. A price applies only when it is given in writing.'],
+    ['Are the prices on this website final?', 'No. They are indicative estimates, not a quotation or live availability.'],
+  ])}`;
 }
 
 export function destinationsIndex() {
@@ -222,6 +231,12 @@ ${serviceStrip(['airport-transfers', 'local-guides', 'attractions', 'fit', 'git'
 <section class="section" id="itineraries"><div class="wrap">${head('Suggested itineraries', 'A starting point, not a fixed tour')}<div class="itins">${itinCards(c.itineraries)}</div>
 <div class="connect"><div><p class="label">Multi-country connections</p><p>${c.connections}</p></div><div><p class="label">Combine with</p><ul class="pill-links">${c.nearby.map((n) => `<li><a href="/destinations/${n}/">${countryBySlug(n).name}</a></li>`).join('')}</ul></div></div></div></section>
 ${c.slug === 'switzerland' ? `<section class="section"><div class="wrap narrow"><h2>Sample 6-day Switzerland programme for agents</h2><p>An illustrative outline to adapt. Timings, trains and mountain access are confirmed per date, and no price or availability is implied.</p><ol><li><b>Day 1:</b> arrive Zurich, transfer to Lucerne, lakeside walk.</li><li><b>Day 2:</b> Lucerne old town and a lake cruise.</li><li><b>Day 3:</b> mountain excursion from Lucerne, weather permitting.</li><li><b>Day 4:</b> scenic rail or road to Interlaken.</li><li><b>Day 5:</b> Jungfrau region day, with a lower-altitude alternative if cloud closes the view.</li><li><b>Day 6:</b> transfer to Zurich for departure.</li></ol></div></section>` : ''}
+${answers(`${c.name} DMC: quick answers`, [
+    [`What does a ${c.name} DMC arrange?`, `Ground services in ${c.name} for travel agents and tour operators: hotels, transfers, coaches, guides, sightseeing and group programmes, requested through one enquiry. Nothing is booked until confirmed in writing.`],
+    [`Which places in ${c.name} can be included?`, `${listed(c.cities.map((x) => x.name))}. Other places can be named in your request.`],
+    [`How does ${c.name} connect with a wider Europe trip?`, c.connections],
+    [`What should a ${c.name} group request cover?`, 'Dates, number of nights in each place, passenger numbers, rooming split, hotel category, meals and budget.'],
+  ])}
 ${enquirySection(c.name, `Plan ${c.name} for your clients`)}`;
 }
 
