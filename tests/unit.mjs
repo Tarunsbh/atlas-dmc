@@ -127,3 +127,32 @@ test('currency follows the time zone and converts from GBP', async () => {
   setRates({ INR: 'bad', USD: -1 });
   assert.equal(FX.INR, before);
 });
+
+test('crm: leads are saved once, formulas are neutralised and overdue follow-ups are emailed', () => {
+  const rows = [], mail = [], props = {};
+  const chain = new Proxy(function () {}, { get: () => chain, apply: () => chain });
+  const sheet = { setName: () => sheet, setFrozenRows() {}, appendRow: (r) => rows.push(r), getLastRow: () => rows.length, getDataRange: () => ({ getValues: () => rows }), getParent: () => ({ getUrl: () => 'sheet-url' }),
+    getRange: (a) => (typeof a === 'number' ? { getValues: () => rows.map((r) => r.slice(5, 7)), setFontWeight() {} } : { setDataValidation() {}, setNumberFormat() {} }) };
+  const book = { getSheets: () => [sheet], getSheetByName: () => sheet, insertSheet: () => ({ appendRow() {} }), getId: () => 'id' };
+  const gs = new Function('MailApp', 'Session', 'CacheService', 'ContentService', 'SpreadsheetApp', 'PropertiesService', 'LockService', 'ScriptApp', `${readFileSync(new URL('../google-apps-script/enquiries.gs', import.meta.url), 'utf8')}; return { doPost, setup, remindFollowUps };`)(
+    { getRemainingDailyQuota: () => 100, sendEmail: (...m) => mail.push(m) },
+    { getEffectiveUser: () => ({ getEmail: () => 'owner@example.com' }) },
+    { getScriptCache: () => ({ get() {}, put() {} }) },
+    { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => JSON.parse(t) }) },
+    { create: () => book, openById: () => book, newDataValidation: () => chain },
+    { getScriptProperties: () => ({ getProperty: (k) => props[k], setProperty: (k, v) => { props[k] = v; } }) },
+    { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    { getProjectTriggers: () => [], newTrigger: () => chain },
+  );
+  gs.setup();
+  const post = () => gs.doPost({ postData: { contents: JSON.stringify({ subject: 'Package ATL-2027-00002', fields: { Reference: 'ATL-2027-00002', email: 'sam@acme.example', Agency: '=HYPERLINK("x")', Package: 'Swiss', Adults: 2, Children: 1 } }) } });
+  post(); post();
+  assert.equal(rows.length, 2);
+  assert.deepEqual([rows[1][1], rows[1][6], rows[1][7], rows[1][12], rows[1][13]], ['New', 'Package request', `'=HYPERLINK("x")`, 'Swiss', '3']);
+  mail.length = 0;
+  gs.remindFollowUps();
+  assert.equal(mail.length, 0);
+  rows[1][2] = new Date(0);
+  gs.remindFollowUps();
+  assert.equal(mail[0][1], '1 Atlas DMC follow-ups due');
+});
