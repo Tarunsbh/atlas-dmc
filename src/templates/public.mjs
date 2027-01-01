@@ -5,7 +5,7 @@ import { COMPANY, CLAIMS_VERIFIED, contactLinks, PHOTO_RIGHTS_CONFIRMED } from '
 import { GUIDES, ENTRY } from '../content/guides.mjs';
 import { ARTICLES } from '../content/articles.mjs';
 import { img, esc } from './layout.mjs';
-import { ENQUIRY_URL } from '../assets/js/config.js';
+import { ENQUIRY_URL, ANALYTICS_ID } from '../assets/js/config.js';
 import { PACKAGES, VISA, nightsOf, duration } from '../assets/js/data/packages.js';
 import { defaultChoice, quote } from '../assets/js/quote.js';
 import { productById } from '../assets/js/data/products.js';
@@ -45,9 +45,9 @@ ${field('email', 'Business email', { type: 'email', required: true, attrs: 'auto
 ${field('phone', 'Phone or WhatsApp', { type: 'tel', attrs: 'autocomplete="tel" placeholder="+44 20 0000 0000"' })}
 ${field('country', 'Country', { attrs: 'autocomplete="country-name"' })}
 ${field('destinations', 'Destinations or route', { required: true, value: context, attrs: 'data-autocomplete="multi" autocomplete="off"' })}
-${field('travellers', 'Passengers', { type: 'number', required: true, attrs: 'min="1" max="500" inputmode="numeric"' })}
-${field('start', 'Arrival date', { type: 'date', required: true, attrs: 'data-future' })}
-${field('end', 'Departure date', { type: 'date', required: true, attrs: 'data-future data-after="start"' })}
+${field('travellers', 'Passengers', { type: 'number', attrs: 'min="1" max="500" inputmode="numeric"' })}
+${field('start', 'Arrival date', { type: 'date', attrs: 'data-future' })}
+${field('end', 'Departure date', { type: 'date', attrs: 'data-future data-after="start"' })}
 ${field('notes', 'Additional requirements', { type: 'textarea', wide: true, hint: 'Do not include passport numbers or health details.' })}
 </div>
 <details class="more-fields"${full ? ' open' : ''}><summary>Rooms, hotel category, services and budget</summary><div class="fields">${moreFields()}</div></details>
@@ -91,12 +91,35 @@ ${field('agency', 'Agency name', { required: true })}${field('contact', 'Your na
 <section class="section tint"><div class="wrap">${[...new Set(PACKAGES.map(nightsOf))].sort((x, y) => x - y).map((n) => `<h2>${duration(n)} packages</h2>${packageCards(PACKAGES.filter((p) => nightsOf(p) === n))}`).join('')}</div></section>`;
 }
 
+const qa = (list) => `<div class="qa">${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }).replace(/</g, '\\u003c')}</script>`;
+const CASCADE = 'https://www.eeas.europa.eu/delegations/india/european-union-adopts-more-favourable-schengen-visa-rules-indians_en';
+
+export function indiaPage() {
+  return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['For Indian travel agents']])}<h1>Europe DMC for Indian travel agents</h1><p class="lede">Send us the route and the group, and ask for hotels, transfers, coaches, guides and meals across the UK and Europe as one written B2B proposal.</p><div class="btns"><a class="btn btn-accent" href="#enquire">Request a proposal</a><a class="btn btn-line" href="/packages/">See sample packages in INR</a></div></div></section>
+<section class="section"><div class="wrap intro-grid"><div><h2>What to put in your request</h2><ul class="ticks"><li>Cities in order, travel month and number of nights</li><li>Adults, children with ages, and rooming split</li><li>Meal needs: vegetarian, Jain, halal or Indian dinners, and on which days</li><li>Hotel category and how far from the centre is acceptable</li><li>Visa status of the travellers and the date the group must be named</li><li>Budget per person in INR, and whether it includes flights</li></ul></div>
+<div><h2>Planning points for Indian groups</h2><p>School holidays in May and June are a common family travel window and fall in a busy European season, so ask early about rooms, coach availability and timed attraction tickets.</p><p>Vegetarian and Jain meals need to be named precisely and confirmed with each restaurant. Triple rooms and extra beds vary by property and are often smaller than expected.</p><p>A coach day is limited by drivers' hours rules, so long sightseeing days followed by a late dinner need checking before you sell them.</p></div></div></section>
+<section class="section tint"><div class="wrap narrow"><h2>Common routes to start from</h2><p>These are outlines, not fixed departures or confirmed availability.</p><ul class="ticks"><li><a href="/destinations/switzerland/">Switzerland</a>: Zurich, Lucerne and Interlaken with mountain excursions</li><li><a href="/destinations/france/">France</a> and Switzerland: Paris, then rail or road to the lakes</li><li><a href="/destinations/italy/">Italy</a>: Venice, Florence and Rome</li><li><a href="/destinations/united-kingdom/">United Kingdom</a> with Paris: London and Paris by train</li></ul></div></section>
+<section class="section"><div class="wrap narrow"><h2>Questions from agents in India</h2>${qa([
+    ['How early should a Schengen application be made?', 'Applications can be lodged up to 6 months before travel and should be lodged at least 15 days before. In the busy season, appointment availability can be the real limit, so plan several weeks earlier.'],
+    ['Can frequent travellers from India get multiple-entry Schengen visas?', `The EU adopted more favourable rules for Indian nationals living in India in April 2024: a two-year multiple-entry visa can follow two visas lawfully used in the previous three years, subject to passport validity. <a href="${CASCADE}" rel="noopener">EU delegation to India</a>.`],
+    ['Are your website prices final?', 'No. Package prices on this website are indicative estimates. A price applies only when it is given in a written quotation for your dates.'],
+    ['Does an enquiry hold rooms or seats?', 'No. Nothing is booked or held until it is confirmed to you in writing.'],
+  ])}</div></section>
+${enquirySection('', 'Request a proposal for your group')}`;
+}
+
 export function visaPage() {
   const row = (v, apply, time) => `<article class="panel-box"><h2>${v.name}</h2><dl><dt>Adult fee</dt><dd>${v.currency} ${v.adult}</dd><dt>Child fee</dt><dd>${v.currency} ${v.child}${v.currency === 'EUR' ? ' (about ages 6–11; check the source)' : ''}</dd><dt>When to apply</dt><dd>${apply}</dd><dt>Usual decision</dt><dd>${time}</dd></dl><p><a href="${v.source}" rel="noopener">Official source</a></p></article>`;
   return `<section class="page-head"><div class="wrap">${crumbs([['Home', '/'], ['Visa']])}<h1>Visa assistance</h1><p class="lede">Document checklists, itinerary and accommodation letters and application timing for your clients. Our assistance fee is quoted on request. The visa decision rests with the authorities and cannot be guaranteed.</p></div></section>
 <section class="section tight"><div class="wrap duo">${row(VISA.schengen, '15 days to 6 months before travel', '15 days, up to 45')}${row(VISA.uk, 'Up to 3 months before travel', 'About 3 weeks')}</div></section>
 <section class="section tight"><div class="wrap duo"><div><h2>Schengen entry systems</h2><p>${ENTRY.schengen}</p></div><div><h2>UK entry</h2><p>${ENTRY.uk}</p></div></div></section>
 <section class="section tint"><div class="wrap intro-grid"><div><h2>Usual documents</h2><ul class="ticks"><li>Passport valid beyond the trip, with blank pages</li><li>Application form and photographs</li><li>Itinerary, hotel and travel reservations</li><li>Proof of funds and employment or business</li><li>Travel medical insurance (required for Schengen)</li></ul></div><div><h2>Check before you apply</h2><p>Requirements depend on nationality, residence and purpose. Some nationalities need no visa, or an electronic authorisation instead. Fees checked ${VISA.checked} and can change.</p></div></div></section>
+<section class="section"><div class="wrap narrow"><h2>Agent questions</h2>${qa([
+    ['When should a Schengen visa application be made?', 'No earlier than 6 months and no later than 15 days before travel. Allow extra time for appointments in the busy season.'],
+    ['Can you guarantee a visa?', 'No. The decision rests with the consulate or immigration authority.'],
+    ['What can you help with?', 'Document checklists, itinerary and accommodation letters and application timing. The assistance fee is quoted on request.'],
+    ['Do all travellers need the same documents?', 'Not necessarily. Requirements depend on nationality, residence and purpose, so check each traveller.'],
+  ])}</div></section>
 ${enquirySection('', 'Ask for visa assistance')}`;
 }
 
@@ -198,6 +221,7 @@ ${planning(c)}
 ${serviceStrip(['airport-transfers', 'local-guides', 'attractions', 'fit', 'git'])}</div></section>
 <section class="section" id="itineraries"><div class="wrap">${head('Suggested itineraries', 'A starting point, not a fixed tour')}<div class="itins">${itinCards(c.itineraries)}</div>
 <div class="connect"><div><p class="label">Multi-country connections</p><p>${c.connections}</p></div><div><p class="label">Combine with</p><ul class="pill-links">${c.nearby.map((n) => `<li><a href="/destinations/${n}/">${countryBySlug(n).name}</a></li>`).join('')}</ul></div></div></div></section>
+${c.slug === 'switzerland' ? `<section class="section"><div class="wrap narrow"><h2>Sample 6-day Switzerland programme for agents</h2><p>An illustrative outline to adapt. Timings, trains and mountain access are confirmed per date, and no price or availability is implied.</p><ol><li><b>Day 1:</b> arrive Zurich, transfer to Lucerne, lakeside walk.</li><li><b>Day 2:</b> Lucerne old town and a lake cruise.</li><li><b>Day 3:</b> mountain excursion from Lucerne, weather permitting.</li><li><b>Day 4:</b> scenic rail or road to Interlaken.</li><li><b>Day 5:</b> Jungfrau region day, with a lower-altitude alternative if cloud closes the view.</li><li><b>Day 6:</b> transfer to Zurich for departure.</li></ol></div></section>` : ''}
 ${enquirySection(c.name, `Plan ${c.name} for your clients`)}`;
 }
 
@@ -234,6 +258,7 @@ export function groupPage(g) {
 ${isT ? `<section class="section tint"><div class="wrap">${head('Fleet', CLAIMS_VERIFIED ? 'Vehicles we operate' : 'Vehicle types you can request', 'Vehicle models and configurations are subject to availability. A similar category may be provided according to destination and operational requirements.')}<div class="fleet-grid">${FLEET.map((f) => `<article>${PHOTO_RIGHTS_CONFIRMED ? img(`fleet:${f.slug}`, f.name) : ''}<h3>${f.name}</h3><p class="label">${f.type} · up to ${f.seats} passengers</p><p>${f.note}</p><a class="arrow" href="/partners/transfers/?vehicle=${f.slug}">Select this vehicle</a></article>`).join('')}</div></div></section>` : ''}
 ${g.slug === 'experiences' ? activitiesByCity() : ''}
 ${g.slug === 'programmes' ? `<section class="section sage"><div class="wrap">${head('Group planning', 'What to send us for a group quotation')}<ol class="steps">${[['Numbers and rooming', 'Passengers, twin, single and triple split, tour-leader rooms.'], ['Route and dates', 'Cities in order, nights, flight or rail arrival details.'], ['On the road', 'Coach days, guide languages, meals and dietary needs.'], ['Budget', 'Hotel category, target price per person and currency.']].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol><a class="btn" href="/partners/itinerary-builder/?sample=group">Start a 35-passenger example</a></div></section>` : ''}
+${g.slug === 'programmes' ? `<section class="section"><div class="wrap narrow"><h2>Example group quotation request</h2><p>A made-up brief showing the level of detail that gets a usable coach and hotel quotation.</p><ul class="ticks"><li>36 adults and 4 children (ages 8 to 11), 2 tour leaders</li><li>Paris 3 nights, Lucerne 2 nights, Venice 2 nights, second half of May</li><li>18 twin, 3 triple, 1 double, 2 singles for leaders</li><li>4-star, outside the historic centre acceptable if coach access is easy</li><li>Breakfast daily, Indian vegetarian dinner on 5 nights</li><li>One coach for the route; luggage about 45 large cases</li></ul></div></section>` : ''}
 <section class="section tight"><div class="wrap"><p class="label">Destinations for this service</p><ul class="pill-links">${g.cities.map((s) => `<li><a href="${cityBySlug(s).url}">${cityBySlug(s).name}</a></li>`).join('')}</ul></div></section>
 ${enquirySection('', `${g.nav} enquiry`)}`;
 }
@@ -278,9 +303,9 @@ export function quotePage() {
 }
 
 export function privacyPage() {
-  return `<section class="page-head"><div class="wrap narrow">${crumbs([['Home', '/'], ['Prototype notice']])}<h1>Prototype &amp; data notice</h1>
-<p>This is a frontend demonstration. ${sends ? 'When you submit an enquiry or partner application, the details you typed are sent to Atlas DMC by email using Google Apps Script and Gmail, and an acknowledgement is sent to the address you give. Logins, itineraries and status changes are not sent.' : 'No enquiry, registration or login is transmitted to Atlas DMC or anyone else.'} A copy is kept in this browser’s local storage so the journeys can be shown, and passwords are never stored or sent.</p>
-<p>The currency shown is guessed from your device’s time zone, and you can change it. Exchange rates are requested from frankfurter.dev, which receives your IP address as any website does. Converted prices are approximate.</p>
+  return `<section class="page-head"><div class="wrap narrow">${crumbs([['Home', '/'], ['Privacy notice']])}<h1>Privacy &amp; data notice</h1>
+<p>${sends ? 'When you submit an enquiry or partner application, the details you typed are sent to Atlas DMC by email using Google Apps Script and Gmail, and an acknowledgement is sent to the address you give. Logins, itineraries and status changes are not sent.' : 'No enquiry, registration or login is transmitted to Atlas DMC or anyone else.'} A copy is kept in this browser’s local storage so the journeys can be shown, and passwords are never stored or sent. The partner portal is a demonstration: logins, itineraries and status changes there are not sent.</p>
+${ANALYTICS_ID ? '<p>If you accept analytics, Google Analytics records pages visited and whether an enquiry was sent, using cookies. Form contents are not sent to it. You can decline and the site works the same.</p>\n' : ''}<p>The currency shown is guessed from your device’s time zone, and you can change it. Exchange rates are requested from frankfurter.dev, which receives your IP address as any website does. Converted prices are approximate.</p>
 <p>Products, rates, properties and statuses in the partner portal are demonstration data, not offers or live availability.</p>
 <p><button class="btn btn-line" data-reset>Clear demonstration data from this browser</button></p></div></section>`;
 }

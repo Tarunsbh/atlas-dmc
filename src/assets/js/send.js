@@ -11,6 +11,7 @@ export async function deliver(subject, fields) {
     // text/plain avoids a CORS preflight, which Apps Script cannot answer.
     const res = await fetch(ENQUIRY_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ subject, fields: filled }), signal: AbortSignal.timeout(20000) });
     const out = await res.json();
+    if (out.success) globalThis.gtag?.('event', 'generate_lead', { page_path: globalThis.location?.pathname });
     return out.success ? (out.acknowledged ? 'acknowledged' : 'sent') : 'failed';
   } catch {
     return 'failed';

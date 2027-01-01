@@ -2,6 +2,7 @@ import { COUNTRIES, REGIONS, cityBySlug } from '../assets/js/data/destinations.j
 import { SERVICE_GROUPS } from '../assets/js/data/services.js';
 import { CURRENCIES } from '../assets/js/util.js';
 import { COMPANY, contactLinks, PHOTO_RIGHTS_CONFIRMED } from '../assets/js/data/company.js';
+import { SITE_VERIFICATION } from '../assets/js/config.js';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -58,10 +59,10 @@ const footer = () => `<footer class="site-footer"><div class="wrap footer-grid">
 <p>${contactLinks('<br>')}</p></div>
 <div><p class="label">Destinations</p>${['united-kingdom', 'france', 'switzerland', 'italy', 'germany', 'norway'].map((s) => `<a href="/destinations/${s}/">${COUNTRIES.find((c) => c.slug === s).name}</a>`).join('')}<a href="/destinations/">View all</a></div>
 <div><p class="label">Services</p>${SERVICE_GROUPS.map((g) => `<a href="${g.url}">${g.name}</a>`).join('')}</div>
-<div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/faq/">FAQ</a><a href="/glossary/">Glossary</a><a href="/insights/">Insights</a><a href="/resources/">Resources</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
+<div><p class="label">Partners</p><a href="/become-a-partner/">Become a Partner</a><a href="/partners/login/">Partner Login</a><a href="/request-quote/">Request a Quote</a><a href="/europe-dmc-for-indian-travel-agents/">For Indian Agents</a><a href="/faq/">FAQ</a><a href="/glossary/">Glossary</a><a href="/insights/">Insights</a><a href="/resources/">Resources</a><a href="/about/">About Us</a><a href="/contact/">Contact</a></div>
 </div>
 <div class="wrap footer-base">
-<p><a href="/photo-credits/">Photography credits</a> <a href="/privacy/">Prototype &amp; data notice</a></p></div></footer>`;
+<p><a href="/photo-credits/">Photography credits</a> <a href="/privacy/">Privacy &amp; data notice</a></p></div></footer>`;
 
 // Search engines need absolute addresses. The Pages workflow sets SITE_URL; change the default with a custom domain.
 export const SITE = (process.env.SITE_URL || 'https://tarunsbh.github.io/atlas-dmc').replace(/\/+$/, '');
@@ -86,7 +87,7 @@ function structured(path, body, article) {
 }
 
 export function page({ path, title, desc, body, scripts = [], portal = false, bodyClass = '', article }) {
-  const full = path === '/' ? 'European DMC for Travel Agents & Tour Operators | Atlas DMC' : `${title} | Atlas DMC`;
+  const full = path === '/' ? 'Europe DMC for Travel Agents & Tour Operators | Atlas DMC' : (title.length > 53 ? title : `${title} | Atlas DMC`);
   const hidden = portal || path === '/404.html' || path === '/privacy/';
   const image = body.match(/src="(\/assets\/img\/(?:photo|fleet)\/[^"]+)"/)?.[1] || '/assets/img/photo/hero-960.jpg';
   return `<!doctype html>
@@ -99,6 +100,7 @@ export function page({ path, title, desc, body, scripts = [], portal = false, bo
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Atlas DMC">
 <meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
 ${hidden ? '' : `<link rel="canonical" href="${SITE}${path}"><meta property="og:url" content="${SITE}${path}">${structured(path, body, article)}`}
+${path === '/' && SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(SITE_VERIFICATION)}">` : ''}
 <meta name="theme-color" content="#F5F1E8">
 ${hidden ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">

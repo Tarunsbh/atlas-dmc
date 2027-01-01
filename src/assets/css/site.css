@@ -395,3 +395,5 @@ details.faq{scroll-margin-top:100px}
 .more-fields summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--jade)}
 .editorial-row .label{margin-bottom:6px}
 @media (max-width:480px){.table-scroll table{font-size:.8rem}.table-scroll th,.table-scroll td{padding:8px 6px;overflow-wrap:anywhere}}
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--white);border:var(--line);padding:14px 18px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.consent p{margin:0}

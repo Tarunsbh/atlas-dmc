@@ -4,6 +4,7 @@ import { load, setCurrency } from './store.js';
 import { refreshRates } from './rates.js';
 import { COUNTRIES, CITIES } from './data/destinations.js';
 import { reset } from './store.js';
+import './analytics.js';
 
 /* mega menus: pointer hover plus explicit toggle button for keyboard and touch */
 const megas = $$('.has-mega');

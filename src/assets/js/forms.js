@@ -34,12 +34,12 @@ document.addEventListener('submit', async (e) => {
     let ref;
     update((s) => {
       ref = nextRef(s);
-      s.requests.unshift({ id: uid(), ref, status: 'Submitted', submitted: new Date().toISOString(), source: 'Website enquiry', title: v.destinations, start: v.start, end: v.end, pax: +v.travellers, data: v, lines: [], history: [['Submitted', new Date().toISOString()]] });
+      s.requests.unshift({ id: uid(), ref, status: 'Submitted', submitted: new Date().toISOString(), source: 'Website enquiry', title: v.destinations, start: v.start, end: v.end, pax: +v.travellers || 0, data: v, lines: [], history: [['Submitted', new Date().toISOString()]] });
     });
     const subject = `Enquiry ${ref}: ${v.destinations}`;
     const fields = { Reference: ref, Agency: v.agency, Contact: v.contact, email: v.email, Phone: v.phone, Country: v.country, Destinations: v.destinations, Passengers: v.travellers, Adults: v.adults, Children: v.children, Rooms: v.rooms, 'Hotel category': v.stars, 'Travel type': v.travelType, Services: v.services, Budget: v.budget, Arrival: v.start, Departure: v.end, Requirements: v.notes, Page: location.pathname };
     const result = await send(subject, fields);
-    showSuccess(form, `<p class="label">Enquiry recorded</p><p class="ref">${ref}</p><p><strong>Status: Submitted.</strong> This is not a booking or a confirmation.</p><p>${esc(v.destinations)} · ${esc(v.travellers)} passengers · ${fmtDate(v.start)} to ${fmtDate(v.end)}</p>${deliveryNotice(result)}<p><a class="btn btn-line" href="/partners/booking-requests/">Track it in the demo portal</a></p>`);
+    showSuccess(form, `<p class="label">Enquiry recorded</p><p class="ref">${ref}</p><p><strong>Status: Submitted.</strong> This is not a booking or a confirmation.</p><p>${[esc(v.destinations), v.travellers && `${esc(v.travellers)} passengers`, (v.start || v.end) && `${fmtDate(v.start)} to ${fmtDate(v.end)}`].filter(Boolean).join(' · ')}</p>${deliveryNotice(result)}<p><a class="btn btn-line" href="/partners/booking-requests/">Track it in the demo portal</a></p>`);
     wireResend(document, subject, fields);
   }
 

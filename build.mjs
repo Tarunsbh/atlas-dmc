@@ -29,32 +29,35 @@ const creditsFile = join(root, 'src/credits.json');
 const credits = existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, 'utf8')) : [];
 const indexed = [];
 const clip = (s) => (s.length <= 160 ? s : `${s.slice(0, 157).replace(/\s+\S*$/, '')}…`);
+// Short one-line descriptions get the audience added, so search snippets say who the page is for.
+const fuller = (s) => (s.length < 70 ? `${s} For travel agents and tour operators planning Europe.` : s);
 const pub = (path, title, desc, body) => {
   if (path !== '/404.html' && path !== '/privacy/') indexed.push(path);
-  write(path, { title, desc: clip(desc), body, scripts: ['forms'] });
+  write(path, { title, desc: clip(fuller(desc)), body, scripts: ['forms'] });
 };
 
 pub('/', 'Home', 'B2B European DMC for travel agents and tour operators: hotels, transfers, coaches, guides, FIT and group programmes across the UK, Europe and Scandinavia.', P.home());
 write('/packages/', { title: 'Holiday packages', desc: 'Customisable European holiday packages for travel agents, with an instant indicative estimate.', body: P.packagesPage(), scripts: ['forms', 'packages'] });
 indexed.push('/packages/');
-pub('/visa/', 'Visa assistance', 'Schengen and UK visitor visa assistance for travel agents: fees, timing and documents.', P.visaPage());
+pub('/europe-dmc-for-indian-travel-agents/', 'Europe DMC for Indian travel agents', 'B2B Europe and UK ground arrangements for Indian travel agents: hotels, coaches, transfers, guides, meals and Schengen visa planning. Request a proposal.', P.indiaPage());
+pub('/visa/', 'Schengen and UK visa help for agents', 'Schengen and UK visitor visa assistance for travel agents: fees, timing and documents.', P.visaPage());
 pub('/destinations/', 'European destinations', 'Explore 15 European countries and their cities with Atlas DMC.', P.destinationsIndex());
 for (const c of COUNTRIES) pub(`/destinations/${c.slug}/`, `${c.name} DMC for travel agents`, `${c.tagline}. B2B ground handling in ${c.name}.`, P.countryPage(c));
 for (const c of CITIES) pub(c.url, `${c.name} DMC for travel agents`, `${c.intro} B2B arrangements in ${c.name}.`, P.cityPage(c));
 pub('/services/', 'Services', 'Hotels, transportation, experiences and travel programmes for the travel trade.', P.servicesIndex());
-for (const g of SERVICE_GROUPS) pub(g.url, `${g.name} for travel agents`, `${g.intro} B2B service across Europe from Atlas DMC.`, P.groupPage(g));
+for (const g of SERVICE_GROUPS) pub(g.url, g.slug === 'programmes' ? 'Europe group tour DMC and coach quotations' : `${g.name} for travel agents`, `${g.intro} B2B service across Europe from Atlas DMC.`, P.groupPage(g));
 for (const s of ALL_SERVICES) pub(s.url, s.name, `${s.summary} B2B service from Atlas DMC.`, P.servicePage(s));
 pub('/become-a-partner/', 'Become a Partner', 'Apply to become an Atlas DMC trade partner: a trade-only European DMC for travel agencies and tour operators.', P.partnerPage());
 pub('/about/', 'About Us', 'About Atlas DMC, a B2B European destination management company serving travel agents and tour operators.', P.aboutPage());
 pub('/contact/', 'Contact', 'Contact the Atlas DMC destination team about European hotels, transfers, coaches, guides and group programmes.', P.contactPage());
-pub('/request-quote/', 'Request a Quote', 'Travel agents and tour operators: request a B2B quotation for European FIT, group and MICE programmes.', P.quotePage());
-pub('/privacy/', 'Prototype and data notice', 'How this demonstration handles data.', P.privacyPage());
+pub('/request-quote/', 'Request a B2B Europe quotation', 'Travel agents and tour operators: request a B2B quotation for European FIT, group and MICE programmes.', P.quotePage());
+pub('/privacy/', 'Privacy and data notice', 'How Atlas DMC handles the details you send through this website.', P.privacyPage());
 pub('/photo-credits/', 'Photography credits', 'Image sources, photographers and licences for the photography on the Atlas DMC website.', P.creditsPage(credits));
 pub('/404.html', 'Page not found', 'Page not found.', P.notFound());
 
 const know = (path, title, desc, body, extra) => {
   indexed.push(path);
-  write(path, { title, desc: clip(desc), body, scripts: ['knowledge'], ...extra });
+  write(path, { title, desc: clip(fuller(desc)), body, scripts: ['knowledge'], ...extra });
 };
 know('/knowledge/', 'Knowledge centre', 'FAQ, glossary, guides and templates for travel agents and tour operators planning European programmes.', K.knowledgeHub());
 know('/faq/', 'B2B travel FAQ', 'Searchable answers on DMCs, quotations, bookings, payments, transport, hotels and groups.', K.faqHub());
@@ -82,15 +85,16 @@ const PORTAL = [
   ['booking-requests', 'Booking requests', 'Everything you have submitted, with its current status.', 'requests'],
 ];
 for (const [key, title, intro, script] of PORTAL) write(`/partners/${key}/`, { title, desc: `${title}: partner portal demonstration.`, portal: true, bodyClass: 'portal', body: A.shell(key, title, intro), scripts: [script] });
+writeFileSync(join(dist, 'llms.txt'), `# Atlas DMC\n\nB2B destination management for travel agents and tour operators: UK, Europe and Scandinavia. Website prices are indicative; nothing is booked until confirmed in writing.\n\n- [For Indian travel agents](${SITE}/europe-dmc-for-indian-travel-agents/)\n- [Request a quotation](${SITE}/request-quote/)\n- [Group travel](${SITE}/group-travel/)\n- [Visa assistance](${SITE}/visa/)\n- [Destinations](${SITE}/destinations/)\n`);
 if (process.env.DEMO !== '1') {
   writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 }
 // Hosting under a subfolder (GitHub Pages project sites): BASE_PATH=/repo-name node build.mjs
 // Test builds can override the form key without editing source.
-if (process.env.ENQUIRY_URL !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), `export const ENQUIRY_URL = ${JSON.stringify(process.env.ENQUIRY_URL)};\n`);
+if (process.env.ENQUIRY_URL !== undefined) writeFileSync(join(dist, 'assets/js/config.js'), readFileSync(join(dist, 'assets/js/config.js'), 'utf8').replace(/ENQUIRY_URL = '[^']*'/, `ENQUIRY_URL = ${JSON.stringify(process.env.ENQUIRY_URL)}`));
 const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
-const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits|packages|visa|faq|glossary|insights|knowledge|resources';
+const SECTIONS = 'assets|partners|destinations|services|hotels|transportation|experiences|group-travel|become-a-partner|about|contact|request-quote|privacy|photo-credits|europe-dmc-for-indian-travel-agents|packages|visa|faq|glossary|insights|knowledge|resources';
 const rooted = new RegExp(`(["'\`( ])/(?=(?:${SECTIONS})/)`, 'g');
 // DEMO=1 keeps a public preview out of search engines.
 const demo = process.env.DEMO === '1';
