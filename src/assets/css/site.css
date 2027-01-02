@@ -84,14 +84,14 @@
 .quick-price b{font-size:2.2rem;color:var(--ever)}
 .quick-note{grid-column:1/-1}
 /* home only: a shorter hero so the price box is on the first screen */
-.hero:has(+.quick){min-height:0;height:clamp(380px,calc(100vh - 400px),520px)}
+.hero:has(+.quick){min-height:clamp(380px,calc(100vh - 400px),520px)}
 .hero:has(+.quick) h1{font-size:clamp(2.6rem,3.6vw,3.8rem)}
 .hero:has(+.quick) h1 i{display:inline}
 .hero:has(+.quick) .hero-copy{padding-block:24px 60px}
 .hero:has(+.quick) .lede{display:none}
 .hero:has(+.quick) .btns{flex-direction:row;flex-wrap:wrap}
 .quick-price{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-@media (max-width:900px){.hero:has(+.quick){height:auto}.hero:has(+.quick) .hero-media{height:34vw;min-height:150px}.hero:has(+.quick) .hero-copy{padding-block:20px 60px}.hero:has(+.quick) .btns{display:none}}
+@media (max-width:900px){.hero:has(+.quick){min-height:0}.hero:has(+.quick) .hero-media{height:34vw;min-height:150px}.hero:has(+.quick) .hero-copy{padding-block:20px 60px}.hero:has(+.quick) .btns{display:none}}
 @media (max-width:900px){.quick-bar{grid-template-columns:1fr 1fr}.quick-pkg,.quick-price,.quick-bar>.btn{grid-column:1/-1}}
 .discover-bar{display:grid;grid-template-columns:2fr 1.2fr auto;gap:16px;align-items:end;background:var(--white);padding:22px 26px;box-shadow:var(--shadow);border-top:3px solid var(--champ)}
 @media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero-media{grid-column:1;min-height:0;height:52vw;max-height:440px;min-height:260px}.hero-copy{grid-column:1;grid-row:2;padding:36px var(--pad) 72px}.hero .btns{flex-direction:row}.discover-bar{grid-template-columns:1fr}}
