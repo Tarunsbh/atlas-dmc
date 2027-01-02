@@ -10,6 +10,10 @@ const app = $('#packager');
 const asked = new URLSearchParams(location.search).get('p');
 let pkg = packageBySlug(asked) || PACKAGES[0];
 let choice = defaultChoice(pkg);
+// Travellers and hotel category chosen on the home page carry over.
+const params = new URLSearchParams(location.search);
+for (const key of ['adults', 'children', 'stars']) if (params.has(key)) choice[key] = Number(params.get(key));
+for (const key of ['adults', 'children', 'stars']) $(`[data-opt="${key}"]`, app).value = choice[key];
 const fee = (v) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: v.currency, maximumFractionDigits: 0 }).format(v.total);
 
 function paintOptions() {

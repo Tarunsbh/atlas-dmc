@@ -136,13 +136,24 @@ export function home() {
 <p class="lede">Discover exceptional European destinations, carefully arranged ground services and complete travel programmes through your trusted DMC partner.</p>
 <div class="btns"><a class="btn" href="/destinations/">Explore Our Destinations</a><a class="btn btn-accent" href="/become-a-partner/">Become a Travel Partner</a></div></div></section>
 
+<section class="quick" aria-labelledby="quick-h"><div class="wrap"><form class="quick-bar" action="/packages/" data-quick>
+<h2 id="quick-h">Price a package now</h2>
+<div class="field quick-pkg"><label for="qk-p">Package</label><select id="qk-p" name="p">${PACKAGES.map((p) => `<option value="${p.slug}">${p.name} · ${duration(nightsOf(p))}</option>`).join('')}</select></div>
+<div class="field"><label for="qk-a">Adults</label><input id="qk-a" name="adults" type="number" min="1" max="49" value="2" inputmode="numeric"></div>
+<div class="field"><label for="qk-c">Children (6–11)</label><input id="qk-c" name="children" type="number" min="0" max="48" value="0" inputmode="numeric"></div>
+<div class="field"><label for="qk-s">Hotels</label><select id="qk-s" name="stars"><option value="3">3-star</option><option value="4" selected>4-star</option><option value="5">5-star</option></select></div>
+<div class="quick-price" aria-live="polite">${(() => { const q = quote(PACKAGES[0], defaultChoice(PACKAGES[0])); return `<p><b data-quick-total>${gbp(q.total)}</b> estimate</p><p data-quick-each>${gbp(q.perPerson)} per person</p>`; })()}</div>
+<button class="btn btn-accent">Customise &amp; request</button>
+<p class="hint quick-note">Indicative, not live availability. Includes hotels with breakfast, rail between cities and transfers. Flights, city taxes and insurance are extra.</p>
+</form></div></section>
+
+<section class="section" id="packages"><div class="wrap">${head('Holidays', 'Most requested packages', 'Change nights, hotels and activities and see the estimate update instantly.', ['All packages', '/packages/'])}
+${packageCards(PACKAGES.slice(0, 6))}</div></section>
+
 <section class="discover"><div class="wrap"><form class="discover-bar" action="/destinations/" role="search">
 <div class="field"><label for="home-q">Where are your clients going?</label><input id="home-q" name="q" data-autocomplete autocomplete="off" placeholder="City or country"></div>
 <div class="field"><label for="home-r">Region</label><select id="home-r" name="region"><option value="">Anywhere in Europe</option>${REGIONS.map((r) => `<option>${r}</option>`).join('')}</select></div>
 <button class="btn">Discover</button></form></div></section>
-
-<section class="section" id="packages"><div class="wrap">${head('Holidays', 'Most requested packages', 'Change nights, hotels and activities and see the estimate update instantly.', ['All packages', '/packages/'])}
-${packageCards(PACKAGES.slice(0, 6))}</div></section>
 
 <section class="section"><div class="wrap">${head('Popular destinations', 'The places agents ask for first', 'Fifteen countries and their principal cities, each with arrival gateways, sightseeing and programme ideas.', ['All destinations', '/destinations/'])}
 <div class="mosaic">${cityTile('paris', 'tall focus-left')}${cityTile('rome', 'wide')}${cityTile('london')}${cityTile('interlaken')}${cityTile('venice')}${cityTile('edinburgh')}</div></div></section>

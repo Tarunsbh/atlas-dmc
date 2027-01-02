@@ -31,12 +31,12 @@ const indexed = [];
 const clip = (s) => (s.length <= 160 ? s : `${s.slice(0, 157).replace(/\s+\S*$/, '')}…`);
 // Short one-line descriptions get the audience added, so search snippets say who the page is for.
 const fuller = (s) => (s.length < 70 ? `${s} For travel agents and tour operators planning Europe.` : s);
-const pub = (path, title, desc, body, keywords) => {
+const pub = (path, title, desc, body, keywords, extra = []) => {
   if (path !== '/404.html' && path !== '/privacy/') indexed.push(path);
-  write(path, { title, desc: clip(fuller(desc)), body, scripts: ['forms'], keywords });
+  write(path, { title, desc: clip(fuller(desc)), body, scripts: ['forms', ...extra], keywords });
 };
 
-pub('/', 'Home', 'B2B European DMC for travel agents and tour operators: hotels, transfers, coaches, guides, FIT and group programmes across the UK, Europe and Scandinavia.', P.home());
+pub('/', 'Home', 'B2B European DMC for travel agents and tour operators: hotels, transfers, coaches, guides, FIT and group programmes across the UK, Europe and Scandinavia.', P.home(), undefined, ['home']);
 write('/packages/', { title: 'Holiday packages', desc: 'Customisable European holiday packages for travel agents, with an instant indicative estimate.', body: P.packagesPage(), scripts: ['forms', 'packages'] });
 indexed.push('/packages/');
 pub('/europe-dmc-for-indian-travel-agents/', 'Europe DMC for Indian travel agents', 'B2B Europe and UK ground arrangements for Indian travel agents: hotels, coaches, transfers, guides, meals and Schengen visa planning. Request a proposal.', P.indiaPage(), 'Europe DMC for Indian travel agents, Europe B2B packages from India, Europe group tour DMC India, Schengen group travel India, Switzerland DMC for Indian agents');
